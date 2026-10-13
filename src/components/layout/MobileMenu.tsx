@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { X, ChevronRight, User, Heart } from 'lucide-react';
 import { Logo } from '../ui/Logo';
-import { categories } from '../../data/products';
+import { useCategories } from '../../hooks/useApi';
 
 interface MobileMenuProps {
   isOpen: boolean;
@@ -12,10 +12,10 @@ interface MobileMenuProps {
 export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
   const [expanded, setExpanded] = useState<string | null>(null);
 
-  if (!isOpen) return null;
+  const { data: sportCategories } = useCategories('sport');
+  const { data: lifestyleCategories } = useCategories('lifestyle');
 
-  const sportCategories = categories.filter(c => c.world === 'sport');
-  const lifestyleCategories = categories.filter(c => c.world === 'lifestyle');
+  if (!isOpen) return null;
 
   return (
     <div className="fixed inset-0 z-[60]">
@@ -41,7 +41,7 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
               {expanded === 'sport' && (
                 <div className="pb-4 pl-4 space-y-3">
                   <Link to="/sport" onClick={onClose} className="block text-sm font-medium">All Sport</Link>
-                  {sportCategories.filter(c => c.hasProducts).map(cat => (
+                  {(sportCategories ?? []).filter(c => c.hasProducts).map(cat => (
                     <Link key={cat.slug} to={`/sport/${cat.slug}`} onClick={onClose} className="block text-sm">
                       {cat.name}
                     </Link>
@@ -61,7 +61,7 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
               {expanded === 'lifestyle' && (
                 <div className="pb-4 pl-4 space-y-3">
                   <Link to="/lifestyle" onClick={onClose} className="block text-sm font-medium">All Lifestyle</Link>
-                  {lifestyleCategories.filter(c => c.hasProducts).map(cat => (
+                  {(lifestyleCategories ?? []).filter(c => c.hasProducts).map(cat => (
                     <Link key={cat.slug} to={`/lifestyle/${cat.slug}`} onClick={onClose} className="block text-sm">
                       {cat.name}
                     </Link>

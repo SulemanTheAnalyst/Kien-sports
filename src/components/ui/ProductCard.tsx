@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ShoppingBag } from 'lucide-react';
-import { Product } from '../../types';
+import { Product, ProductVariant } from '../../types';
 import { useCart } from '../../context/CartContext';
 
 interface ProductCardProps {
@@ -9,14 +9,22 @@ interface ProductCardProps {
   variant?: 'default' | 'large';
 }
 
+function firstPurchasableVariant(product: Product): ProductVariant | undefined {
+  const variants = product.variants ?? [];
+  return variants.find(v => v.availableQty > 0);
+}
+
 export function ProductCard({ product, variant = 'default' }: ProductCardProps) {
   const [isHovered, setIsHovered] = useState(false);
   const { addItem } = useCart();
 
-  const handleQuickAdd = (e: React.MouseEvent) => {
+  const purchasable = firstPurchasableVariant(product);
+
+  const handleQuickAdd = async (e: React.MouseEvent) => {
     e.preventDefault();
     e.stopPropagation();
-    addItem(product, product.colors[0].name);
+    if (!purchasable) return;
+    await addItem(product, purchasable.colorName, purchasable.size ?? undefined).catch(() => undefined);
   };
 
   const formatPrice = (price: number) => {
@@ -56,13 +64,19 @@ export function ProductCard({ product, variant = 'default' }: ProductCardProps) 
           </span>
         )}
 
-        <button
-          onClick={handleQuickAdd}
-          className={`absolute bottom-3 right-3 w-10 h-10 bg-kien-black text-white flex items-center justify-center transition-all duration-300 ${isHovered ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-2'} hover:bg-kien-charcoal`}
-          aria-label="Quick add to bag"
-        >
-          <ShoppingBag className="w-4 h-4" />
-        </button>
+        {purchasable ? (
+          <button
+            onClick={handleQuickAdd}
+            className={`absolute bottom-3 right-3 w-10 h-10 bg-kien-black text-white flex items-center justify-center transition-all duration-300 ${isHovered ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-2'} hover:bg-kien-charcoal`}
+            aria-label="Quick add to bag"
+          >
+            <ShoppingBag className="w-4 h-4" />
+          </button>
+        ) : (
+          <span className="absolute bottom-3 right-3 px-3 py-1 bg-white/90 text-kien-black text-[10px] font-bold uppercase tracking-widest">
+            Sold Out
+          </span>
+        )}
       </div>
 
       <div className="mt-4 space-y-1.5">

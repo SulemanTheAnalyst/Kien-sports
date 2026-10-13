@@ -4,11 +4,13 @@ import { motion } from 'framer-motion';
 import { useScrollReveal } from '../../hooks/useScrollReveal';
 import { ProductCard } from '../ui/ProductCard';
 import { Button } from '../ui/Button';
-import { getProductsByCategory } from '../../data/products';
+import { useProducts } from '../../hooks/useApi';
 
 export function SportSection() {
   const { ref, isVisible } = useScrollReveal(0.1);
-  const sportProducts = getProductsByCategory('sport');
+  const { data, loading, error } = useProducts({ category: 'sport', limit: 4 });
+
+  const sportProducts = data?.data ?? [];
 
   return (
     <section ref={ref} className="kien-section bg-white">
@@ -43,9 +45,17 @@ export function SportSection() {
           transition={{ duration: 0.7, delay: 0.2 }}
           className="grid grid-cols-1 sm:grid-cols-2 gap-6 lg:gap-8"
         >
-          {sportProducts.map(product => (
-            <ProductCard key={product.id} product={product} variant="large" />
-          ))}
+          {loading ? (
+            <p className="text-sm text-kien-grey">Loading products…</p>
+          ) : error ? (
+            <p className="text-sm text-kien-grey">Sport products are unavailable right now.</p>
+          ) : sportProducts.length === 0 ? (
+            <p className="text-sm text-kien-grey">New sport products are on the way.</p>
+          ) : (
+            sportProducts.map(product => (
+              <ProductCard key={product.id} product={product} variant="large" />
+            ))
+          )}
         </motion.div>
       </div>
     </section>

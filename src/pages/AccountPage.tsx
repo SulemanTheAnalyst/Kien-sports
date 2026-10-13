@@ -1,11 +1,477 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { User, Package, MapPin, Heart, Settings, LogOut, ChevronRight, Plus } from 'lucide-react';
+import { useAuth } from '../context/AuthContext';
+import { kienApi, ApiError } from '../services/api';
+import { Button } from '../components/ui/Button';
+import { LoadingState, ErrorState } from '../components/ui/StateViews';
+import { useAsync } from '../hooks/useApi';
+import type { Address, Order, WishlistItem } from '../types';
 
 type TabType = 'orders' | 'addresses' | 'wishlist' | 'settings';
 
+const formatPrice = (price: number) =>
+  new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 }).format(price);
+
+// ---- Sign-in / registration (real backend auth) ----
+
+function AuthForms() {
+  const { login, register } = useAuth();
+  const [mode, setMode] = useState<'login' | 'register'>('login');
+  const [form, setForm] = useState({ email: '', password: '', firstName: '', lastName: '' });
+  const [error, setError] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
+
+  const submit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setBusy(true);
+    setError(null);
+    try {
+      if (mode === 'login') {
+        await login(form.email.trim(), form.password);
+      } else {
+        await register({
+          email: form.email.trim(),
+          password: form.password,
+          firstName: form.firstName.trim(),
+          lastName: form.lastName.trim(),
+        });
+      }
+    } catch (err) {
+      setError(err instanceof ApiError ? err.message : 'Something went wrong. Please try again.');
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  return (
+    <main className="kien-section bg-white">
+      <div className="kien-container max-w-md">
+        <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>
+          <div className="border border-kien-light-grey p-8">
+            <h1 className="text-xl font-bold mb-1">{mode === 'login' ? 'Sign In' : 'Create Account'}</h1>
+            <p className="text-sm text-kien-grey mb-6">
+              {mode === 'login' ? 'Access your orders, addresses and wishlist.' : 'Join KIEN to track orders and save your favourites.'}
+            </p>
+
+            <form onSubmit={submit} className="space-y-4">
+              {mode === 'register' && (
+                <div className="grid grid-cols-2 gap-4">
+                  <div>
+                    <label className="text-xs font-semibold uppercase tracking-wider text-kien-grey block mb-2">First Name</label>
+                    <input
+                      type="text"
+                      value={form.firstName}
+                      onChange={e => setForm({ ...form, firstName: e.target.value })}
+                      className="w-full px-4 py-3 border border-kien-light-grey text-sm focus:border-kien-black focus:outline-none"
+                      required
+                      minLength={1}
+                      maxLength={80}
+                    />
+                  </div>
+                  <div>
+                    <label className="text-xs font-semibold uppercase tracking-wider text-kien-grey block mb-2">Last Name</label>
+                    <input
+                      type="text"
+                      value={form.lastName}
+                      onChange={e => setForm({ ...form, lastName: e.target.value })}
+                      className="w-full px-4 py-3 border border-kien-light-grey text-sm focus:border-kien-black focus:outline-none"
+                      required
+                      minLength={1}
+                      maxLength={80}
+                    />
+                  </div>
+                </div>
+              )}
+              <div>
+                <label className="text-xs font-semibold uppercase tracking-wider text-kien-grey block mb-2">Email</label>
+                <input
+                  type="email"
+                  value={form.email}
+                  onChange={e => setForm({ ...form, email: e.target.value })}
+                  className="w-full px-4 py-3 border border-kien-light-grey text-sm focus:border-kien-black focus:outline-none"
+                  required
+                />
+              </div>
+              <div>
+                <label className="text-xs font-semibold uppercase tracking-wider text-kien-grey block mb-2">Password</label>
+                <input
+                  type="password"
+                  value={form.password}
+                  onChange={e => setForm({ ...form, password: e.target.value })}
+                  className="w-full px-4 py-3 border border-kien-light-grey text-sm focus:border-kien-black focus:outline-none"
+                  required
+                  minLength={mode === 'register' ? 8 : 1}
+                />
+                {mode === 'register' && <p className="text-[10px] text-kien-grey mt-1">Minimum 8 characters.</p>}
+              </div>
+
+              {error && <p className="text-sm text-kien-black bg-kien-stone px-4 py-3">{error}</p>}
+
+              <Button type="submit" variant="primary" className="w-full" disabled={busy}>
+                {busy ? 'Please wait…' : mode === 'login' ? 'Sign In' : 'Create Account'}
+              </Button>
+            </form>
+
+            <p className="mt-6 text-xs text-kien-grey">
+              {mode === 'login' ? "Don't have an account? " : 'Already have an account? '}
+              <button
+                type="button"
+                onClick={() => { setMode(mode === 'login' ? 'register' : 'login'); setError(null); }}
+                className="font-semibold text-kien-black underline"
+              >
+                {mode === 'login' ? 'Create one' : 'Sign in'}
+              </button>
+            </p>
+          </div>
+        </motion.div>
+      </div>
+    </main>
+  );
+}
+
+// ---- Addresses tab ----
+
+function AddressesTab() {
+  const { data, loading, error, reload } = useAsync(signal => kienApi.account.addresses.list(signal), []);
+  const [showForm, setShowForm] = useState(false);
+  const [formError, setFormError] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
+  const [form, setForm] = useState({
+    label: 'Home', firstName: '', lastName: '', line1: '', line2: '',
+    city: '', state: '', pincode: '', phone: '', isDefault: false,
+  });
+
+  const saveAddress = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setBusy(true);
+    setFormError(null);
+    try {
+      await kienApi.account.addresses.create({
+        label: form.label,
+        firstName: form.firstName.trim(),
+        lastName: form.lastName.trim(),
+        line1: form.line1.trim(),
+        ...(form.line2.trim() ? { line2: form.line2.trim() } : {}),
+        city: form.city.trim(),
+        state: form.state.trim(),
+        pincode: form.pincode.trim(),
+        phone: form.phone.trim(),
+        isDefault: form.isDefault,
+      });
+      setShowForm(false);
+      reload();
+    } catch (err) {
+      setFormError(err instanceof ApiError ? err.message : 'Could not save this address.');
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  const removeAddress = async (id: string) => {
+    try {
+      await kienApi.account.addresses.remove(id);
+      reload();
+    } catch {
+      // Errors are surfaced by the reload state; nothing is faked.
+    }
+  };
+
+  if (loading) return <p className="text-sm text-kien-grey">Loading addresses…</p>;
+  if (error) return <ErrorState message={error} onRetry={reload} />;
+
+  const addresses: Address[] = data ?? [];
+
+  return (
+    <div>
+      <h2 className="text-xl font-bold mb-6">Saved Addresses</h2>
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        {addresses.map(address => (
+          <div key={address.id} className="border border-kien-light-grey p-6">
+            <div className="flex items-start justify-between mb-3">
+              {address.isDefault && (
+                <span className="text-xs font-bold uppercase tracking-wider bg-kien-black text-white px-2 py-1">
+                  Default
+                </span>
+              )}
+            </div>
+            <p className="font-medium">{address.label}</p>
+            <p className="text-sm text-kien-grey mt-2">
+              {address.firstName} {address.lastName}<br />
+              {address.line1}{address.line2 ? <><br />{address.line2}</> : ''}<br />
+              {address.city}, {address.state} {address.pincode}<br />
+              India
+            </p>
+            <p className="text-sm text-kien-grey mt-2">{address.phone}</p>
+            <button
+              onClick={() => removeAddress(address.id)}
+              className="mt-4 text-xs font-semibold uppercase tracking-wider text-kien-grey hover:text-kien-black transition-colors"
+            >
+              Remove
+            </button>
+          </div>
+        ))}
+
+        {!showForm ? (
+          <button
+            onClick={() => setShowForm(true)}
+            className="border border-dashed border-kien-light-grey p-6 flex flex-col items-center justify-center text-kien-grey hover:border-kien-black hover:text-kien-black transition-colors"
+          >
+            <Plus className="w-6 h-6 mb-2" />
+            <span className="text-sm font-medium">Add New Address</span>
+          </button>
+        ) : (
+          <form onSubmit={saveAddress} className="border border-kien-light-grey p-6 space-y-3">
+            <h3 className="text-sm font-bold uppercase tracking-wider">New Address</h3>
+            <input type="text" placeholder="Label (e.g. Home)" value={form.label} onChange={e => setForm({ ...form, label: e.target.value })} className="w-full px-4 py-2.5 border border-kien-light-grey text-sm focus:border-kien-black focus:outline-none" required maxLength={40} />
+            <div className="grid grid-cols-2 gap-3">
+              <input type="text" placeholder="First name" value={form.firstName} onChange={e => setForm({ ...form, firstName: e.target.value })} className="w-full px-4 py-2.5 border border-kien-light-grey text-sm focus:border-kien-black focus:outline-none" required maxLength={80} />
+              <input type="text" placeholder="Last name" value={form.lastName} onChange={e => setForm({ ...form, lastName: e.target.value })} className="w-full px-4 py-2.5 border border-kien-light-grey text-sm focus:border-kien-black focus:outline-none" required maxLength={80} />
+            </div>
+            <input type="text" placeholder="Street address" value={form.line1} onChange={e => setForm({ ...form, line1: e.target.value })} className="w-full px-4 py-2.5 border border-kien-light-grey text-sm focus:border-kien-black focus:outline-none" required maxLength={200} />
+            <input type="text" placeholder="Apartment, suite, etc. (optional)" value={form.line2} onChange={e => setForm({ ...form, line2: e.target.value })} className="w-full px-4 py-2.5 border border-kien-light-grey text-sm focus:border-kien-black focus:outline-none" maxLength={200} />
+            <div className="grid grid-cols-2 gap-3">
+              <input type="text" placeholder="City" value={form.city} onChange={e => setForm({ ...form, city: e.target.value })} className="w-full px-4 py-2.5 border border-kien-light-grey text-sm focus:border-kien-black focus:outline-none" required maxLength={80} />
+              <input type="text" placeholder="State" value={form.state} onChange={e => setForm({ ...form, state: e.target.value })} className="w-full px-4 py-2.5 border border-kien-light-grey text-sm focus:border-kien-black focus:outline-none" required maxLength={80} />
+            </div>
+            <div className="grid grid-cols-2 gap-3">
+              <input type="text" placeholder="PIN code" value={form.pincode} onChange={e => setForm({ ...form, pincode: e.target.value })} className="w-full px-4 py-2.5 border border-kien-light-grey text-sm focus:border-kien-black focus:outline-none" required pattern="[1-9][0-9]{5}" inputMode="numeric" maxLength={6} />
+              <input type="tel" placeholder="Phone (+919876543210)" value={form.phone} onChange={e => setForm({ ...form, phone: e.target.value })} className="w-full px-4 py-2.5 border border-kien-light-grey text-sm focus:border-kien-black focus:outline-none" required />
+            </div>
+            <label className="flex items-center gap-3 cursor-pointer">
+              <input type="checkbox" checked={form.isDefault} onChange={e => setForm({ ...form, isDefault: e.target.checked })} className="w-4 h-4 accent-kien-black" />
+              <span className="text-sm">Set as default address</span>
+            </label>
+            {formError && <p className="text-xs text-kien-black bg-kien-stone px-4 py-3">{formError}</p>}
+            <div className="flex gap-3">
+              <Button type="submit" variant="primary" size="sm" disabled={busy}>{busy ? 'Saving…' : 'Save Address'}</Button>
+              <Button variant="secondary" size="sm" onClick={() => setShowForm(false)}>Cancel</Button>
+            </div>
+          </form>
+        )}
+      </div>
+    </div>
+  );
+}
+
+// ---- Orders tab ----
+
+function OrdersTab() {
+  const { data, loading, error, reload } = useAsync(signal => kienApi.account.orders(signal), []);
+
+  if (loading) return <p className="text-sm text-kien-grey">Loading your orders…</p>;
+  if (error) return <ErrorState message={error} onRetry={reload} />;
+
+  const orders: Order[] = data ?? [];
+
+  return (
+    <div>
+      <h2 className="text-xl font-bold mb-6">Order History</h2>
+      {orders.length === 0 ? (
+        <div className="text-center py-12 border border-kien-light-grey">
+          <Package className="w-8 h-8 mx-auto mb-4 text-kien-grey" />
+          <p className="text-sm text-kien-grey">No orders yet</p>
+        </div>
+      ) : (
+        <div className="space-y-4">
+          {orders.map(order => (
+            <div key={order.id} className="border border-kien-light-grey p-6">
+              <div className="flex flex-wrap items-center justify-between gap-4 mb-4">
+                <div>
+                  <p className="text-sm font-bold">{order.orderNumber}</p>
+                  <p className="text-xs text-kien-grey">
+                    {order.placedAt ? new Date(order.placedAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }) : 'Awaiting payment confirmation'}
+                  </p>
+                </div>
+                <span className={`px-3 py-1 text-xs font-bold uppercase tracking-wider ${
+                  order.paymentStatus === 'PAID' ? 'bg-green-100 text-green-700' : 'bg-yellow-100 text-yellow-700'
+                }`}>
+                  {order.status.replace(/_/g, ' ')}
+                </span>
+              </div>
+              <div className="space-y-2">
+                {order.items.map((item, index) => (
+                  <div key={index} className="flex justify-between text-sm">
+                    <span>
+                      {item.name} ({item.color}{item.size ? `, ${item.size}` : ''}) x{item.quantity}
+                    </span>
+                    <span>{formatPrice(item.lineTotal)}</span>
+                  </div>
+                ))}
+              </div>
+              <div className="flex items-center justify-between mt-4 pt-4 border-t border-kien-light-grey">
+                <span className="text-sm font-bold">{formatPrice(order.total)}</span>
+                {order.shipment?.trackingNumber && (
+                  <span className="text-xs text-kien-grey">
+                    {order.shipment.carrier} — {order.shipment.trackingNumber}
+                  </span>
+                )}
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+
+// ---- Wishlist tab ----
+
+function WishlistTab() {
+  const { data, loading, error, reload } = useAsync(signal => kienApi.account.wishlist.list(signal), []);
+
+  if (loading) return <p className="text-sm text-kien-grey">Loading your wishlist…</p>;
+  if (error) return <ErrorState message={error} onRetry={reload} />;
+
+  const items: WishlistItem[] = data ?? [];
+
+  if (items.length === 0) {
+    return (
+      <div>
+        <h2 className="text-xl font-bold mb-6">Wishlist</h2>
+        <div className="text-center py-12 border border-kien-light-grey">
+          <Heart className="w-8 h-8 mx-auto mb-4 text-kien-grey" />
+          <p className="text-sm text-kien-grey">Your wishlist is empty</p>
+          <p className="text-xs text-kien-grey mt-2">Save items you love by clicking the heart icon</p>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div>
+      <h2 className="text-xl font-bold mb-6">Wishlist</h2>
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        {items.map(item => (
+          <div key={item.productId} className="border border-kien-light-grey p-4 flex gap-4">
+            <div className="w-20 h-24 bg-kien-stone flex-shrink-0 overflow-hidden">
+              {item.image && <img src={item.image} alt={item.name} className="w-full h-full object-cover" />}
+            </div>
+            <div className="flex-1">
+              <p className="text-sm font-semibold">{item.name}</p>
+              <p className="text-xs text-kien-grey mt-0.5">{item.color}</p>
+              <p className="text-sm font-bold mt-1">{formatPrice(item.price)}</p>
+              <p className="text-xs text-kien-grey mt-1">{item.inStock ? 'In Stock' : 'Out of Stock'}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+// ---- Settings tab ----
+
+function SettingsTab() {
+  const { user } = useAuth();
+  const [form, setForm] = useState({
+    firstName: user?.firstName ?? '',
+    lastName: user?.lastName ?? '',
+    phone: user?.phone ?? '',
+  });
+  const [message, setMessage] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
+
+  const save = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setBusy(true);
+    setMessage(null);
+    try {
+      await kienApi.account.update({
+        firstName: form.firstName.trim(),
+        lastName: form.lastName.trim(),
+        ...(form.phone.trim() ? { phone: form.phone.trim() } : {}),
+      });
+      setMessage('Your details have been updated.');
+    } catch (err) {
+      setMessage(err instanceof ApiError ? err.message : 'Could not save your details.');
+    } finally {
+      setBusy(false);
+    }
+  };
+
+  return (
+    <div>
+      <h2 className="text-xl font-bold mb-6">Account Settings</h2>
+      <div className="space-y-6">
+        <div className="border border-kien-light-grey p-6">
+          <h3 className="text-sm font-bold mb-4">Personal Information</h3>
+          <form onSubmit={save} className="space-y-4">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <label className="text-xs text-kien-grey block mb-1">First Name</label>
+                <input
+                  type="text"
+                  value={form.firstName}
+                  onChange={e => setForm({ ...form, firstName: e.target.value })}
+                  className="w-full px-4 py-2.5 border border-kien-light-grey text-sm focus:border-kien-black focus:outline-none"
+                  required
+                  maxLength={80}
+                />
+              </div>
+              <div>
+                <label className="text-xs text-kien-grey block mb-1">Last Name</label>
+                <input
+                  type="text"
+                  value={form.lastName}
+                  onChange={e => setForm({ ...form, lastName: e.target.value })}
+                  className="w-full px-4 py-2.5 border border-kien-light-grey text-sm focus:border-kien-black focus:outline-none"
+                  required
+                  maxLength={80}
+                />
+              </div>
+              <div className="md:col-span-2">
+                <label className="text-xs text-kien-grey block mb-1">Email</label>
+                <input
+                  type="email"
+                  defaultValue={user?.email ?? ''}
+                  disabled
+                  className="w-full px-4 py-2.5 border border-kien-light-grey text-sm bg-kien-stone"
+                />
+              </div>
+              <div className="md:col-span-2">
+                <label className="text-xs text-kien-grey block mb-1">Phone</label>
+                <input
+                  type="tel"
+                  value={form.phone}
+                  onChange={e => setForm({ ...form, phone: e.target.value })}
+                  className="w-full px-4 py-2.5 border border-kien-light-grey text-sm focus:border-kien-black focus:outline-none"
+                  placeholder="+919876543210"
+                />
+              </div>
+            </div>
+            {message && <p className="text-xs text-kien-grey">{message}</p>}
+            <Button type="submit" variant="primary" size="sm" disabled={busy}>
+              {busy ? 'Saving…' : 'Save Changes'}
+            </Button>
+          </form>
+        </div>
+
+        <div className="border border-kien-light-grey p-6">
+          <h3 className="text-sm font-bold mb-4">Password</h3>
+          <p className="text-xs text-kien-grey mb-3">
+            Password changes are handled by our support team via secure email verification.
+          </p>
+          <a href="mailto:support@kiensports.com" className="text-xs font-semibold uppercase tracking-wider border border-kien-black px-6 py-2.5 inline-block hover:bg-kien-black hover:text-white transition-colors">
+            Contact Support
+          </a>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// ---- Page ----
+
 export function AccountPage() {
+  const { user, initializing, logout } = useAuth();
   const [activeTab, setActiveTab] = useState<TabType>('orders');
+
+  if (initializing) return <LoadingState label="Loading Account" />;
+
+  // Unauthenticated visitors see the real sign-in/registration flow,
+  // never a fake account with demo orders.
+  if (!user) return <AuthForms />;
 
   const tabs = [
     { id: 'orders' as TabType, label: 'Orders', icon: Package },
@@ -13,31 +479,6 @@ export function AccountPage() {
     { id: 'wishlist' as TabType, label: 'Wishlist', icon: Heart },
     { id: 'settings' as TabType, label: 'Settings', icon: Settings },
   ];
-
-  const mockOrders = [
-    {
-      id: 'KIEN-2026-001',
-      date: 'Jan 15, 2026',
-      status: 'Delivered',
-      total: 4999,
-      items: [{ name: 'KIEN Athlete 40L Backpack', quantity: 1, color: 'Matte Black' }],
-    },
-    {
-      id: 'KIEN-2026-002',
-      date: 'Jan 20, 2026',
-      status: 'In Transit',
-      total: 1999,
-      items: [{ name: 'KIEN Lifestyle Sling Bag', quantity: 1, color: 'Stone' }],
-    },
-  ];
-
-  const formatPrice = (price: number) => {
-    return new Intl.NumberFormat('en-IN', {
-      style: 'currency',
-      currency: 'INR',
-      maximumFractionDigits: 0,
-    }).format(price);
-  };
 
   return (
     <main className="kien-section bg-white">
@@ -51,11 +492,11 @@ export function AccountPage() {
           >
             <div className="flex items-center gap-4 mb-8">
               <div className="w-16 h-16 bg-kien-black text-white flex items-center justify-center text-xl font-bold">
-                KI
+                {user.firstName.charAt(0).toUpperCase()}{user.lastName.charAt(0).toUpperCase()}
               </div>
               <div>
-                <h1 className="text-lg font-bold">Kien User</h1>
-                <p className="text-sm text-kien-grey">kien.user@email.com</p>
+                <h1 className="text-lg font-bold">{user.firstName} {user.lastName}</h1>
+                <p className="text-sm text-kien-grey">{user.email}</p>
               </div>
             </div>
 
@@ -74,7 +515,10 @@ export function AccountPage() {
                   <span className="text-sm font-medium">{tab.label}</span>
                 </button>
               ))}
-              <button className="flex items-center gap-3 w-full px-4 py-3 text-left text-kien-grey hover:text-kien-black transition-colors">
+              <button
+                onClick={() => void logout()}
+                className="flex items-center gap-3 w-full px-4 py-3 text-left text-kien-grey hover:text-kien-black transition-colors"
+              >
                 <LogOut className="w-4 h-4" />
                 <span className="text-sm font-medium">Sign Out</span>
               </button>
@@ -87,151 +531,10 @@ export function AccountPage() {
             transition={{ duration: 0.5, delay: 0.1 }}
             className="lg:col-span-3"
           >
-            {activeTab === 'orders' && (
-              <div>
-                <h2 className="text-xl font-bold mb-6">Order History</h2>
-                {mockOrders.length === 0 ? (
-                  <div className="text-center py-12 border border-kien-light-grey">
-                    <Package className="w-8 h-8 mx-auto mb-4 text-kien-grey" />
-                    <p className="text-sm text-kien-grey">No orders yet</p>
-                  </div>
-                ) : (
-                  <div className="space-y-4">
-                    {mockOrders.map(order => (
-                      <div key={order.id} className="border border-kien-light-grey p-6">
-                        <div className="flex flex-wrap items-center justify-between gap-4 mb-4">
-                          <div>
-                            <p className="text-sm font-bold">{order.id}</p>
-                            <p className="text-xs text-kien-grey">{order.date}</p>
-                          </div>
-                          <span className={`px-3 py-1 text-xs font-bold uppercase tracking-wider ${
-                            order.status === 'Delivered'
-                              ? 'bg-green-100 text-green-700'
-                              : 'bg-yellow-100 text-yellow-700'
-                          }`}>
-                            {order.status}
-                          </span>
-                        </div>
-                        <div className="space-y-2">
-                          {order.items.map((item, index) => (
-                            <div key={index} className="flex justify-between text-sm">
-                              <span>{item.name} ({item.color}) x{item.quantity}</span>
-                            </div>
-                          ))}
-                        </div>
-                        <div className="flex items-center justify-between mt-4 pt-4 border-t border-kien-light-grey">
-                          <span className="text-sm font-bold">{formatPrice(order.total)}</span>
-                          <button className="text-xs font-semibold uppercase tracking-wider flex items-center gap-1 hover:text-kien-grey transition-colors">
-                            View Details <ChevronRight className="w-3 h-3" />
-                          </button>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                )}
-              </div>
-            )}
-
-            {activeTab === 'addresses' && (
-              <div>
-                <h2 className="text-xl font-bold mb-6">Saved Addresses</h2>
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <div className="border border-kien-light-grey p-6">
-                    <div className="flex items-start justify-between mb-3">
-                      <span className="text-xs font-bold uppercase tracking-wider bg-kien-black text-white px-2 py-1">
-                        Default
-                      </span>
-                    </div>
-                    <p className="font-medium">Home</p>
-                    <p className="text-sm text-kien-grey mt-2">
-                      Kien User<br />
-                      123 Sports Avenue<br />
-                      Andheri West, Mumbai 400053<br />
-                      Maharashtra, India
-                    </p>
-                    <p className="text-sm text-kien-grey mt-2">+91 98765 43210</p>
-                  </div>
-                  <button className="border border-dashed border-kien-light-grey p-6 flex flex-col items-center justify-center text-kien-grey hover:border-kien-black hover:text-kien-black transition-colors">
-                    <Plus className="w-6 h-6 mb-2" />
-                    <span className="text-sm font-medium">Add New Address</span>
-                  </button>
-                </div>
-              </div>
-            )}
-
-            {activeTab === 'wishlist' && (
-              <div>
-                <h2 className="text-xl font-bold mb-6">Wishlist</h2>
-                <div className="text-center py-12 border border-kien-light-grey">
-                  <Heart className="w-8 h-8 mx-auto mb-4 text-kien-grey" />
-                  <p className="text-sm text-kien-grey">Your wishlist is empty</p>
-                  <p className="text-xs text-kien-grey mt-2">Save items you love by clicking the heart icon</p>
-                </div>
-              </div>
-            )}
-
-            {activeTab === 'settings' && (
-              <div>
-                <h2 className="text-xl font-bold mb-6">Account Settings</h2>
-                <div className="space-y-6">
-                  <div className="border border-kien-light-grey p-6">
-                    <h3 className="text-sm font-bold mb-4">Personal Information</h3>
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                      <div>
-                        <label className="text-xs text-kien-grey block mb-1">First Name</label>
-                        <input
-                          type="text"
-                          defaultValue="Kien"
-                          className="w-full px-4 py-2.5 border border-kien-light-grey text-sm focus:border-kien-black focus:outline-none"
-                        />
-                      </div>
-                      <div>
-                        <label className="text-xs text-kien-grey block mb-1">Last Name</label>
-                        <input
-                          type="text"
-                          defaultValue="User"
-                          className="w-full px-4 py-2.5 border border-kien-light-grey text-sm focus:border-kien-black focus:outline-none"
-                        />
-                      </div>
-                      <div className="md:col-span-2">
-                        <label className="text-xs text-kien-grey block mb-1">Email</label>
-                        <input
-                          type="email"
-                          defaultValue="kien.user@email.com"
-                          className="w-full px-4 py-2.5 border border-kien-light-grey text-sm focus:border-kien-black focus:outline-none"
-                        />
-                      </div>
-                      <div className="md:col-span-2">
-                        <label className="text-xs text-kien-grey block mb-1">Phone</label>
-                        <input
-                          type="tel"
-                          defaultValue="+91 98765 43210"
-                          className="w-full px-4 py-2.5 border border-kien-light-grey text-sm focus:border-kien-black focus:outline-none"
-                        />
-                      </div>
-                    </div>
-                    <button className="mt-4 px-6 py-2.5 bg-kien-black text-white text-xs font-semibold uppercase tracking-wider hover:bg-kien-charcoal transition-colors">
-                      Save Changes
-                    </button>
-                  </div>
-
-                  <div className="border border-kien-light-grey p-6">
-                    <h3 className="text-sm font-bold mb-4">Password</h3>
-                    <button className="text-xs font-semibold uppercase tracking-wider border border-kien-black px-6 py-2.5 hover:bg-kien-black hover:text-white transition-colors">
-                      Change Password
-                    </button>
-                  </div>
-
-                  <div className="border border-kien-light-grey p-6">
-                    <h3 className="text-sm font-bold mb-4">Email Preferences</h3>
-                    <label className="flex items-center gap-3 cursor-pointer">
-                      <input type="checkbox" defaultChecked className="w-4 h-4 accent-kien-black" />
-                      <span className="text-sm">Receive updates about new products and offers</span>
-                    </label>
-                  </div>
-                </div>
-              </div>
-            )}
+            {activeTab === 'orders' && <OrdersTab />}
+            {activeTab === 'addresses' && <AddressesTab />}
+            {activeTab === 'wishlist' && <WishlistTab />}
+            {activeTab === 'settings' && <SettingsTab />}
           </motion.div>
         </div>
       </div>

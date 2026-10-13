@@ -1,11 +1,12 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Search, User, ShoppingBag, Menu, X, Heart } from 'lucide-react';
+import { Search, User, ShoppingBag, Menu, Heart } from 'lucide-react';
 import { Logo } from '../ui/Logo';
 import { MegaMenu } from './MegaMenu';
 import { MobileMenu } from './MobileMenu';
 import { SearchOverlay } from './SearchOverlay';
 import { useCart } from '../../context/CartContext';
+import { useAuth } from '../../context/AuthContext';
 
 export function Header() {
   const [activeMenu, setActiveMenu] = useState<string | null>(null);
@@ -13,8 +14,8 @@ export function Header() {
   const [searchOpen, setSearchOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const { openCart, totalItems } = useCart();
+  const { wishlistCount } = useAuth();
   const location = useLocation();
-  const wishlistCount = 0;
 
   useEffect(() => {
     const handleScroll = () => {

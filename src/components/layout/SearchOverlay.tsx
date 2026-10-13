@@ -1,7 +1,7 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { X, Search as SearchIcon } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { searchProducts } from '../../data/products';
+import { kienApi } from '../../services/api';
 import { Product } from '../../types';
 
 interface SearchOverlayProps {
@@ -12,6 +12,8 @@ interface SearchOverlayProps {
 export function SearchOverlay({ isOpen, onClose }: SearchOverlayProps) {
   const [query, setQuery] = useState('');
   const [results, setResults] = useState<Product[]>([]);
+  const [searching, setSearching] = useState(false);
+  const [searchError, setSearchError] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
@@ -21,15 +23,41 @@ export function SearchOverlay({ isOpen, onClose }: SearchOverlayProps) {
     if (!isOpen) {
       setQuery('');
       setResults([]);
+      setSearchError(false);
     }
   }, [isOpen]);
 
+  // Debounced live search via GET /search (with request cancellation).
   useEffect(() => {
-    if (query.length >= 2) {
-      setResults(searchProducts(query));
-    } else {
+    if (query.trim().length < 2) {
       setResults([]);
+      setSearching(false);
+      setSearchError(false);
+      return;
     }
+    const controller = new AbortController();
+    setSearching(true);
+    setSearchError(false);
+    const timer = setTimeout(() => {
+      kienApi
+        .search(query.trim(), 8, controller.signal)
+        .then(data => {
+          if (!controller.signal.aborted) {
+            setResults(data);
+            setSearching(false);
+          }
+        })
+        .catch(() => {
+          if (!controller.signal.aborted) {
+            setSearching(false);
+            setSearchError(true);
+          }
+        });
+    }, 250);
+    return () => {
+      clearTimeout(timer);
+      controller.abort();
+    };
   }, [query]);
 
   const formatPrice = (price: number) => {
@@ -63,7 +91,7 @@ export function SearchOverlay({ isOpen, onClose }: SearchOverlayProps) {
         </div>
 
         <div className="mt-8 border-t border-kien-light-grey pt-8">
-          {query.length < 2 ? (
+          {query.trim().length < 2 ? (
             <div>
               <h3 className="text-xs font-bold uppercase tracking-widest text-kien-grey mb-4">
                 Popular Searches
@@ -80,6 +108,12 @@ export function SearchOverlay({ isOpen, onClose }: SearchOverlayProps) {
                 ))}
               </div>
             </div>
+          ) : searchError ? (
+            <p className="text-sm text-kien-grey">
+              Search is unavailable right now. Please try again.
+            </p>
+          ) : searching ? (
+            <p className="text-sm text-kien-grey">Searching…</p>
           ) : results.length > 0 ? (
             <div>
               <h3 className="text-xs font-bold uppercase tracking-widest text-kien-grey mb-6">
