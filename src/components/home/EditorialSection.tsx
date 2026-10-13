@@ -3,9 +3,23 @@ import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { useScrollReveal } from '../../hooks/useScrollReveal';
 import { Button } from '../ui/Button';
+import { useProducts } from '../../hooks/useApi';
 
 export function EditorialSection() {
   const { ref, isVisible } = useScrollReveal(0.1);
+  const { data, loading, error } = useProducts({ featured: true, category: 'sport', limit: 1 });
+  const product = data?.data?.[0];
+
+  // Spec tiles are rendered from live product data only. If no featured sport
+  // product exists in the catalog we render nothing instead of hard-coded specs.
+  if (loading || error || !product) return null;
+
+  const specTiles = [
+    product.capacity ? { value: product.capacity, label: 'Capacity' } : null,
+    { value: String(product.features.length), label: 'Features' },
+    product.weight ? { value: product.weight, label: 'Weight' } : null,
+    product.materials[0] ? { value: product.materials[0].split(' ')[0], label: 'Fabric' } : null,
+  ].filter((tile): tile is { value: string; label: string } => tile !== null);
 
   return (
     <section ref={ref} className="kien-section bg-kien-graphite text-white overflow-hidden">
@@ -17,37 +31,28 @@ export function EditorialSection() {
             transition={{ duration: 0.7 }}
           >
             <p className="text-[11px] font-bold uppercase tracking-[0.25em] text-white/50 mb-3">
-              The Athlete 40L
+              {product.collection || product.name}
             </p>
             <h2 className="text-heading font-black uppercase tracking-tight">
               One Bag. Built Around<br className="hidden md:block" /> The Way You Move.
             </h2>
             <p className="mt-5 text-white/60 leading-relaxed max-w-lg">
-              From early morning training to late-night travel. Every compartment has a purpose.
-              Every material was chosen for durability. This isn&apos;t a bag you carry — it&apos;s a system you trust.
+              {product.shortDescription}
             </p>
 
-            <div className="mt-8 grid grid-cols-2 gap-4">
-              <div className="border border-white/10 p-4">
-                <p className="text-2xl font-bold">40L</p>
-                <p className="text-xs text-white/50 uppercase tracking-wider mt-1">Capacity</p>
+            {specTiles.length > 0 && (
+              <div className="mt-8 grid grid-cols-2 gap-4">
+                {specTiles.map(tile => (
+                  <div key={tile.label} className="border border-white/10 p-4">
+                    <p className="text-2xl font-bold">{tile.value}</p>
+                    <p className="text-xs text-white/50 uppercase tracking-wider mt-1">{tile.label}</p>
+                  </div>
+                ))}
               </div>
-              <div className="border border-white/10 p-4">
-                <p className="text-2xl font-bold">8</p>
-                <p className="text-xs text-white/50 uppercase tracking-wider mt-1">Compartments</p>
-              </div>
-              <div className="border border-white/10 p-4">
-                <p className="text-2xl font-bold">1.2kg</p>
-                <p className="text-xs text-white/50 uppercase tracking-wider mt-1">Weight</p>
-              </div>
-              <div className="border border-white/10 p-4">
-                <p className="text-2xl font-bold">900D</p>
-                <p className="text-xs text-white/50 uppercase tracking-wider mt-1">Fabric</p>
-              </div>
-            </div>
+            )}
 
             <div className="mt-8">
-              <Link to="/products/kien-athlete-40l">
+              <Link to={`/products/${product.slug}`}>
                 <Button variant="white" showArrow>View Full Details</Button>
               </Link>
             </div>
@@ -61,8 +66,8 @@ export function EditorialSection() {
           >
             <div className="aspect-[3/4] bg-kien-charcoal overflow-hidden">
               <img
-                src="https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=700&h=900&fit=crop&q=80"
-                alt="KIEN Athlete 40L Backpack"
+                src={product.images[0]}
+                alt={product.name}
                 className="w-full h-full object-cover"
                 loading="lazy"
               />

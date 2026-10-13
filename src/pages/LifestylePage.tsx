@@ -1,10 +1,18 @@
 import React from 'react';
+import { useParams } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { ProductCard } from '../components/ui/ProductCard';
-import { getProductsByCategory } from '../data/products';
+import { LoadingState, ErrorState, EmptyState } from '../components/ui/StateViews';
+import { useProducts } from '../hooks/useApi';
 
 export function LifestylePage() {
-  const lifestyleProducts = getProductsByCategory('lifestyle');
+  const { subcategory } = useParams<{ subcategory: string }>();
+  const { data, loading, error, reload } = useProducts(
+    subcategory ? { category: 'lifestyle', subcategory } : { category: 'lifestyle' }
+  );
+
+  const lifestyleProducts = data?.data ?? [];
+  const total = data?.total ?? 0;
 
   return (
     <main>
@@ -36,24 +44,39 @@ export function LifestylePage() {
 
       <section className="kien-section bg-white">
         <div className="kien-container">
-          <div className="flex items-center justify-between mb-10">
-            <p className="text-sm text-kien-grey">
-              {lifestyleProducts.length} {lifestyleProducts.length === 1 ? 'Product' : 'Products'}
-            </p>
-          </div>
+          {loading ? (
+            <LoadingState label="Loading Products" />
+          ) : error ? (
+            <ErrorState message={error} onRetry={reload} />
+          ) : (
+            <>
+              <div className="flex items-center justify-between mb-10">
+                <p className="text-sm text-kien-grey">
+                  {total} {total === 1 ? 'Product' : 'Products'}
+                </p>
+              </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
-            {lifestyleProducts.map((product, index) => (
-              <motion.div
-                key={product.id}
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: index * 0.1 }}
-              >
-                <ProductCard product={product} />
-              </motion.div>
-            ))}
-          </div>
+              {lifestyleProducts.length === 0 ? (
+                <EmptyState
+                  title="No products here yet"
+                  message="New lifestyle products are coming soon. Check back shortly."
+                />
+              ) : (
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+                  {lifestyleProducts.map((product, index) => (
+                    <motion.div
+                      key={product.id}
+                      initial={{ opacity: 0, y: 20 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ duration: 0.5, delay: index * 0.1 }}
+                    >
+                      <ProductCard product={product} />
+                    </motion.div>
+                  ))}
+                </div>
+              )}
+            </>
+          )}
         </div>
       </section>
     </main>

@@ -1,10 +1,12 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { ProductCard } from '../components/ui/ProductCard';
-import { getNewArrivals } from '../data/products';
+import { LoadingState, ErrorState, EmptyState } from '../components/ui/StateViews';
+import { useProducts } from '../hooks/useApi';
 
 export function NewFeaturedPage() {
-  const newArrivals = getNewArrivals();
+  const { data, loading, error, reload } = useProducts({ newArrival: true, limit: 60 });
+  const newArrivals = data?.data ?? [];
 
   return (
     <main>
@@ -27,18 +29,29 @@ export function NewFeaturedPage() {
             </p>
           </motion.div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
-            {newArrivals.map((product, index) => (
-              <motion.div
-                key={product.id}
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: index * 0.1 }}
-              >
-                <ProductCard product={product} />
-              </motion.div>
-            ))}
-          </div>
+          {loading ? (
+            <LoadingState label="Loading Products" />
+          ) : error ? (
+            <ErrorState message={error} onRetry={reload} />
+          ) : newArrivals.length === 0 ? (
+            <EmptyState
+              title="No new arrivals yet"
+              message="The latest KIEN products will appear here as soon as they are released."
+            />
+          ) : (
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+              {newArrivals.map((product, index) => (
+                <motion.div
+                  key={product.id}
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.5, delay: index * 0.1 }}
+                >
+                  <ProductCard product={product} />
+                </motion.div>
+              ))}
+            </div>
+          )}
         </div>
       </section>
     </main>

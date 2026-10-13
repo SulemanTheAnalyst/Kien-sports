@@ -1,14 +1,15 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { categories } from '../../data/products';
+import { useCategories } from '../../hooks/useApi';
 
 interface MegaMenuProps {
   type: 'sport' | 'lifestyle';
 }
 
 export function MegaMenu({ type }: MegaMenuProps) {
-  const relevantCategories = categories.filter(c => c.world === type);
-  const activeCategories = relevantCategories.filter(c => c.hasProducts);
+  // Categories come from GET /categories?world=... (real availability flags).
+  const { data, loading, error } = useCategories(type);
+  const relevantCategories = data ?? [];
 
   return (
     <div className="absolute left-0 right-0 bg-white border-t border-kien-light-grey animate-slide-down shadow-lg">
@@ -18,24 +19,33 @@ export function MegaMenu({ type }: MegaMenuProps) {
             <h3 className="text-xs font-bold uppercase tracking-widest text-kien-grey mb-5">
               {type === 'sport' ? 'Sport' : 'Lifestyle'} Categories
             </h3>
-            <ul className="space-y-3">
-              {relevantCategories.map(cat => (
-                <li key={cat.slug}>
-                  {cat.hasProducts ? (
-                    <Link
-                      to={`/${type}/${cat.slug}`}
-                      className="text-sm font-medium text-kien-black hover:text-kien-grey transition-colors"
-                    >
-                      {cat.name}
-                    </Link>
-                  ) : (
-                    <span className="text-sm text-kien-grey/60 cursor-default">
-                      {cat.name} <span className="text-[10px]">Coming Soon</span>
-                    </span>
-                  )}
-                </li>
-              ))}
-            </ul>
+            {loading ? (
+              <p className="text-sm text-kien-grey/60">Loading categories…</p>
+            ) : error ? (
+              <p className="text-sm text-kien-grey/60">Categories are unavailable right now.</p>
+            ) : (
+              <ul className="space-y-3">
+                {relevantCategories.map(cat => (
+                  <li key={cat.slug}>
+                    {cat.hasProducts ? (
+                      <Link
+                        to={`/${type}/${cat.slug}`}
+                        className="text-sm font-medium text-kien-black hover:text-kien-grey transition-colors"
+                      >
+                        {cat.name}
+                      </Link>
+                    ) : (
+                      <span className="text-sm text-kien-grey/60 cursor-default">
+                        {cat.name} <span className="text-[10px]">Coming Soon</span>
+                      </span>
+                    )}
+                  </li>
+                ))}
+                {relevantCategories.length === 0 && (
+                  <li className="text-sm text-kien-grey/60">No categories yet.</li>
+                )}
+              </ul>
+            )}
           </div>
 
           <div>

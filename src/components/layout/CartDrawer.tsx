@@ -1,12 +1,31 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { X, Plus, Minus, Trash2 } from 'lucide-react';
 import { useCart } from '../../context/CartContext';
 import { Button } from '../ui/Button';
-import { products } from '../../data/products';
+import { kienApi } from '../../services/api';
+import { Product } from '../../types';
 
 export function CartDrawer() {
-  const { items, isOpen, closeCart, updateQuantity, removeItem, subtotal } = useCart();
+  const { items, isOpen, closeCart, updateQuantity, removeItem, subtotal, error, clearError, loading } = useCart();
+  const [suggestedProducts, setSuggestedProducts] = useState<Product[]>([]);
+
+  // Suggestions come from the live catalog (never hard-coded products).
+  useEffect(() => {
+    if (!isOpen || suggestedProducts.length > 0) return;
+    let cancelled = false;
+    kienApi.products
+      .list({ limit: 8 })
+      .then(result => {
+        if (!cancelled) setSuggestedProducts(result.data);
+      })
+      .catch(() => {
+        // If the catalog cannot be loaded we show no suggestions, not fake ones.
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [isOpen, suggestedProducts.length]);
 
   const formatPrice = (price: number) => {
     return new Intl.NumberFormat('en-IN', {
@@ -16,9 +35,9 @@ export function CartDrawer() {
     }).format(price);
   };
 
-  const suggestedProducts = products.filter(
-    p => !items.find(item => item.product.id === p.id)
-  ).slice(0, 2);
+  const suggestions = suggestedProducts
+    .filter(p => !items.find(item => item.productId === p.id))
+    .slice(0, 2);
 
   if (!isOpen) return null;
 
@@ -28,7 +47,7 @@ export function CartDrawer() {
       <div className="absolute inset-y-0 right-0 w-full max-w-md bg-white flex flex-col">
         <div className="flex items-center justify-between px-6 py-5 border-b border-kien-light-grey">
           <h2 className="text-sm font-bold uppercase tracking-widest">
-            Your Bag ({items.length})
+            Your Bag ({loading ? '—' : items.length})
           </h2>
           <button onClick={closeCart} className="p-1" aria-label="Close bag">
             <X className="w-5 h-5" />
@@ -38,7 +57,9 @@ export function CartDrawer() {
         <div className="flex-1 overflow-y-auto">
           {items.length === 0 ? (
             <div className="flex flex-col items-center justify-center h-full px-6 text-center">
-              <p className="text-sm text-kien-grey mb-6">Your bag is empty.</p>
+              <p className="text-sm text-kien-grey mb-6">
+                {loading ? 'Loading your bag…' : 'Your bag is empty.'}
+              </p>
               <Button variant="primary" onClick={closeCart}>
                 Continue Shopping
               </Button>
@@ -46,33 +67,40 @@ export function CartDrawer() {
           ) : (
             <div className="px-6 py-4 space-y-6">
               {items.map(item => (
-                <div key={item.product.id} className="flex gap-4">
+                <div key={item.id} className="flex gap-4">
                   <Link
-                    to={`/products/${item.product.slug}`}
+                    to={`/products/${item.slug}`}
                     onClick={closeCart}
                     className="w-20 h-24 bg-kien-stone flex-shrink-0 overflow-hidden"
                   >
-                    <img
-                      src={item.product.images[0]}
-                      alt={item.product.name}
-                      className="w-full h-full object-cover"
-                    />
+                    {item.image ? (
+                      <img
+                        src={item.image}
+                        alt={item.name}
+                        className="w-full h-full object-cover"
+                      />
+                    ) : (
+                      <span className="w-full h-full flex items-center justify-center text-[10px] uppercase tracking-wider text-kien-grey">KIEN</span>
+                    )}
                   </Link>
                   <div className="flex-1 min-w-0">
                     <Link
-                      to={`/products/${item.product.slug}`}
+                      to={`/products/${item.slug}`}
                       onClick={closeCart}
                       className="text-sm font-semibold hover:text-kien-grey transition-colors line-clamp-1"
                     >
-                      {item.product.name}
+                      {item.name}
                     </Link>
-                    <p className="text-xs text-kien-grey mt-0.5">{item.selectedColor}</p>
-                    <p className="text-sm font-bold mt-1">{formatPrice(item.product.price)}</p>
+                    <p className="text-xs text-kien-grey mt-0.5">
+                      {item.color}
+                      {item.size ? ` — ${item.size}` : ''}
+                    </p>
+                    <p className="text-sm font-bold mt-1">{formatPrice(item.unitPrice)}</p>
 
                     <div className="flex items-center justify-between mt-3">
                       <div className="flex items-center border border-kien-light-grey">
                         <button
-                          onClick={() => updateQuantity(item.product.id, item.quantity - 1)}
+                          onClick={() => updateQuantity(item.id, item.quantity - 1)}
                           className="p-1.5 hover:bg-kien-stone transition-colors"
                           aria-label="Decrease quantity"
                         >
@@ -80,7 +108,7 @@ export function CartDrawer() {
                         </button>
                         <span className="px-3 text-xs font-semibold">{item.quantity}</span>
                         <button
-                          onClick={() => updateQuantity(item.product.id, item.quantity + 1)}
+                          onClick={() => updateQuantity(item.id, item.quantity + 1)}
                           className="p-1.5 hover:bg-kien-stone transition-colors"
                           aria-label="Increase quantity"
                         >
@@ -88,7 +116,7 @@ export function CartDrawer() {
                         </button>
                       </div>
                       <button
-                        onClick={() => removeItem(item.product.id)}
+                        onClick={() => removeItem(item.id)}
                         className="p-1.5 text-kien-grey hover:text-kien-black transition-colors"
                         aria-label="Remove item"
                       >
@@ -99,13 +127,13 @@ export function CartDrawer() {
                 </div>
               ))}
 
-              {suggestedProducts.length > 0 && (
+              {suggestions.length > 0 && (
                 <div className="pt-6 border-t border-kien-light-grey">
                   <h3 className="text-xs font-bold uppercase tracking-widest text-kien-grey mb-4">
                     You May Also Like
                   </h3>
                   <div className="space-y-3">
-                    {suggestedProducts.map(product => (
+                    {suggestions.map(product => (
                       <Link
                         key={product.id}
                         to={`/products/${product.slug}`}
@@ -130,6 +158,15 @@ export function CartDrawer() {
           )}
         </div>
 
+        {error && (
+          <div className="px-6 py-3 bg-kien-stone border-t border-kien-light-grey flex items-center justify-between gap-4">
+            <p className="text-xs text-kien-black">{error}</p>
+            <button onClick={clearError} className="p-1 text-kien-grey hover:text-kien-black" aria-label="Dismiss error">
+              <X className="w-3.5 h-3.5" />
+            </button>
+          </div>
+        )}
+
         {items.length > 0 && (
           <div className="px-6 py-5 border-t border-kien-light-grey space-y-4">
             <div className="flex items-center justify-between">
@@ -137,9 +174,11 @@ export function CartDrawer() {
               <span className="text-sm font-bold">{formatPrice(subtotal)}</span>
             </div>
             <p className="text-[11px] text-kien-grey">Shipping calculated at checkout.</p>
-            <Button variant="primary" className="w-full">
-              Checkout
-            </Button>
+            <Link to="/checkout" onClick={closeCart}>
+              <Button variant="primary" className="w-full">
+                Checkout
+              </Button>
+            </Link>
             <button
               onClick={closeCart}
               className="w-full text-center text-xs font-medium uppercase tracking-wider text-kien-grey hover:text-kien-black transition-colors py-2"

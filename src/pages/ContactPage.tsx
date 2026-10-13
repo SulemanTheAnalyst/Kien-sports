@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { Mail, Phone, MapPin, Clock, Send } from 'lucide-react';
 import { Button } from '../components/ui/Button';
+import { kienApi, ApiError } from '../services/api';
 
 export function ContactPage() {
   const [formData, setFormData] = useState({
@@ -10,9 +11,30 @@ export function ContactPage() {
     subject: '',
     message: '',
   });
+  const [submitting, setSubmitting] = useState(false);
+  const [submitMessage, setSubmitMessage] = useState<string | null>(null);
+  const [submitError, setSubmitError] = useState<string | null>(null);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  // POST /contact — real submission, real confirmation, no fake success states.
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    setSubmitting(true);
+    setSubmitMessage(null);
+    setSubmitError(null);
+    try {
+      await kienApi.contact({
+        name: formData.name.trim(),
+        email: formData.email.trim(),
+        subject: formData.subject as 'order' | 'product' | 'return' | 'partnership' | 'press' | 'other',
+        message: formData.message.trim(),
+      });
+      setSubmitMessage('Thank you. Your message has been sent and our team will reply shortly.');
+      setFormData({ name: '', email: '', subject: '', message: '' });
+    } catch (err) {
+      setSubmitError(err instanceof ApiError ? err.message : 'Could not send your message. Please try again.');
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -115,6 +137,7 @@ export function ContactPage() {
                       className="w-full px-4 py-3 border border-kien-light-grey text-sm focus:border-kien-black focus:outline-none"
                       placeholder="Your name"
                       required
+                      maxLength={120}
                     />
                   </div>
                   <div>
@@ -128,6 +151,7 @@ export function ContactPage() {
                       className="w-full px-4 py-3 border border-kien-light-grey text-sm focus:border-kien-black focus:outline-none"
                       placeholder="your@email.com"
                       required
+                      maxLength={254}
                     />
                   </div>
                 </div>
@@ -161,11 +185,15 @@ export function ContactPage() {
                     className="w-full px-4 py-3 border border-kien-light-grey text-sm focus:border-kien-black focus:outline-none resize-none"
                     placeholder="How can we help?"
                     required
+                    minLength={3}
+                    maxLength={5000}
                   />
                 </div>
-                <Button type="submit" variant="primary" className="w-full">
+                {submitMessage && <p className="text-sm text-kien-grey">{submitMessage}</p>}
+                {submitError && <p className="text-sm text-kien-black bg-kien-stone px-4 py-3">{submitError}</p>}
+                <Button type="submit" variant="primary" className="w-full" disabled={submitting}>
                   <Send className="w-4 h-4 mr-2" />
-                  Send Message
+                  {submitting ? 'Sending…' : 'Send Message'}
                 </Button>
               </form>
             </motion.div>

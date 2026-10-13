@@ -3,14 +3,14 @@ import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { useScrollReveal } from '../../hooks/useScrollReveal';
 import { Button } from '../ui/Button';
-import { getProductsByCategory } from '../../data/products';
+import { useProducts } from '../../hooks/useApi';
 import { useCart } from '../../context/CartContext';
 import { ShoppingBag } from 'lucide-react';
 
 export function LifestyleSection() {
   const { ref, isVisible } = useScrollReveal(0.1);
-  const lifestyleProducts = getProductsByCategory('lifestyle');
-  const product = lifestyleProducts[0];
+  const { data, loading, error } = useProducts({ category: 'lifestyle', limit: 1 });
+  const product = data?.data?.[0];
   const { addItem } = useCart();
 
   const formatPrice = (price: number) => {
@@ -21,7 +21,25 @@ export function LifestyleSection() {
     }).format(price);
   };
 
-  if (!product) return null;
+  const firstAvailableVariant = product?.variants?.find(v => v.availableQty > 0);
+
+  const handleQuickAdd = () => {
+    if (!product || !firstAvailableVariant) return;
+    void addItem(product, firstAvailableVariant.colorName, firstAvailableVariant.size ?? undefined).catch(() => undefined);
+  };
+
+  if (loading) {
+    return (
+      <section ref={ref} className="kien-section bg-kien-stone">
+        <div className="kien-container">
+          <p className="text-sm text-kien-grey">Loading lifestyle products…</p>
+        </div>
+      </section>
+    );
+  }
+
+  // If the API returns no lifestyle products we show nothing rather than a fake product.
+  if (error || !product) return null;
 
   return (
     <section ref={ref} className="kien-section bg-kien-stone">
@@ -97,7 +115,8 @@ export function LifestyleSection() {
               <Button
                 variant="secondary"
                 size="lg"
-                onClick={() => addItem(product, product.colors[0].name)}
+                onClick={handleQuickAdd}
+                disabled={!firstAvailableVariant}
               >
                 <ShoppingBag className="w-4 h-4 mr-2" />
                 Quick Add
