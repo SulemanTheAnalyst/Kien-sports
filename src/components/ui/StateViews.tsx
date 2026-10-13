@@ -1,4 +1,3 @@
-import React from 'react';
 import { AlertCircle, Package } from 'lucide-react';
 import { Button } from './Button';
 

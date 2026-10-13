@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { User, Package, MapPin, Heart, Settings, LogOut, ChevronRight, Plus } from 'lucide-react';
+import { Package, MapPin, Heart, Settings, LogOut, Plus } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { kienApi, ApiError } from '../services/api';
 import { Button } from '../components/ui/Button';

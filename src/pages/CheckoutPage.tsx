@@ -12,8 +12,8 @@ type CheckoutPhase = 'form' | 'processing' | 'confirming' | 'done' | 'failed';
 interface RazorpayCheatSheet {
   key: string;
   order_id: string;
-  amount: number;
-  currency: string;
+  amount?: number;
+  currency?: string;
   name: string;
   handler: (response: { razorpay_payment_id: string }) => void;
   modal?: { ondismiss?: () => void };
@@ -187,7 +187,7 @@ export function CheckoutPage() {
       const rzp = new window.Razorpay({
         key: payload.keyId, // public key id only; no secrets reach the browser
         order_id: payload.orderId,
-        amount: payload.amount,
+        amount: payload.amount ?? 0,
         currency: payload.currency ?? 'INR',
         name: 'KIEN Sports',
         handler: () => {
