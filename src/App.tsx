@@ -1,5 +1,5 @@
 import React from 'react';
-import { BrowserRouter, Routes, Route } from 'react-router-dom';
+import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
 import { AuthProvider } from './context/AuthContext';
 import { CartProvider } from './context/CartContext';
 import { Header } from './components/layout/Header';
@@ -21,16 +21,17 @@ import { ReturnsPage } from './pages/ReturnsPage';
 import { SizeGuidePage } from './pages/SizeGuidePage';
 import { ContactPage } from './pages/ContactPage';
 import { CheckoutPage } from './pages/CheckoutPage';
+import AdminApp from './admin/AdminApp';
 
 function ScrollToTop() {
-  const { pathname } = window.location;
+  const { pathname } = useLocation();
   React.useEffect(() => {
     window.scrollTo(0, 0);
   }, [pathname]);
   return null;
 }
 
-function AppContent() {
+function CustomerSite() {
   return (
     <div className="min-h-screen flex flex-col">
       <Header />
@@ -61,6 +62,16 @@ function AppContent() {
       <CartDrawer />
     </div>
   );
+}
+
+function AppContent() {
+  const { pathname } = useLocation();
+  // The admin panel is a separate experience: no customer header/footer,
+  // its own navigation and its own access control.
+  if (pathname === '/admin' || pathname.startsWith('/admin/')) {
+    return <AdminApp />;
+  }
+  return <CustomerSite />;
 }
 
 function App() {

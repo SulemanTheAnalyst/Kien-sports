@@ -1,0 +1,405 @@
+/**
+ * Types for the KIEN Sports admin panel.
+ *
+ * All data comes from the real backend; money values are rupee integers
+ * unless a field is explicitly suffixed with Paise (raw Prisma records
+ * returned by some admin endpoints store paise and are converted at display
+ * time).
+ */
+
+export interface AdminPaged<T> {
+  data: T[];
+  page: number;
+  limit: number;
+  total: number;
+}
+
+// ---- Dashboard ----
+
+export interface AdminDashboardSummary {
+  orders: {
+    total: number;
+    byStatus: Record<string, number>;
+    pendingFulfilment: number;
+  };
+  products: { total: number; active: number; lowStockCount: number };
+  customers: { total: number };
+  /**
+   * grossSales  = sum of order totals with paymentStatus PAID, excluding
+   *               CANCELLED orders. Pending/failed/COD-unpaid excluded.
+   * refundsTotal= sum of PROCESSED refunds.
+   * netSales    = grossSales - refundsTotal.
+   */
+  sales: { grossSales: number; refundsTotal: number; netSales: number; paidOrders: number };
+  recentOrders: {
+    orderNumber: string;
+    email: string;
+    status: string;
+    paymentStatus: string;
+    total: number;
+    createdAt: string;
+  }[];
+  bestSellers: {
+    productId: string | null;
+    productName: string;
+    productSlug: string | null;
+    sku: string | null;
+    unitsSold: number;
+    revenue: number;
+  }[];
+  salesByDay: { date: string; orders: number; revenue: number }[];
+  lowStockItems: { sku: string; product: string; availableQty: number; threshold: number }[];
+}
+
+// ---- Products ----
+
+export type AdminProductStatus = 'DRAFT' | 'ACTIVE' | 'ARCHIVED';
+
+export interface AdminProductVariant {
+  id: string;
+  sku: string;
+  colorName: string;
+  colorHex: string;
+  size: string | null;
+  /** Rupee price override; null = inherits product price. */
+  price: number | null;
+  isActive: boolean;
+  inventory: {
+    availableQty: number;
+    reservedQty: number;
+    soldQty: number;
+    lowStockThreshold: number;
+    updatedAt: string;
+  } | null;
+}
+
+export interface AdminProduct {
+  id: string;
+  slug: string;
+  name: string;
+  shortDescription: string;
+  description: string;
+  status: AdminProductStatus;
+  price: number;
+  compareAtPrice: number | null;
+  categorySlug: string;
+  categoryName: string;
+  categoryWorld: string;
+  collectionSlug: string | null;
+  collectionName: string | null;
+  isFeatured: boolean;
+  isNewArrival: boolean;
+  isBestSeller: boolean;
+  dimensions: string | null;
+  weightGrams: number | null;
+  capacity: string | null;
+  materials: string[];
+  tags: string[];
+  seoTitle: string | null;
+  seoDescription: string | null;
+  images: { id: string; url: string; alt: string | null; colorName: string | null; sortOrder: number }[];
+  features: { id: string; title: string; description: string; icon: string | null; sortOrder: number }[];
+  variants: AdminProductVariant[];
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface AdminProductVariantInput {
+  sku: string;
+  colorName: string;
+  colorHex: string;
+  size?: string | null;
+  price?: number;
+  inventoryQty?: number;
+}
+
+export interface AdminProductCreateInput {
+  slug: string;
+  name: string;
+  shortDescription: string;
+  description: string;
+  categorySlug: string;
+  collectionSlug?: string | null;
+  status: AdminProductStatus;
+  price: number;
+  compareAtPrice?: number | null;
+  isFeatured: boolean;
+  isNewArrival: boolean;
+  isBestSeller: boolean;
+  dimensions?: string | null;
+  weightGrams?: number | null;
+  capacity?: string | null;
+  materials: string[];
+  tags: string[];
+  seoTitle?: string | null;
+  seoDescription?: string | null;
+  images: { url: string; alt?: string; colorName?: string }[];
+  features: { title: string; description: string; icon?: string }[];
+  variants: AdminProductVariantInput[];
+}
+
+export type AdminProductUpdateInput = Partial<AdminProductCreateInput>;
+
+// ---- Inventory ----
+
+export interface AdminInventoryVariant {
+  id: string;
+  productId: string;
+  sku: string;
+  colorName: string;
+  colorHex: string;
+  size: string | null;
+  pricePaise: number | null;
+  isActive: boolean;
+  product: { id: string; name: string; slug: string; status: string };
+  inventory: {
+    variantId: string;
+    availableQty: number;
+    reservedQty: number;
+    soldQty: number;
+    lowStockThreshold: number;
+    updatedAt: string;
+  } | null;
+}
+
+export interface AdminInventoryMovement {
+  id: string;
+  variantId: string;
+  deltaQty: number;
+  type: string;
+  reference: string | null;
+  actorId: string | null;
+  createdAt: string;
+  variant: { sku: string; product: { name: string } };
+}
+
+export interface AdminInventoryAdjustInput {
+  sku: string;
+  deltaQty: number;
+  type: 'RESTOCK' | 'ADJUST';
+  reason?: string;
+}
+
+// ---- Orders (raw Prisma records; *Paise fields) ----
+
+export interface AdminOrderItemRecord {
+  id: string;
+  orderId: string;
+  variantId: string | null;
+  productName: string;
+  productSlug: string;
+  sku: string;
+  colorName: string;
+  size: string | null;
+  quantity: number;
+  unitPricePaise: number;
+  lineTotalPaise: number;
+}
+
+export interface AdminPaymentBaseRecord {
+  id: string;
+  orderId: string;
+  provider: string;
+  providerOrderId: string | null;
+  providerPaymentId: string | null;
+  method: string;
+  amountPaise: number;
+  status: string;
+  webhookVerifiedAt: string | null;
+  createdAt: string;
+}
+
+export interface AdminShipmentBaseRecord {
+  id: string;
+  orderId: string;
+  carrier: string | null;
+  trackingNumber: string | null;
+  status: string;
+  shippedAt: string | null;
+  deliveredAt: string | null;
+  createdAt: string;
+}
+
+export interface AdminOrderRecord {
+  id: string;
+  orderNumber: string;
+  userId: string | null;
+  email: string;
+  status: string;
+  paymentStatus: string;
+  subtotalPaise: number;
+  discountPaise: number;
+  shippingPaise: number;
+  taxPaise: number;
+  totalPaise: number;
+  shippingAddress: Record<string, unknown>;
+  placedAt: string | null;
+  createdAt: string;
+  updatedAt: string;
+  items: AdminOrderItemRecord[];
+  payments: AdminPaymentBaseRecord[];
+  shipments: AdminShipmentBaseRecord[];
+}
+
+export interface AdminOrderStatusEvent {
+  id: string;
+  orderId: string;
+  fromStatus: string;
+  toStatus: string;
+  note: string | null;
+  actorId: string | null;
+  createdAt: string;
+}
+
+export interface AdminReturnRequestRecord {
+  id: string;
+  orderId: string;
+  orderItemId: string;
+  userId: string | null;
+  reason: string;
+  status: string;
+  refundAmountPaise: number;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface AdminOrderDetail extends AdminOrderRecord {
+  statusEvents: AdminOrderStatusEvent[];
+  returnRequests: AdminReturnRequestRecord[];
+  user: { id: string; email: string; firstName: string; lastName: string } | null;
+}
+
+// ---- Customers ----
+
+export interface AdminCustomerSummary {
+  id: string;
+  email: string;
+  firstName: string;
+  lastName: string;
+  phone: string | null;
+  emailVerified: boolean;
+  isActive: boolean;
+  roles: string[];
+  totalOrders: number;
+  paidOrders: number;
+  lifetimeValue: number;
+  createdAt: string;
+}
+
+export interface AdminCustomerDetail {
+  id: string;
+  email: string;
+  firstName: string;
+  lastName: string;
+  phone: string | null;
+  emailVerified: boolean;
+  isActive: boolean;
+  createdAt: string;
+  roles: string[];
+  addresses: {
+    id: string;
+    label: string;
+    firstName: string;
+    lastName: string;
+    line1: string;
+    line2: string | null;
+    city: string;
+    state: string;
+    pincode: string;
+    phone: string;
+    isDefault: boolean;
+  }[];
+  orders: {
+    orderNumber: string;
+    status: string;
+    paymentStatus: string;
+    total: number;
+    createdAt: string;
+  }[];
+}
+
+// ---- Payments / shipments / returns ----
+
+export interface AdminPaymentRecord {
+  id: string;
+  orderId: string;
+  orderNumber: string;
+  orderEmail: string;
+  provider: string;
+  providerOrderId: string | null;
+  providerPaymentId: string | null;
+  method: string;
+  amount: number;
+  status: string;
+  webhookVerifiedAt: string | null;
+  createdAt: string;
+}
+
+export interface AdminShipmentRecord extends AdminShipmentBaseRecord {
+  order: { orderNumber: string; email: string; status: string };
+}
+
+export interface AdminRefundRecord {
+  id: string;
+  returnRequestId: string;
+  provider: string;
+  providerRefundId: string | null;
+  amountPaise: number;
+  status: string;
+  createdAt: string;
+}
+
+export interface AdminReturnRecord {
+  id: string;
+  orderId: string;
+  orderItemId: string;
+  userId: string | null;
+  reason: string;
+  status: string;
+  refundAmountPaise: number;
+  createdAt: string;
+  updatedAt: string;
+  order: {
+    orderNumber: string;
+    items: AdminOrderItemRecord[];
+  };
+  refunds: AdminRefundRecord[];
+}
+
+// ---- Reviews / contact / newsletter / audit ----
+
+export interface AdminReviewRecord {
+  id: string;
+  productId: string;
+  userId: string;
+  rating: number;
+  title: string | null;
+  body: string;
+  isVerifiedPurchase: boolean;
+  moderationStatus: string;
+  publishedAt: string | null;
+  createdAt: string;
+  product: { name: string; slug: string };
+  user: { email: string };
+}
+
+export interface AdminContactMessage {
+  id: string;
+  name: string;
+  email: string;
+  subject: string;
+  message: string;
+  status: string;
+  createdAt: string;
+}
+
+export interface AdminAuditLog {
+  id: string;
+  actorId: string | null;
+  action: string;
+  entity: string;
+  entityId: string | null;
+  diff: Record<string, unknown> | null;
+  ip: string | null;
+  createdAt: string;
+}

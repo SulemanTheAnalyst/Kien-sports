@@ -116,18 +116,31 @@ export interface RequestOptions {
   auth?: boolean;
 }
 
-export async function apiRequest<T>(path: string, opts: RequestOptions = {}): Promise<T> {
+const buildUrl = (path: string, params?: RequestOptions['params']): string => {
   const url = new URL(`${API_BASE_URL}${path}`);
-  if (opts.params) {
-    for (const [key, value] of Object.entries(opts.params)) {
+  if (params) {
+    for (const [key, value] of Object.entries(params)) {
       if (value !== undefined && value !== null && value !== '') {
         url.searchParams.set(key, String(value));
       }
     }
   }
+  return url.toString();
+};
 
+const toApiError = (status: number, body: unknown): ApiError => {
+  const envelope = body as { error?: { code?: string; message?: string; details?: unknown } } | null;
+  return new ApiError(
+    status,
+    envelope?.error?.code ?? `HTTP_${status}`,
+    envelope?.error?.message ?? statusMessage(status),
+    envelope?.error?.details,
+  );
+};
+
+const performRequest = async (path: string, opts: RequestOptions): Promise<{ res: Response; body: unknown }> => {
   const doFetch = (): Promise<Response> =>
-    fetch(url.toString(), {
+    fetch(buildUrl(path, opts.params), {
       method: opts.method ?? 'GET',
       credentials: 'include',
       headers: {
@@ -162,22 +175,32 @@ export async function apiRequest<T>(path: string, opts: RequestOptions = {}): Pr
       body = null;
     }
   }
+  return { res, body };
+};
 
-  if (!res.ok) {
-    const envelope = body as { error?: { code?: string; message?: string; details?: unknown } } | null;
-    throw new ApiError(
-      res.status,
-      envelope?.error?.code ?? `HTTP_${res.status}`,
-      envelope?.error?.message ?? statusMessage(res.status),
-      envelope?.error?.details,
-    );
-  }
-
+export async function apiRequest<T>(path: string, opts: RequestOptions = {}): Promise<T> {
+  const { res, body } = await performRequest(path, opts);
+  if (!res.ok) throw toApiError(res.status, body);
   const envelope = body as { data?: unknown } | null;
   if (envelope === null || typeof envelope !== 'object' || !('data' in envelope)) {
     throw new ApiError(res.status, 'BAD_RESPONSE', 'The server returned an unexpected response.');
   }
   return envelope.data as T;
+}
+
+/**
+ * Same request layer, error handling and token refresh as apiRequest, but
+ * returns the complete response body. Used by the admin API for list
+ * endpoints whose pagination fields (page/limit/total) sit alongside the
+ * data envelope instead of inside it.
+ */
+export async function apiRequestEnvelope<T>(path: string, opts: RequestOptions = {}): Promise<T> {
+  const { res, body } = await performRequest(path, opts);
+  if (!res.ok) throw toApiError(res.status, body);
+  if (body === null || typeof body !== 'object') {
+    throw new ApiError(res.status, 'BAD_RESPONSE', 'The server returned an unexpected response.');
+  }
+  return body as T;
 }
 
 // ---- Catalog ----
