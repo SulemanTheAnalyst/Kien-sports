@@ -154,8 +154,9 @@ function AdminLayout() {
 export default function AdminApp() {
   return (
     <Routes>
-      <Route path="/login" element={<AdminLoginPage />} />
+      <Route path="/admin/login" element={<AdminLoginPage />} />
       <Route
+        path="/admin"
         element={
           <RequireAdmin>
             <AdminLayout />
