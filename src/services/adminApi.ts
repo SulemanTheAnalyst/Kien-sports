@@ -1,0 +1,129 @@
+import { apiRequest, apiRequestEnvelope } from './api';
+import type {
+  AdminAuditLog,
+  AdminContactMessage,
+  AdminCustomerDetail,
+  AdminCustomerSummary,
+  AdminDashboardSummary,
+  AdminInventoryAdjustInput,
+  AdminInventoryMovement,
+  AdminInventoryVariant,
+  AdminOrderDetail,
+  AdminOrderRecord,
+  AdminPaymentRecord,
+  AdminProduct,
+  AdminProductCreateInput,
+  AdminProductStatus,
+  AdminProductUpdateInput,
+  AdminReturnRecord,
+  AdminReviewRecord,
+  AdminShipmentRecord,
+  AdminPaged,
+} from '../admin/types';
+
+/**
+ * KIEN Sports admin API.
+ *
+ * Same request layer as the customer API (services/api.ts): same base URL,
+ * envelope handling, ApiError parsing, in-memory access token and transparent
+ * refresh. Every call is sent with auth: true; the backend independently
+ * enforces the ADMIN role for all /admin endpoints.
+ */
+export const adminApi = {
+  dashboard: {
+    summary: (signal?: AbortSignal) =>
+      apiRequest<AdminDashboardSummary>('/admin/dashboard/summary', { auth: true, signal }),
+  },
+
+  products: {
+    list: (
+      params: { search?: string; status?: AdminProductStatus; category?: string; page?: number; limit?: number } = {},
+      signal?: AbortSignal,
+    ) => apiRequestEnvelope<AdminPaged<AdminProduct>>('/admin/catalog/products', { params, auth: true, signal }),
+    create: (body: AdminProductCreateInput) =>
+      apiRequest<{ id: string; slug: string }>('/admin/products', { method: 'POST', auth: true, body }),
+    update: (id: string, body: AdminProductUpdateInput) =>
+      apiRequest<{ id: string; slug: string }>(`/admin/products/${encodeURIComponent(id)}`, {
+        method: 'PATCH',
+        auth: true,
+        body,
+      }),
+  },
+
+  inventory: {
+    list: (params: { search?: string; page?: number; limit?: number } = {}, signal?: AbortSignal) =>
+      apiRequestEnvelope<AdminPaged<AdminInventoryVariant>>('/admin/inventory', { params, auth: true, signal }),
+    movements: (params: { sku?: string; page?: number; limit?: number } = {}, signal?: AbortSignal) =>
+      apiRequestEnvelope<AdminPaged<AdminInventoryMovement>>('/admin/inventory/movements', { params, auth: true, signal }),
+    lowStock: () => apiRequest<{ sku: string; product: string; availableQty: number; threshold: number }[]>('/admin/inventory/low-stock', { auth: true }),
+    adjust: (body: AdminInventoryAdjustInput) =>
+      apiRequest<{ sku: string; availableQty: number }>('/admin/inventory/adjust', { method: 'POST', auth: true, body }),
+  },
+
+  orders: {
+    list: (params: { status?: string; page?: number; limit?: number } = {}, signal?: AbortSignal) =>
+      apiRequestEnvelope<AdminPaged<AdminOrderRecord>>('/admin/orders', { params, auth: true, signal }),
+    detail: (orderNumber: string, signal?: AbortSignal) =>
+      apiRequest<AdminOrderDetail>(`/admin/orders/${encodeURIComponent(orderNumber)}`, { auth: true, signal }),
+    transition: (orderNumber: string, body: { toStatus: string; note?: string }) =>
+      apiRequest<{ orderNumber: string; status: string }>(`/admin/orders/${encodeURIComponent(orderNumber)}/transition`, {
+        method: 'POST',
+        auth: true,
+        body,
+      }),
+  },
+
+  customers: {
+    list: (params: { search?: string; page?: number; limit?: number } = {}, signal?: AbortSignal) =>
+      apiRequestEnvelope<AdminPaged<AdminCustomerSummary>>('/admin/customers', { params, auth: true, signal }),
+    detail: (id: string, signal?: AbortSignal) =>
+      apiRequest<AdminCustomerDetail>(`/admin/customers/${encodeURIComponent(id)}`, { auth: true, signal }),
+  },
+
+  payments: {
+    list: (params: { status?: string; page?: number; limit?: number } = {}, signal?: AbortSignal) =>
+      apiRequestEnvelope<AdminPaged<AdminPaymentRecord>>('/admin/payments', { params, auth: true, signal }),
+  },
+
+  shipments: {
+    list: (params: { status?: string; page?: number; limit?: number } = {}, signal?: AbortSignal) =>
+      apiRequestEnvelope<AdminPaged<AdminShipmentRecord>>('/admin/shipments', { params, auth: true, signal }),
+    update: (id: string, body: { carrier?: string; trackingNumber?: string; status?: string }) =>
+      apiRequest<AdminShipmentRecord>(`/admin/shipments/${encodeURIComponent(id)}`, { method: 'PATCH', auth: true, body }),
+  },
+
+  returns: {
+    list: (params: { status?: string } = {}, signal?: AbortSignal) =>
+      apiRequest<AdminReturnRecord[]>('/admin/returns', { params, auth: true, signal }),
+    update: (id: string, body: { status: string }) =>
+      apiRequest<AdminReturnRecord>(`/admin/returns/${encodeURIComponent(id)}`, { method: 'PATCH', auth: true, body }),
+  },
+
+  reviews: {
+    list: (params: { status?: string } = {}, signal?: AbortSignal) =>
+      apiRequest<AdminReviewRecord[]>('/admin/reviews', { params, auth: true, signal }),
+    moderate: (id: string, body: { status: 'APPROVED' | 'REJECTED'; note?: string }) =>
+      apiRequest<{ id: string; moderationStatus: string }>(`/admin/reviews/${encodeURIComponent(id)}/moderate`, {
+        method: 'PATCH',
+        auth: true,
+        body,
+      }),
+  },
+
+  contact: {
+    list: (params: { status?: string } = {}, signal?: AbortSignal) =>
+      apiRequest<AdminContactMessage[]>('/admin/contact', { params, auth: true, signal }),
+    update: (id: string, body: { status: 'NEW' | 'IN_PROGRESS' | 'RESOLVED' }) =>
+      apiRequest<AdminContactMessage>(`/admin/contact/${encodeURIComponent(id)}`, { method: 'PATCH', auth: true, body }),
+  },
+
+  newsletter: {
+    list: (signal?: AbortSignal) =>
+      apiRequest<{ email: string; createdAt: string }[]>('/admin/newsletter/subscribers', { auth: true, signal }),
+  },
+
+  auditLogs: {
+    list: (page = 1, signal?: AbortSignal) =>
+      apiRequestEnvelope<{ data: AdminAuditLog[]; page: number }>('/admin/audit-logs', { params: { page }, auth: true, signal }),
+  },
+};
