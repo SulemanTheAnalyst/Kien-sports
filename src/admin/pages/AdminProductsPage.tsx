@@ -41,7 +41,7 @@ export function AdminProductsPage() {
           <h1 className="text-xl font-semibold text-neutral-900">Products</h1>
           <p className="mt-1 text-sm text-neutral-500">Manage the KIEN catalog. Prices are in rupees.</p>
         </div>
-        <Link to="/admin/products/new" className="rounded-md bg-neutral-900 px-4 py-2 text-sm font-medium text-white hover:bg-neutral-800">
+        <Link to="/studio/products/new" className="rounded-md bg-neutral-900 px-4 py-2 text-sm font-medium text-white hover:bg-neutral-800">
           + New Product
         </Link>
       </div>
@@ -92,7 +92,7 @@ export function AdminProductsPage() {
                   return (
                     <tr key={p.id} className="hover:bg-neutral-50">
                       <Td>
-                        <Link to={`/admin/products/${encodeURIComponent(p.slug)}`} className="font-medium text-neutral-900 hover:underline">
+                        <Link to={`/studio/products/${encodeURIComponent(p.slug)}`} className="font-medium text-neutral-900 hover:underline">
                           {p.name}
                         </Link>
                         <div className="text-xs text-neutral-500">{p.slug}</div>

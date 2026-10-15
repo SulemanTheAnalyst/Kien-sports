@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  KIEN Sports sitemap - https://kiensports.com/sitemap.xml
+  Public, indexable pages only. Product detail pages are database-driven
+  and served from /products/:slug; add their URLs here when published
+  products exist (the production catalog is currently empty). No lastmod
+  dates are emitted because no reliable modification timestamps are
+  available for these static pages.
+-->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://kiensports.com/</loc></url>
+  <url><loc>https://kiensports.com/sport</loc></url>
+  <url><loc>https://kiensports.com/lifestyle</loc></url>
+  <url><loc>https://kiensports.com/new</loc></url>
+  <url><loc>https://kiensports.com/about</loc></url>
+  <url><loc>https://kiensports.com/contact</loc></url>
+  <url><loc>https://kiensports.com/shipping</loc></url>
+  <url><loc>https://kiensports.com/returns</loc></url>
+  <url><loc>https://kiensports.com/size-guide</loc></url>
+  <url><loc>https://kiensports.com/privacy</loc></url>
+  <url><loc>https://kiensports.com/terms</loc></url>
+  <url><loc>https://kiensports.com/faqs</loc></url>
+</urlset>

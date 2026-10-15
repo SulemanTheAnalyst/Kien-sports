@@ -1,0 +1,18 @@
+# KIEN Sports - https://kiensports.com
+# Crawling policy. This file controls crawl behaviour only; it is not an
+# access-control mechanism. Private areas remain protected by
+# authentication and server-side authorization.
+
+User-agent: *
+Allow: /
+
+# Administrative panel (current and legacy URLs)
+Disallow: /studio
+Disallow: /admin
+
+# Private / transactional customer pages
+Disallow: /account
+Disallow: /wishlist
+Disallow: /checkout
+
+Sitemap: https://kiensports.com/sitemap.xml

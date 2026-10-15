@@ -216,7 +216,7 @@ export function AdminProductEditPage() {
           })),
         };
         const created = await adminApi.products.create(body);
-        navigate(`/admin/products/${encodeURIComponent(created.slug)}`, { replace: true });
+        navigate(`/studio/products/${encodeURIComponent(created.slug)}`, { replace: true });
       } else if (product) {
         await adminApi.products.update(product.id, {
           name: name.trim(),
@@ -270,7 +270,7 @@ export function AdminProductEditPage() {
             {product ? product.slug : 'All changes are validated and audit-logged by the backend.'}
           </p>
         </div>
-        <Link to="/admin/products" className="rounded-md border border-neutral-300 px-4 py-2 text-sm font-medium hover:bg-neutral-50">
+        <Link to="/studio/products" className="rounded-md border border-neutral-300 px-4 py-2 text-sm font-medium hover:bg-neutral-50">
           ← Back to products
         </Link>
       </div>
@@ -513,7 +513,7 @@ export function AdminProductEditPage() {
         {notice && <div className="rounded-md bg-emerald-50 px-4 py-3 text-sm text-emerald-700">{notice}</div>}
 
         <div className="flex justify-end gap-3">
-          <Link to="/admin/products" className="rounded-md border border-neutral-300 px-5 py-2.5 text-sm font-medium hover:bg-neutral-50">
+          <Link to="/studio/products" className="rounded-md border border-neutral-300 px-5 py-2.5 text-sm font-medium hover:bg-neutral-50">
             Cancel
           </Link>
           <button type="submit" disabled={saving} className="rounded-md bg-neutral-900 px-5 py-2.5 text-sm font-medium text-white hover:bg-neutral-800 disabled:opacity-50">

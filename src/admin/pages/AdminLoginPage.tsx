@@ -20,7 +20,7 @@ export function AdminLoginPage() {
   const [justSignedIn, setJustSignedIn] = useState(false);
 
   if (!initializing && user?.roles.includes('ADMIN')) {
-    return <Navigate to="/admin" replace />;
+    return <Navigate to="/studio" replace />;
   }
 
   // After a successful sign-in, route by role: admins continue to the panel;
@@ -32,7 +32,7 @@ export function AdminLoginPage() {
     setJustSignedIn(false);
     if (user.roles.includes('ADMIN')) {
       const from = (location.state as { from?: string } | null)?.from;
-      navigate(from && from.startsWith('/admin') ? from : '/admin', { replace: true });
+      navigate(from && from.startsWith('/studio') ? from : '/studio', { replace: true });
     } else {
       setError('Signed in as ' + user.email + ', but this account does not have administrator access.');
       void logout();

@@ -46,7 +46,7 @@ export function AdminOrdersPage() {
           <form
             onSubmit={(e) => {
               e.preventDefault();
-              if (orderNumber.trim()) navigate(`/admin/orders/${encodeURIComponent(orderNumber.trim())}`);
+              if (orderNumber.trim()) navigate(`/studio/orders/${encodeURIComponent(orderNumber.trim())}`);
             }}
             className="flex gap-2"
           >
@@ -101,7 +101,7 @@ export function AdminOrdersPage() {
                 {result.data.map((o) => (
                   <tr key={o.id} className="hover:bg-neutral-50">
                     <Td>
-                      <Link to={`/admin/orders/${encodeURIComponent(o.orderNumber)}`} className="font-medium text-neutral-900 hover:underline">
+                      <Link to={`/studio/orders/${encodeURIComponent(o.orderNumber)}`} className="font-medium text-neutral-900 hover:underline">
                         {o.orderNumber}
                       </Link>
                     </Td>

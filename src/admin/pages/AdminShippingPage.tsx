@@ -137,7 +137,7 @@ export function AdminShippingPage() {
                 {result.data.map((s) => (
                   <tr key={s.id} className="hover:bg-neutral-50">
                     <Td>
-                      <Link to={`/admin/orders/${encodeURIComponent(s.order.orderNumber)}`} className="font-medium text-neutral-900 hover:underline">
+                      <Link to={`/studio/orders/${encodeURIComponent(s.order.orderNumber)}`} className="font-medium text-neutral-900 hover:underline">
                         {s.order.orderNumber}
                       </Link>
                     </Td>

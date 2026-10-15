@@ -1,5 +1,5 @@
 import React from 'react';
-import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
+import { BrowserRouter, Navigate, Routes, Route, useLocation } from 'react-router-dom';
 import { AuthProvider } from './context/AuthContext';
 import { CartProvider } from './context/CartContext';
 import { Header } from './components/layout/Header';
@@ -65,10 +65,18 @@ function CustomerSite() {
 }
 
 function AppContent() {
-  const { pathname } = useLocation();
-  // The admin panel is a separate experience: no customer header/footer,
-  // its own navigation and its own access control.
+  const { pathname, search } = useLocation();
+  // Legacy redirect: the admin panel moved from /admin to /studio. Old URLs
+  // (path and query string preserved) are forwarded to their equivalents.
+  // The studio routes keep their own access control, so protected pages
+  // remain protected after the redirect - this is a URL change only, not a
+  // security mechanism.
   if (pathname === '/admin' || pathname.startsWith('/admin/')) {
+    return <Navigate to={'/studio' + (pathname.slice('/admin'.length) || '') + search} replace />;
+  }
+  // The studio (admin) panel is a separate experience: no customer
+  // header/footer, its own navigation and its own access control.
+  if (pathname === '/studio' || pathname.startsWith('/studio/')) {
     return <AdminApp />;
   }
   return <CustomerSite />;

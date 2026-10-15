@@ -105,7 +105,7 @@ export function AdminOrderDetailPage() {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <div className="flex flex-wrap items-center gap-3">
-            <Link to="/admin/orders" className="text-sm text-neutral-500 hover:text-neutral-900">← Orders</Link>
+            <Link to="/studio/orders" className="text-sm text-neutral-500 hover:text-neutral-900">← Orders</Link>
             <h1 className="text-xl font-semibold text-neutral-900">{order.orderNumber}</h1>
             <StatusBadge status={order.status} />
             <StatusBadge status={order.paymentStatus} />
