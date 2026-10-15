@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
+import { Link } from 'react-router-dom';
 import { Package, MapPin, Heart, Settings, LogOut, Plus } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { kienApi, ApiError } from '../services/api';
@@ -105,6 +106,13 @@ function AuthForms() {
                 />
                 {mode === 'register' && <p className="text-[10px] text-kien-grey mt-1">Minimum 8 characters.</p>}
               </div>
+            {mode === 'login' && (
+              <div className="text-right">
+                <Link to="/account/forgot" className="text-xs font-semibold text-kien-grey underline hover:text-kien-black transition-colors">
+                  Forgot your password?
+                </Link>
+              </div>
+            )}
 
               {error && <p className="text-sm text-kien-black bg-kien-stone px-4 py-3">{error}</p>}
 
@@ -450,11 +458,11 @@ function SettingsTab() {
         <div className="border border-kien-light-grey p-6">
           <h3 className="text-sm font-bold mb-4">Password</h3>
           <p className="text-xs text-kien-grey mb-3">
-            Password changes are handled by our support team via secure email verification.
+            We'll email you a secure, single-use link to choose a new password.
           </p>
-          <a href="mailto:support@kiensports.com" className="text-xs font-semibold uppercase tracking-wider border border-kien-black px-6 py-2.5 inline-block hover:bg-kien-black hover:text-white transition-colors">
-            Contact Support
-          </a>
+          <Link to="/account/forgot" className="text-xs font-semibold uppercase tracking-wider border border-kien-black px-6 py-2.5 inline-block hover:bg-kien-black hover:text-white transition-colors">
+            Change Password
+          </Link>
         </div>
       </div>
     </div>

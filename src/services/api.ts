@@ -295,6 +295,8 @@ export const kienApi = {
     logout: () => apiRequest<{ ok: boolean }>('/auth/logout', { method: 'POST' }),
     forgotPassword: (email: string) =>
       apiRequest<{ ok?: boolean }>('/auth/password/forgot', { method: 'POST', body: { email } }),
+    resetPassword: (token: string, password: string) =>
+      apiRequest<{ ok?: boolean }>('/auth/password/reset', { method: 'POST', body: { token, password } }),
   },
 
   // ---- Account ----
