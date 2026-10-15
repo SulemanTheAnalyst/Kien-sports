@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { Navigate, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import { ApiError } from '../../services/api';
@@ -10,17 +10,34 @@ import { errorMessage } from '../ui';
  * needed. The backend decides authorization via the user's ADMIN role.
  */
 export function AdminLoginPage() {
-  const { user, initializing, login } = useAuth();
+  const { user, initializing, login, logout } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
+  const [justSignedIn, setJustSignedIn] = useState(false);
 
   if (!initializing && user?.roles.includes('ADMIN')) {
     return <Navigate to="/admin" replace />;
   }
+
+  // After a successful sign-in, route by role: admins continue to the panel;
+  // a signed-in account without the ADMIN role gets a truthful message here
+  // instead of being redirected to the generic 403 page. The backend still
+  // re-verifies the ADMIN role on every admin API call.
+  useEffect(() => {
+    if (!justSignedIn || !user) return;
+    setJustSignedIn(false);
+    if (user.roles.includes('ADMIN')) {
+      const from = (location.state as { from?: string } | null)?.from;
+      navigate(from && from.startsWith('/admin') ? from : '/admin', { replace: true });
+    } else {
+      setError('Signed in as ' + user.email + ', but this account does not have administrator access.');
+      void logout();
+    }
+  }, [justSignedIn, user, location.state, navigate, logout]);
 
   const onSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -28,10 +45,9 @@ export function AdminLoginPage() {
     setBusy(true);
     try {
       await login(email.trim(), password);
-      // AuthContext updated; role is re-checked by RequireAdmin and, for
-      // every API call, by the backend.
-      const from = (location.state as { from?: string } | null)?.from;
-      navigate(from && from.startsWith('/admin') ? from : '/admin', { replace: true });
+      setJustSignedIn(true);
+      // Navigation / role messaging is handled by the effect below once the
+      // AuthContext has applied the new session.
     } catch (err) {
       if (err instanceof ApiError && (err.status === 401 || err.status === 403)) {
         setError('Invalid credentials, or this account does not have administrator access.');

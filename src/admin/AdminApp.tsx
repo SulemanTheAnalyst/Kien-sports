@@ -1,5 +1,5 @@
 import React from 'react';
-import { NavLink, Navigate, Outlet, Route, Routes, useLocation } from 'react-router-dom';
+import { NavLink, Navigate, Outlet, Route, Routes, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import { Spinner } from './ui';
 import { AdminLoginPage } from './pages/AdminLoginPage';
@@ -47,17 +47,44 @@ const NAV = [
 ];
 
 function Forbidden() {
+  const { user, logout } = useAuth();
+  const navigate = useNavigate();
+  const [busy, setBusy] = React.useState(false);
+
+  // Offer a direct path back to the admin sign-in page: the current session
+  // (typically a customer account) cannot access the admin panel, and the
+  // server re-verifies the ADMIN role on every request regardless.
+  const signInAsAdmin = async () => {
+    setBusy(true);
+    try {
+      await logout();
+    } catch {
+      // AuthContext clears local state even if the server call fails.
+    }
+    navigate('/admin/login', { replace: true });
+  };
+
   return (
     <div className="flex min-h-screen items-center justify-center bg-neutral-50 p-6">
       <div className="max-w-md text-center">
         <div className="text-4xl font-bold tracking-tight text-neutral-900">403</div>
         <p className="mt-3 text-sm text-neutral-600">
-          This account does not have administrator access. Admin permissions are verified again by the server for every
-          request.
+          {user ? 'You are signed in as ' + user.email + ', which does not have administrator access.' : 'This account does not have administrator access.'}{' '}
+          Admin permissions are verified again by the server for every request.
         </p>
-        <a href="/" className="mt-6 inline-block rounded-md bg-neutral-900 px-5 py-2.5 text-sm font-medium text-white hover:bg-neutral-800">
-          Back to KIEN Sports
-        </a>
+        <div className="mt-6 flex flex-col items-center gap-3">
+          <button
+            type="button"
+            disabled={busy}
+            onClick={() => void signInAsAdmin()}
+            className="rounded-md bg-neutral-900 px-5 py-2.5 text-sm font-medium text-white hover:bg-neutral-800 disabled:opacity-50"
+          >
+            {busy ? 'Signing out…' : 'Sign out and sign in as administrator'}
+          </button>
+          <a href="/" className="text-xs font-medium text-neutral-500 underline hover:text-neutral-700">
+            Back to KIEN Sports
+          </a>
+        </div>
       </div>
     </div>
   );
