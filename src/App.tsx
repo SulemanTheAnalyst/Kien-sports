@@ -21,6 +21,8 @@ import { ReturnsPage } from './pages/ReturnsPage';
 import { SizeGuidePage } from './pages/SizeGuidePage';
 import { ContactPage } from './pages/ContactPage';
 import { CheckoutPage } from './pages/CheckoutPage';
+import { ForgotPasswordPage } from './pages/ForgotPasswordPage';
+import { ResetPasswordPage } from './pages/ResetPasswordPage';
 import AdminApp from './admin/AdminApp';
 
 function ScrollToTop() {
@@ -49,6 +51,8 @@ function CustomerSite() {
           <Route path="/terms" element={<TermsPage />} />
           <Route path="/privacy" element={<PrivacyPage />} />
           <Route path="/account" element={<AccountPage />} />
+          <Route path="/account/forgot" element={<ForgotPasswordPage />} />
+          <Route path="/account/reset" element={<ResetPasswordPage />} />
           <Route path="/wishlist" element={<WishlistPage />} />
           <Route path="/shipping" element={<ShippingPage />} />
           <Route path="/returns" element={<ReturnsPage />} />
