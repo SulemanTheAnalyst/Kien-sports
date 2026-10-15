@@ -56,6 +56,7 @@ export function AdminProductEditPage() {
   const [product, setProduct] = useState<AdminProduct | null>(null);
   const [categories, setCategories] = useState<Category[]>([]);
   const [collections, setCollections] = useState<Collection[]>([]);
+  const [taxonomyError, setTaxonomyError] = useState<string | null>(null);
   const [loading, setLoading] = useState(isEdit);
   const [error, setError] = useState<unknown>(null);
   const [saving, setSaving] = useState(false);
@@ -87,7 +88,14 @@ export function AdminProductEditPage() {
 
   useEffect(() => {
     const controller = new AbortController();
-    kienApi.categories(undefined, controller.signal).then(setCategories).catch(() => undefined);
+    setTaxonomyError(null);
+    kienApi
+      .categories(undefined, controller.signal)
+      .then(setCategories)
+      .catch((err) => {
+        if (err instanceof DOMException && err.name === 'AbortError') return;
+        setTaxonomyError('Could not load categories from the server. Saving requires a category - reload the page to retry.');
+      });
     kienApi.collections(controller.signal).then(setCollections).catch(() => undefined);
     if (isEdit && productId) {
       setLoading(true);
@@ -500,6 +508,7 @@ export function AdminProductEditPage() {
           </>
         )}
 
+        {taxonomyError && <div className="rounded-md bg-amber-50 px-4 py-3 text-sm text-amber-800">{taxonomyError}</div>}
         {formError && <div className="rounded-md bg-red-50 px-4 py-3 text-sm text-red-700">{formError}</div>}
         {notice && <div className="rounded-md bg-emerald-50 px-4 py-3 text-sm text-emerald-700">{notice}</div>}
 

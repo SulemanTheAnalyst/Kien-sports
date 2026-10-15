@@ -11,6 +11,7 @@ import { Card, CardHeader, EmptyBlock, ErrorBlock, LoadingBlock, Pagination, Sea
 export function AdminInventoryPage() {
   const [result, setResult] = useState<AdminPaged<AdminInventoryVariant> | null>(null);
   const [movements, setMovements] = useState<AdminPaged<AdminInventoryMovement> | null>(null);
+  const [movementsError, setMovementsError] = useState<unknown>(null);
   const [error, setError] = useState<unknown>(null);
   const [loading, setLoading] = useState(true);
   const [search, setSearch] = useState('');
@@ -47,10 +48,14 @@ export function AdminInventoryPage() {
 
   useEffect(() => {
     const controller = new AbortController();
+    setMovementsError(null);
     adminApi.inventory
       .movements({ page: movementPage, limit: 20 }, controller.signal)
       .then(setMovements)
-      .catch(() => undefined);
+      .catch((err) => {
+        if (err instanceof DOMException && err.name === 'AbortError') return;
+        setMovementsError(err);
+      });
     return () => controller.abort();
   }, [movementPage, adjusting]);
 
@@ -178,7 +183,9 @@ export function AdminInventoryPage() {
 
       <Card>
         <CardHeader title="Movement History" />
-        {!movements || movements.data.length === 0 ? (
+        {movementsError ? (
+          <ErrorBlock err={movementsError} onRetry={() => setMovementPage(movementPage)} />
+        ) : !movements || movements.data.length === 0 ? (
           <EmptyBlock title="No inventory movements yet" hint="Restocks, sales, reservations and admin adjustments appear here." />
         ) : (
           <>
