@@ -21,7 +21,7 @@ import { AdminAuditLogsPage } from './pages/AdminAuditLogsPage';
 import { AdminSettingsPage } from './pages/AdminSettingsPage';
 
 /**
- * KIEN Sports admin panel (/admin).
+ * KIEN Sports admin panel (/studio).
  *
  * The ADMIN role check below is a UX guard only. Every administrative
  * operation is authorized independently by the backend via requireRole
@@ -30,20 +30,20 @@ import { AdminSettingsPage } from './pages/AdminSettingsPage';
  */
 
 const NAV = [
-  { to: '/admin', label: 'Dashboard', end: true },
-  { to: '/admin/products', label: 'Products' },
-  { to: '/admin/inventory', label: 'Inventory' },
-  { to: '/admin/orders', label: 'Orders' },
-  { to: '/admin/customers', label: 'Customers' },
-  { to: '/admin/payments', label: 'Payments' },
-  { to: '/admin/shipping', label: 'Shipping' },
-  { to: '/admin/returns', label: 'Returns & Refunds' },
-  { to: '/admin/reviews', label: 'Reviews' },
-  { to: '/admin/contact', label: 'Contact Messages' },
-  { to: '/admin/newsletter', label: 'Newsletter' },
-  { to: '/admin/reports', label: 'Reports' },
-  { to: '/admin/audit-logs', label: 'Audit Logs' },
-  { to: '/admin/settings', label: 'Settings' },
+  { to: '/studio', label: 'Dashboard', end: true },
+  { to: '/studio/products', label: 'Products' },
+  { to: '/studio/inventory', label: 'Inventory' },
+  { to: '/studio/orders', label: 'Orders' },
+  { to: '/studio/customers', label: 'Customers' },
+  { to: '/studio/payments', label: 'Payments' },
+  { to: '/studio/shipping', label: 'Shipping' },
+  { to: '/studio/returns', label: 'Returns & Refunds' },
+  { to: '/studio/reviews', label: 'Reviews' },
+  { to: '/studio/contact', label: 'Contact Messages' },
+  { to: '/studio/newsletter', label: 'Newsletter' },
+  { to: '/studio/reports', label: 'Reports' },
+  { to: '/studio/audit-logs', label: 'Audit Logs' },
+  { to: '/studio/settings', label: 'Settings' },
 ];
 
 function Forbidden() {
@@ -61,7 +61,7 @@ function Forbidden() {
     } catch {
       // AuthContext clears local state even if the server call fails.
     }
-    navigate('/admin/login', { replace: true });
+    navigate('/studio/login', { replace: true });
   };
 
   return (
@@ -101,7 +101,7 @@ function RequireAdmin({ children }: { children: React.ReactNode }) {
     );
   }
   if (!user) {
-    return <Navigate to="/admin/login" state={{ from: location.pathname }} replace />;
+    return <Navigate to="/studio/login" state={{ from: location.pathname }} replace />;
   }
   if (!user.roles.includes('ADMIN')) {
     return <Forbidden />;
@@ -181,9 +181,9 @@ function AdminLayout() {
 export default function AdminApp() {
   return (
     <Routes>
-      <Route path="/admin/login" element={<AdminLoginPage />} />
+      <Route path="/studio/login" element={<AdminLoginPage />} />
       <Route
-        path="/admin"
+        path="/studio"
         element={
           <RequireAdmin>
             <AdminLayout />
@@ -208,7 +208,7 @@ export default function AdminApp() {
         <Route path="audit-logs" element={<AdminAuditLogsPage />} />
         <Route path="settings" element={<AdminSettingsPage />} />
       </Route>
-      <Route path="*" element={<Navigate to="/admin" replace />} />
+      <Route path="*" element={<Navigate to="/studio" replace />} />
     </Routes>
   );
 }

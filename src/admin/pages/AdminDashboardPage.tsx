@@ -59,7 +59,7 @@ export function AdminDashboardPage() {
           <CardHeader
             title="Recent Orders"
             action={
-              <Link to="/admin/orders" className="text-xs font-medium text-neutral-600 hover:text-neutral-900">
+              <Link to="/studio/orders" className="text-xs font-medium text-neutral-600 hover:text-neutral-900">
                 View all →
               </Link>
             }
@@ -82,7 +82,7 @@ export function AdminDashboardPage() {
                 {s.recentOrders.map((o) => (
                   <tr key={o.orderNumber} className="hover:bg-neutral-50">
                     <Td>
-                      <Link to={`/admin/orders/${encodeURIComponent(o.orderNumber)}`} className="font-medium text-neutral-900 hover:underline">
+                      <Link to={`/studio/orders/${encodeURIComponent(o.orderNumber)}`} className="font-medium text-neutral-900 hover:underline">
                         {o.orderNumber}
                       </Link>
                     </Td>

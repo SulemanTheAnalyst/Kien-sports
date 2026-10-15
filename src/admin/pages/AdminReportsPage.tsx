@@ -155,7 +155,7 @@ export function AdminReportsPage() {
                   <Td className="text-right">{i.availableQty}</Td>
                   <Td className="text-right">{i.threshold}</Td>
                   <Td>
-                    <Link to="/admin/inventory" className="text-xs font-medium text-neutral-600 hover:text-neutral-900">
+                    <Link to="/studio/inventory" className="text-xs font-medium text-neutral-600 hover:text-neutral-900">
                       Adjust stock →
                     </Link>
                   </Td>

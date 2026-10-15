@@ -130,7 +130,7 @@ export function AdminReturnsPage() {
                       <div>{formatDate(rr.createdAt)}</div>
                     </Td>
                     <Td>
-                      <Link to={`/admin/orders/${encodeURIComponent(rr.order.orderNumber)}`} className="font-medium text-neutral-900 hover:underline">
+                      <Link to={`/studio/orders/${encodeURIComponent(rr.order.orderNumber)}`} className="font-medium text-neutral-900 hover:underline">
                         {rr.order.orderNumber}
                       </Link>
                     </Td>
