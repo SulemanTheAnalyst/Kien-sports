@@ -1,4 +1,3 @@
-import React from 'react';
 import kienMarkBlack from '../../assets/kien-mark-black.png';
 import kienFullWhite from '../../assets/kien-full-white.png';
 

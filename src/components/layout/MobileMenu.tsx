@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import {useState} from 'react';
 import { Link } from 'react-router-dom';
 import { X, ChevronRight, User, Heart } from 'lucide-react';
 import { Logo } from '../ui/Logo';
