@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import { Link, useNavigate } from 'react-router-dom';
 import { ChevronRight, CreditCard, Truck, Shield, Lock, CheckCircle2, AlertCircle } from 'lucide-react';
@@ -61,7 +61,7 @@ export function CheckoutPage() {
   const [phase, setPhase] = useState<CheckoutPhase>('form');
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [orderNumber, setOrderNumber] = useState<string | null>(null);
-  const [orderStatus, setOrderStatus] = useState<string | null>(null);
+  const [, setOrderStatus] = useState<string | null>(null);
   const [paymentStatus, setPaymentStatus] = useState<string | null>(null);
   const pollRef = useRef<number | null>(null);
 
@@ -184,7 +184,13 @@ export function CheckoutPage() {
         setSubmitError('The payment window could not be opened. Your order has been created and is awaiting payment.');
         return;
       }
-      const rzp = new window.Razorpay({
+      const RazorpayCtor = window.Razorpay;
+      if (!RazorpayCtor) {
+        setPhase('failed');
+        setSubmitError('The payment window could not be opened. Your order has been created and is awaiting payment.');
+        return;
+      }
+      const rzp = new RazorpayCtor({
         key: payload.keyId, // public key id only; no secrets reach the browser
         order_id: payload.orderId,
         amount: payload.amount ?? 0,

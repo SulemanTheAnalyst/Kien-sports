@@ -57,8 +57,8 @@ const statusTones: Record<string, Tone> = {
   PAID: 'success', PENDING: 'warning', FAILED: 'danger', REFUNDED: 'neutral',
   PARTIALLY_REFUNDED: 'warning', COD_PENDING: 'warning',
   CAPTURED: 'success', AUTHORIZED: 'info', CREATED: 'neutral',
-  // shipments
-  PENDING: 'warning', IN_TRANSIT: 'info', OUT_FOR_DELIVERY: 'info', EXCEPTION: 'danger',
+  // shipments (PENDING is already mapped under payment statuses)
+  IN_TRANSIT: 'info', OUT_FOR_DELIVERY: 'info', EXCEPTION: 'danger',
   // products
   DRAFT: 'neutral', ACTIVE: 'success', ARCHIVED: 'neutral',
   // returns / reviews / contact / newsletter
