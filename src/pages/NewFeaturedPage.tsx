@@ -1,4 +1,3 @@
-import React from 'react';
 import { motion } from 'framer-motion';
 import { ProductCard } from '../components/ui/ProductCard';
 import { LoadingState, ErrorState, EmptyState } from '../components/ui/StateViews';
