@@ -1,4 +1,3 @@
-import React from 'react';
 import { motion } from 'framer-motion';
 import { RotateCcw, Package, RefreshCw, CreditCard, Clock, CheckCircle } from 'lucide-react';
 import { Link } from 'react-router-dom';

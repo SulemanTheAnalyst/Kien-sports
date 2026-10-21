@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import {useEffect, useState} from 'react';
 import { adminApi } from '../../services/adminApi';
 import type { AdminReviewRecord } from '../types';
 import { Badge, Card, EmptyBlock, ErrorBlock, LoadingBlock, StatusBadge, cn, errorMessage, formatDate, useConfirm } from '../ui';

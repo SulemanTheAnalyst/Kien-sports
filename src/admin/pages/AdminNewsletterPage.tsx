@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import {useEffect, useState} from 'react';
 import { adminApi } from '../../services/adminApi';
 import { Badge, Card, CardHeader, EmptyBlock, ErrorBlock, LoadingBlock, SearchInput, Table, Td, Th, formatDate } from '../ui';
 

@@ -182,12 +182,19 @@ export function ProductPage() {
     product ? { category: product.category, limit: 4 } : { limit: 1 },
   );
 
-  React.useEffect(() => {
-    setSelectedColor(0);
-    setSelectedImage(0);
-    setSelectedSize(null);
-    setQuantity(1);
-  }, [slug]);
+  // Variants for the selected color (may or may not be sized). Computed before
+  // the early returns below because the quantity-clamp effect depends on
+  // maxQty, and hooks must run before any conditional return.
+  const colorVariants = (product?.variants ?? []).filter(
+    v => v.colorName === product?.colors[selectedColor]?.name
+  );
+  const sizedVariants = colorVariants.filter(v => v.size);
+  const activeVariant =
+    (selectedSize ? colorVariants.find(v => v.size === selectedSize) : undefined) ??
+    colorVariants.find(v => !v.size && v.availableQty > 0) ??
+    colorVariants.find(v => v.availableQty > 0) ??
+    colorVariants[0];
+  const maxQty = activeVariant?.availableQty ?? 0;
 
   // Keep the requested quantity within the server-reported stock for the
   // selected variant.
@@ -195,6 +202,14 @@ export function ProductPage() {
     setQuantity(q => (maxQty > 0 && q > maxQty ? maxQty : q));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [activeVariant?.id, maxQty]);
+
+  React.useEffect(() => {
+    setSelectedColor(0);
+    setSelectedImage(0);
+    setSelectedSize(null);
+    setQuantity(1);
+  }, [slug]);
+
 
   if (loading) {
     return <LoadingState label="Loading Product" />;
@@ -221,17 +236,6 @@ export function ProductPage() {
     ? product.colors[selectedColor].images
     : product.images;
 
-  // Variants for the selected color (may or may not be sized).
-  const colorVariants = (product.variants ?? []).filter(
-    v => v.colorName === product.colors[selectedColor]?.name
-  );
-  const sizedVariants = colorVariants.filter(v => v.size);
-  const activeVariant =
-    (selectedSize ? colorVariants.find(v => v.size === selectedSize) : undefined) ??
-    colorVariants.find(v => !v.size && v.availableQty > 0) ??
-    colorVariants.find(v => v.availableQty > 0) ??
-    colorVariants[0];
-  const maxQty = activeVariant?.availableQty ?? 0;
   const available = Boolean(activeVariant && activeVariant.availableQty > 0);
 
   const relatedProducts = (related?.data ?? []).filter(p => p.id !== product.id).slice(0, 3);

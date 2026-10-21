@@ -57,6 +57,10 @@ export function AdminProductEditPage() {
   const [categories, setCategories] = useState<Category[]>([]);
   const [collections, setCollections] = useState<Collection[]>([]);
   const [taxonomyError, setTaxonomyError] = useState<string | null>(null);
+  const [taxonomyLoading, setTaxonomyLoading] = useState(true);
+  const [categoriesLoaded, setCategoriesLoaded] = useState(false);
+  const [collectionsError, setCollectionsError] = useState(false);
+  const [taxonomyRetry, setTaxonomyRetry] = useState(0);
   const [loading, setLoading] = useState(isEdit);
   const [error, setError] = useState<unknown>(null);
   const [saving, setSaving] = useState(false);
@@ -89,14 +93,28 @@ export function AdminProductEditPage() {
   useEffect(() => {
     const controller = new AbortController();
     setTaxonomyError(null);
+    setTaxonomyLoading(true);
+    setCollectionsError(false);
     kienApi
       .categories(undefined, controller.signal)
-      .then(setCategories)
+      .then((list) => {
+        setCategories(list);
+        setCategoriesLoaded(true);
+      })
       .catch((err) => {
         if (err instanceof DOMException && err.name === 'AbortError') return;
-        setTaxonomyError('Could not load categories from the server. Saving requires a category - reload the page to retry.');
+        setTaxonomyError('Could not load categories from the server. A category is required to save a product.');
+      })
+      .finally(() => {
+        if (!controller.signal.aborted) setTaxonomyLoading(false);
       });
-    kienApi.collections(controller.signal).then(setCollections).catch(() => undefined);
+    kienApi
+      .collections(controller.signal)
+      .then(setCollections)
+      .catch((err) => {
+        if (err instanceof DOMException && err.name === 'AbortError') return;
+        setCollectionsError(true);
+      });
     if (isEdit && productId) {
       setLoading(true);
       // Load the full product via the admin catalog endpoint (search by slug,
@@ -134,7 +152,7 @@ export function AdminProductEditPage() {
         .finally(() => setLoading(false));
     }
     return () => controller.abort();
-  }, [productId, isEdit]);
+  }, [productId, isEdit, taxonomyRetry]);
 
   const splitList = (v: string) => v.split(',').map((s) => s.trim()).filter(Boolean);
 
@@ -142,7 +160,7 @@ export function AdminProductEditPage() {
     if (!name.trim()) return 'Name is required.';
     if (isNew && !/^[a-z0-9-]+$/.test(slug.trim())) return 'Slug must be lowercase letters, numbers and hyphens only.';
     if (description.trim().length < 10) return 'Description must be at least 10 characters.';
-    if (!categorySlug) return 'Category is required.';
+    if (!categorySlug) return taxonomyLoading ? 'Categories are still loading - please wait.' : 'Category is required.';
     const p = intFromInput(price);
     if (p === undefined || p <= 0) return 'Price must be a positive whole number of rupees.';
     if (compareAtPrice !== '') {
@@ -333,8 +351,16 @@ export function AdminProductEditPage() {
             </label>
             <label className={labelCls}>
               Category
-              <select value={categorySlug} onChange={(e) => setCategorySlug(e.target.value)} required className={inputCls}>
-                <option value="">Select a category…</option>
+              <select
+                value={categorySlug}
+                onChange={(e) => setCategorySlug(e.target.value)}
+                required
+                disabled={taxonomyLoading || taxonomyError !== null}
+                className={cn(inputCls, (taxonomyLoading || taxonomyError !== null) && 'bg-neutral-100')}
+              >
+                <option value="">
+                  {taxonomyLoading ? 'Loading categories…' : taxonomyError ? 'Categories unavailable' : 'Select a category…'}
+                </option>
                 {categories.map((c) => (
                   <option key={c.slug} value={c.slug}>{c.name} ({c.world})</option>
                 ))}
@@ -508,7 +534,30 @@ export function AdminProductEditPage() {
           </>
         )}
 
-        {taxonomyError && <div className="rounded-md bg-amber-50 px-4 py-3 text-sm text-amber-800">{taxonomyError}</div>}
+        {taxonomyError && (
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-md bg-amber-50 px-4 py-3 text-sm text-amber-800">
+            <span>{taxonomyError}</span>
+            <button
+              type="button"
+              onClick={() => setTaxonomyRetry((r) => r + 1)}
+              className="rounded-md border border-amber-300 px-3 py-1.5 text-xs font-medium hover:bg-amber-100"
+            >
+              Retry loading categories
+            </button>
+          </div>
+        )}
+        {collectionsError && (
+          <div className="rounded-md bg-amber-50 px-4 py-3 text-sm text-amber-800">
+            Could not load collections from the server. You can still save the product without one - retry by reloading the page.
+          </div>
+        )}
+        {!taxonomyLoading && !taxonomyError && categoriesLoaded && categories.length === 0 && (
+          <div className="rounded-md bg-amber-50 px-4 py-3 text-sm text-amber-800">
+            No categories exist yet, and every product requires one. Categories are reference data managed on the
+            server (see prisma/seed.ts in the backend) - ask the site administrator to initialize them, then retry
+            loading here.
+          </div>
+        )}
         {formError && <div className="rounded-md bg-red-50 px-4 py-3 text-sm text-red-700">{formError}</div>}
         {notice && <div className="rounded-md bg-emerald-50 px-4 py-3 text-sm text-emerald-700">{notice}</div>}
 
@@ -516,7 +565,12 @@ export function AdminProductEditPage() {
           <Link to="/studio/products" className="rounded-md border border-neutral-300 px-5 py-2.5 text-sm font-medium hover:bg-neutral-50">
             Cancel
           </Link>
-          <button type="submit" disabled={saving} className="rounded-md bg-neutral-900 px-5 py-2.5 text-sm font-medium text-white hover:bg-neutral-800 disabled:opacity-50">
+          <button
+            type="submit"
+            disabled={saving || taxonomyLoading || taxonomyError !== null}
+            title={taxonomyLoading || taxonomyError !== null ? 'Categories must load before saving' : undefined}
+            className="rounded-md bg-neutral-900 px-5 py-2.5 text-sm font-medium text-white hover:bg-neutral-800 disabled:opacity-50"
+          >
             {saving ? 'Saving…' : isNew ? 'Create Product' : 'Save Changes'}
           </button>
         </div>

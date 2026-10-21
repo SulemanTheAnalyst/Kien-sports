@@ -1,4 +1,3 @@
-import React from 'react';
 import { Hero } from '../components/home/Hero';
 import { SportSection } from '../components/home/SportSection';
 import { LifestyleSection } from '../components/home/LifestyleSection';
