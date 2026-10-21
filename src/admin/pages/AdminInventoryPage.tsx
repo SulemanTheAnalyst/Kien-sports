@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import {useEffect, useState} from 'react';
 import { adminApi } from '../../services/adminApi';
 import type { AdminInventoryMovement, AdminInventoryVariant, AdminPaged } from '../types';
 import { Card, CardHeader, EmptyBlock, ErrorBlock, LoadingBlock, Pagination, SearchInput, StatusBadge, Table, Td, Th, cn, errorMessage, formatDateTime, useConfirm } from '../ui';
