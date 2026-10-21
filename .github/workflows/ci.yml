@@ -5,6 +5,10 @@ on:
   push:
     branches: [main]
 
+permissions:
+  contents: read
+  pull-requests: write
+
 jobs:
   verify:
     runs-on: ubuntu-latest
@@ -20,9 +24,39 @@ jobs:
         run: npm install
 
       - name: Typecheck (tsconfig.app.json)
-        run: npx tsc -p tsconfig.app.json --noEmit
+        run: |
+          set +e
+          npx tsc -p tsconfig.app.json --noEmit > ci-output.txt 2>&1
+          code=$?
+          cat ci-output.txt
+          exit $code
 
       - name: Production build
-        run: npm run build
+        run: |
+          set +e
+          npm run build > ci-output-build.txt 2>&1
+          code=$?
+          cat ci-output-build.txt
+          exit $code
         env:
           VITE_API_BASE_URL: https://api.kiensports.com/api/v1
+
+      - name: Report failure output on the PR
+        if: failure()
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require('fs');
+            const read = (f) => { try { return fs.readFileSync(f, 'utf8'); } catch { return ''; } };
+            const tsc = read('ci-output.txt');
+            const build = read('ci-output-build.txt');
+            let body = 'CI failed. Output below.\n\n';
+            if (tsc) body += '**Typecheck:**\n```\n' + tsc.slice(0, 50000) + '\n```\n\n';
+            if (build) body += '**Build:**\n```\n' + build.slice(0, 20000) + '\n```\n';
+            if (!tsc && !build) body += 'No captured output (earlier step failed).';
+            await github.rest.issues.createComment({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: context.issue.number,
+              body,
+            });
