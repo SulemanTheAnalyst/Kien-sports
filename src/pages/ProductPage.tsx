@@ -232,19 +232,9 @@ export function ProductPage() {
     }).format(price);
   };
 
-  // Gallery media: the images for the selected colour (falling back to the
-  // product's images), followed by any product videos. Existing image-only
-  // products render exactly as before; videos appear after the images and
-  // never replace the primary image used on product cards.
-  const colorImages = product.colors[selectedColor]?.images?.length
+  const currentImages = product.colors[selectedColor]?.images?.length
     ? product.colors[selectedColor].images
     : product.images;
-  type GalleryItem = { type: 'image' | 'video'; url: string };
-  const mediaItems: GalleryItem[] = [
-    ...colorImages.map((url): GalleryItem => ({ type: 'image', url })),
-    ...(product.videos ?? []).map((v): GalleryItem => ({ type: 'video', url: v.url })),
-  ];
-  const selectedMedia = mediaItems[selectedImage] ?? null;
 
   const available = Boolean(activeVariant && activeVariant.availableQty > 0);
 
@@ -293,46 +283,43 @@ export function ProductPage() {
           >
             <div className="sticky top-24">
               <div className="aspect-[4/5] bg-kien-stone overflow-hidden">
-                {selectedMedia?.type === 'video' ? (
-                  <video
-                    src={selectedMedia.url}
-                    controls
-                    muted
-                    playsInline
-                    preload="metadata"
-                    aria-label={`${product.name} video`}
-                    className="w-full h-full object-cover"
-                  />
-                ) : (
-                  <img
-                    src={selectedMedia?.url || product.images[0]}
-                    alt={product.name}
-                    className="w-full h-full object-cover"
-                  />
-                )}
+                <img
+                  src={currentImages[selectedImage] || product.images[0]}
+                  alt={product.name}
+                  className="w-full h-full object-cover"
+                />
               </div>
-              {mediaItems.length > 1 && (
+              {currentImages.length > 1 && (
                 <div className="grid grid-cols-4 gap-2 mt-2">
-                  {mediaItems.map((item, index) => (
+                  {currentImages.map((img, index) => (
                     <button
                       key={index}
                       onClick={() => setSelectedImage(index)}
-                      className={`relative aspect-square bg-kien-stone overflow-hidden border-2 transition-colors ${
+                      className={`aspect-square bg-kien-stone overflow-hidden border-2 transition-colors ${
                         selectedImage === index ? 'border-kien-black' : 'border-transparent'
                       }`}
                     >
-                      {item.type === 'video' ? (
-                        <>
-                          <video src={item.url} muted playsInline preload="metadata" className="w-full h-full object-cover" />
-                          <span className="absolute bottom-1 left-1 rounded bg-kien-black/80 px-1.5 py-0.5 text-[10px] font-bold uppercase tracking-widest text-white">
-                            ▶ Video
-                          </span>
-                        </>
-                      ) : (
-                        <img src={item.url} alt={`${product.name} view ${index + 1}`} className="w-full h-full object-cover" />
-                      )}
+                      <img src={img} alt={`${product.name} view ${index + 1}`} className="w-full h-full object-cover" />
                     </button>
                   ))}
+                </div>
+              )}
+              {(product.videos?.length ?? 0) > 0 && (
+                <div className="mt-4">
+                  <p className="text-xs font-bold uppercase tracking-wider mb-2">Product Videos</p>
+                  <div className="space-y-3">
+                    {(product.videos ?? []).map((video, index) => (
+                      <video
+                        key={index}
+                        src={video.url}
+                        controls
+                        preload="metadata"
+                        playsInline
+                        aria-label={video.alt || `${product.name} video ${index + 1}`}
+                        className="w-full rounded border border-kien-light-grey bg-black"
+                      />
+                    ))}
+                  </div>
                 </div>
               )}
             </div>

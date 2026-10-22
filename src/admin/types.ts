@@ -97,19 +97,7 @@ export interface AdminProduct {
   tags: string[];
   seoTitle: string | null;
   seoDescription: string | null;
-  images: {
-    id: string;
-    url: string;
-    alt: string | null;
-    colorName: string | null;
-    sortOrder: number;
-    mediaType: 'IMAGE' | 'VIDEO';
-    publicId: string | null;
-    format: string | null;
-    width: number | null;
-    height: number | null;
-    durationSeconds: number | null;
-  }[];
+  images: ({ id: string; url: string; alt: string | null; colorName: string | null; sortOrder: number; mediaType: 'IMAGE' | 'VIDEO'; publicId: string | null; resourceType: string | null; format: string | null })[];
   features: { id: string; title: string; description: string; icon: string | null; sortOrder: number }[];
   variants: AdminProductVariant[];
   createdAt: string;
@@ -145,7 +133,7 @@ export interface AdminProductCreateInput {
   tags: string[];
   seoTitle?: string | null;
   seoDescription?: string | null;
-  images: { url: string; alt?: string; colorName?: string; mediaType?: 'IMAGE' | 'VIDEO'; publicId?: string | null; format?: string | null; width?: number | null; height?: number | null; durationSeconds?: number | null }[];
+  images: Omit<AdminProductImageInput, 'id'>[];
   features: { title: string; description: string; icon?: string }[];
   variants: AdminProductVariantInput[];
 }
@@ -158,22 +146,8 @@ export interface AdminProductImageInput {
   colorName?: string | null;
   mediaType?: 'IMAGE' | 'VIDEO';
   publicId?: string | null;
+  resourceType?: string | null;
   format?: string | null;
-  width?: number | null;
-  height?: number | null;
-  durationSeconds?: number | null;
-}
-
-/** Response of the admin media upload endpoints (images and videos). */
-export interface AdminMediaUploadResult {
-  url: string;
-  publicId: string | null;
-  format: string | null;
-  width: number | null;
-  height: number | null;
-  /** Videos only. */
-  durationSeconds?: number | null;
-  mediaType: 'IMAGE' | 'VIDEO';
 }
 
 export interface AdminProductFeatureInput {

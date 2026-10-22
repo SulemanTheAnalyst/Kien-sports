@@ -13,9 +13,11 @@ import { MediaManager, mediaEntry, type MediaEntry } from '../MediaManager';
  *
  * - Prices are rupee integers, matching the backend contract (money is stored
  *   as paise server-side; the API boundary converts).
- * - Images are uploaded straight from the admin's computer via the image
- *   manager (POST /admin/images) or added by existing https URL.
- * - On edit, images and features are updated atomically via PATCH: entries
+ * - Media (images AND videos) are uploaded straight from the admin's computer
+ *   via the media manager (POST /admin/media) or added by existing https URL.
+ * - The first image in the list is the primary image used on product cards;
+ *   videos show a VIDEO badge and are playable on the storefront.
+ * - On edit, media and features are updated atomically via PATCH: entries
  *   with an id are updated and re-ordered by array position; entries without
  *   an id are created; rows whose ids are missing are deleted.
  * - Variants are created here but edited via the Inventory section; stock
@@ -86,7 +88,7 @@ export function AdminProductEditPage() {
   const [tags, setTags] = useState('');
   const [seoTitle, setSeoTitle] = useState('');
   const [seoDescription, setSeoDescription] = useState('');
-  const [images, setImages] = useState<MediaEntry[]>([]);
+  const [media, setMedia] = useState<MediaEntry[]>([]);
   const [features, setFeatures] = useState<FeatureDraft[]>([{ title: '', description: '', icon: '' }]);
   const [variants, setVariants] = useState<VariantDraft[]>([{ sku: '', colorName: '', colorHex: '#000000', size: '', price: '', inventoryQty: '0' }]);
 
@@ -141,19 +143,17 @@ export function AdminProductEditPage() {
           setTags(found.tags.join(', '));
           setSeoTitle(found.seoTitle ?? '');
           setSeoDescription(found.seoDescription ?? '');
-          setImages(
+          setMedia(
             found.images.map((img) =>
               mediaEntry({
                 id: img.id,
                 url: img.url,
                 alt: img.alt ?? '',
                 colorName: img.colorName ?? '',
-                kind: img.mediaType === 'VIDEO' ? 'VIDEO' : 'IMAGE',
-                publicId: img.publicId ?? null,
-                format: img.format ?? null,
-                width: img.width ?? null,
-                height: img.height ?? null,
-                durationSeconds: img.durationSeconds ?? null,
+                mediaType: img.mediaType,
+                publicId: img.publicId,
+                resourceType: img.resourceType,
+                format: img.format,
               }),
             ),
           );
@@ -187,9 +187,9 @@ export function AdminProductEditPage() {
       if (c <= p) return 'Compare-at price must be greater than the selling price.';
     }
     if (weightGrams !== '' && intFromInput(weightGrams) === undefined) return 'Weight must be a whole number of grams.';
-    if (images.some((i) => i.uploading)) return 'Media uploads are still in progress - please wait for them to finish.';
-    if (images.some((i) => !i.uploading && i.url.trim() && !/^https:\/\//.test(i.url.trim()))) return 'Image URLs must be valid https URLs.';
-    if (images.some((i) => !i.uploading && i.error)) return 'At least one image failed to upload - remove or retry it before saving.';
+    if (media.some((m) => m.uploading)) return 'Media uploads are still in progress - please wait for them to finish.';
+    if (media.some((m) => !m.uploading && m.url.trim() && !/^https:\/\//.test(m.url.trim()))) return 'Media URLs must be valid https URLs.';
+    if (media.some((m) => !m.uploading && m.error)) return 'At least one media file failed to upload - remove or retry it before saving.';
     if (isNew) {
       const active = variants.filter((v) => v.sku.trim() || v.colorName.trim());
       if (active.length === 0) return 'At least one variant is required.';
@@ -202,20 +202,18 @@ export function AdminProductEditPage() {
     return null;
   };
 
-  const imagesPayload = () =>
-    images
-      .filter((i) => !i.uploading && i.url.trim())
-      .map((i) => ({
-        ...(i.id ? { id: i.id } : {}),
-        url: i.url.trim(),
-        alt: i.alt.trim() || null,
-        colorName: i.colorName.trim() || null,
-        mediaType: i.kind,
-        ...(i.publicId ? { publicId: i.publicId } : {}),
-        ...(i.format ? { format: i.format } : {}),
-        ...(i.width != null ? { width: i.width } : {}),
-        ...(i.height != null ? { height: i.height } : {}),
-        ...(i.durationSeconds != null ? { durationSeconds: i.durationSeconds } : {}),
+  const mediaPayload = (): AdminProductUpdateInput['images'] =>
+    media
+      .filter((m) => !m.uploading && m.url.trim())
+      .map((m) => ({
+        ...(m.id ? { id: m.id } : {}),
+        url: m.url.trim(),
+        alt: m.alt.trim() || null,
+        ...(m.mediaType === 'IMAGE' ? { colorName: m.colorName.trim() || null } : {}),
+        mediaType: m.mediaType,
+        ...(m.publicId ? { publicId: m.publicId } : {}),
+        ...(m.resourceType ? { resourceType: m.resourceType } : {}),
+        ...(m.format ? { format: m.format } : {}),
       }));
 
   const featuresPayload = () =>
@@ -260,17 +258,14 @@ export function AdminProductEditPage() {
           tags: splitList(tags),
           seoTitle: seoTitle.trim() || null,
           seoDescription: seoDescription.trim() || null,
-          images: imagesPayload().map((i) => ({
-            url: i.url,
-            ...(i.alt ? { alt: i.alt } : {}),
-            ...(i.colorName ? { colorName: i.colorName } : {}),
-            ...(i.mediaType ? { mediaType: i.mediaType } : {}),
-            ...(i.publicId ? { publicId: i.publicId } : {}),
-            ...(i.format ? { format: i.format } : {}),
-            ...(i.width != null ? { width: i.width } : {}),
-            ...(i.height != null ? { height: i.height } : {}),
-            ...(i.durationSeconds != null ? { durationSeconds: i.durationSeconds } : {}),
-          })),
+          images: mediaPayload().map((m) => {
+            const { alt, colorName, ...rest } = m;
+            return {
+              ...rest,
+              ...(alt ? { alt } : {}),
+              ...(colorName ? { colorName } : {}),
+            };
+          }),
           features: featuresPayload().map((f) => ({
             title: f.title,
             description: f.description,
@@ -308,7 +303,7 @@ export function AdminProductEditPage() {
           tags: splitList(tags),
           seoTitle: seoTitle.trim() || null,
           seoDescription: seoDescription.trim() || null,
-          images: imagesPayload(),
+          images: mediaPayload(),
           features: featuresPayload(),
         };
         const saved = await adminApi.products.update(product.id, body);
@@ -449,7 +444,7 @@ export function AdminProductEditPage() {
           </div>
         </Card>
 
-        <MediaManager entries={images} setEntries={setImages} />
+        <MediaManager entries={media} setEntries={setMedia} />
 
         <Card className="p-5">
           <CardHeader

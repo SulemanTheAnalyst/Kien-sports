@@ -10,8 +10,8 @@ export interface Product {
   colors: ProductColor[];
   sizes?: string[];
   images: string[];
-  /** Product videos (played inline in the gallery; never used on product cards). */
-  videos?: ProductVideo[];
+  /** Product videos (MP4/WebM) served from Cloudinary; playable inline. */
+  videos?: { url: string; alt?: string }[];
   description: string;
   shortDescription: string;
   features: ProductFeature[];
@@ -37,13 +37,6 @@ export interface ProductVariant {
   size: string | null;
   price: number;
   availableQty: number;
-}
-
-export interface ProductVideo {
-  url: string;
-  width?: number | null;
-  height?: number | null;
-  durationSeconds?: number | null;
 }
 
 export interface ProductColor {
