@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { adminApi } from '../../services/adminApi';
 import { kienApi } from '../../services/api';
-import type { AdminProduct, AdminProductCreateInput, AdminProductStatus, AdminProductUpdateInput } from '../types';
+import type { AdminProduct, AdminProductCreateInput, AdminProductImageInput, AdminProductStatus, AdminProductUpdateInput } from '../types';
 import type { Category, Collection } from '../../types';
 
 import { Card, CardHeader, ErrorBlock, LoadingBlock, StatusBadge, cn, errorMessage } from '../ui';
@@ -202,7 +202,7 @@ export function AdminProductEditPage() {
     return null;
   };
 
-  const mediaPayload = (): AdminProductUpdateInput['images'] =>
+  const mediaPayload = (): AdminProductImageInput[] =>
     media
       .filter((m) => !m.uploading && m.url.trim())
       .map((m) => ({
