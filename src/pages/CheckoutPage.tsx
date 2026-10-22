@@ -40,9 +40,65 @@ function loadRazorpayScript(): Promise<boolean> {
   });
 }
 
+// ---- Validation (mirrors the backend zod contract exactly) ----
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const PIN_RE = /^[1-9][0-9]{5}$/;
+const PHONE_RE = /^(\+91)?[6-9][0-9]{9}$/;
+
+type FieldErrors = Record<string, string>;
+
+const fieldLabel = (path: string): string => {
+  const labels: Record<string, string> = {
+    email: 'Email',
+    'address.firstName': 'First name',
+    'address.lastName': 'Last name',
+    'address.line1': 'Street address',
+    'address.line2': 'Apartment',
+    'address.city': 'City',
+    'address.state': 'State',
+    'address.pincode': 'PIN code',
+    'address.phone': 'Phone',
+    paymentMethod: 'Payment method',
+  };
+  return labels[path] ?? path;
+};
+
+// Branded fallback thumbnail (never a broken-image icon), shared by the
+// order summary. Stateless: on error the src is swapped once to this SVG.
+const KIEN_FALLBACK_IMG =
+  "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='80' height='100'><rect width='100%' height='100%' fill='%23EDECEA'/><text x='50%' y='52%' text-anchor='middle' fill='%238A8A8A' font-family='sans-serif' font-size='11' letter-spacing='2'>KIEN</text></svg>";
+
+function ItemThumb({ src, alt }: { src: string | null; alt: string }) {
+  return (
+    <img
+      src={src || KIEN_FALLBACK_IMG}
+      alt={alt}
+      onError={e => {
+        const img = e.currentTarget;
+        if (img.src !== KIEN_FALLBACK_IMG) img.src = KIEN_FALLBACK_IMG;
+      }}
+      className="w-full h-full object-cover"
+    />
+  );
+}
+
+function FieldError({ id, message }: { id: string; message?: string }) {
+  if (!message) return null;
+  return (
+    <p id={id} role="alert" className="text-xs text-kien-black bg-kien-stone px-2 py-1.5 mt-1.5">
+      {message}
+    </p>
+  );
+}
+
+const inputClass = (hasError: boolean) =>
+  `w-full px-4 py-3 border text-sm focus:outline-none ${
+    hasError ? 'border-kien-black bg-kien-stone/40' : 'border-kien-light-grey focus:border-kien-black'
+  }`;
+
 export function CheckoutPage() {
   const { items, subtotal, shipping, total, loading, refresh } = useCart();
-  const { user } = useAuth();
+  const { user, initializing } = useAuth();
   const navigate = useNavigate();
 
   const [step, setStep] = useState(1);
@@ -58,12 +114,16 @@ export function CheckoutPage() {
     phone: '',
     paymentMethod: 'card',
   });
+  const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
   const [phase, setPhase] = useState<CheckoutPhase>('form');
   const [submitError, setSubmitError] = useState<string | null>(null);
   const [orderNumber, setOrderNumber] = useState<string | null>(null);
   const [, setOrderStatus] = useState<string | null>(null);
   const [paymentStatus, setPaymentStatus] = useState<string | null>(null);
   const pollRef = useRef<number | null>(null);
+  // Duplicate-submit guard: exactly one order per customer intent, even with
+  // rapid double clicks (the backend also enforces stock/price integrity).
+  const submittingRef = useRef(false);
 
   useEffect(() => {
     if (user?.email) {
@@ -75,6 +135,16 @@ export function CheckoutPage() {
       }));
     }
   }, [user]);
+
+  // Orders require a verified customer session (enforced on the backend).
+  // Unauthenticated visitors are sent to sign in and returned to checkout
+  // afterwards; the cart lives server-side in an httpOnly cookie, so it is
+  // preserved across the redirect.
+  useEffect(() => {
+    if (!initializing && !user) {
+      navigate('/account', { state: { from: '/checkout' } });
+    }
+  }, [initializing, user, navigate]);
 
   useEffect(() => {
     return () => {
@@ -88,6 +158,64 @@ export function CheckoutPage() {
       currency: 'INR',
       maximumFractionDigits: 0,
     }).format(price);
+  };
+
+  const focusFirstError = (ids: string[]) => {
+    for (const id of ids) {
+      const el = document.getElementById(id);
+      if (el) {
+        el.focus();
+        el.scrollIntoView({ block: 'center' });
+        return;
+      }
+    }
+  };
+
+  const validateStep1 = (): boolean => {
+    const errors: FieldErrors = {};
+    const email = formData.email.trim();
+    if (!email) errors.email = 'Email is required.';
+    else if (!EMAIL_RE.test(email) || email.length > 254) errors.email = 'Enter a valid email address.';
+    const firstName = formData.firstName.trim();
+    if (!firstName) errors.firstName = 'First name is required.';
+    else if (firstName.length > 80) errors.firstName = 'First name must be 80 characters or fewer.';
+    const lastName = formData.lastName.trim();
+    if (!lastName) errors.lastName = 'Last name is required.';
+    else if (lastName.length > 80) errors.lastName = 'Last name must be 80 characters or fewer.';
+    setFieldErrors(errors);
+    if (Object.keys(errors).length > 0) {
+      focusFirstError(['checkout-email', 'checkout-firstName', 'checkout-lastName']);
+      return false;
+    }
+    return true;
+  };
+
+  const validateStep2 = (): boolean => {
+    const errors: FieldErrors = {};
+    const address = formData.address.trim();
+    if (!address) errors.address = 'Street address is required.';
+    else if (address.length < 3 || address.length > 200) errors.address = 'Enter your full street address.';
+    const city = formData.city.trim();
+    if (!city) errors.city = 'City is required.';
+    else if (city.length < 2 || city.length > 80) errors.city = 'Enter a valid city.';
+    const state = formData.state.trim();
+    if (!state) errors.state = 'State is required.';
+    else if (state.length < 2 || state.length > 80) errors.state = 'Enter a valid state.';
+    const pincode = formData.pincode.trim();
+    if (!pincode) errors.pincode = 'PIN code is required.';
+    else if (!PIN_RE.test(pincode)) errors.pincode = 'Enter a valid 6-digit Indian PIN code.';
+    const phone = formData.phone.trim();
+    if (!phone) errors.phone = 'Phone number is required.';
+    else if (!PHONE_RE.test(phone)) errors.phone = 'Enter a valid Indian mobile number, e.g. 9876543210.';
+    if (formData.apartment.trim().length > 200) errors.apartment = 'Apartment must be 200 characters or fewer.';
+    setFieldErrors(errors);
+    if (Object.keys(errors).length > 0) {
+      focusFirstError([
+        'checkout-address', 'checkout-apartment', 'checkout-city', 'checkout-state', 'checkout-pincode', 'checkout-phone',
+      ]);
+      return false;
+    }
+    return true;
   };
 
   // The ONLY source of "payment succeeded" is the backend's order status
@@ -116,6 +244,21 @@ export function CheckoutPage() {
   };
 
   const submitOrder = async () => {
+    if (submittingRef.current || phase === 'processing' || phase === 'confirming') return;
+    // Frontend pre-checks must pass before anything is sent. The backend
+    // re-validates everything; these just keep the customer on the right step.
+    setFieldErrors({});
+    if (!validateStep1()) {
+      setStep(1);
+      setSubmitError('Please complete your contact information before placing the order.');
+      return;
+    }
+    if (!validateStep2()) {
+      setStep(2);
+      setSubmitError('Please complete your shipping address before placing the order.');
+      return;
+    }
+    submittingRef.current = true;
     setSubmitError(null);
     setPhase('processing');
 
@@ -139,6 +282,7 @@ export function CheckoutPage() {
         paymentMethod,
       });
     } catch (err) {
+      submittingRef.current = false;
       setPhase('form');
       if (err instanceof ApiError) {
         if (err.code === 'CART_INVALID' && Array.isArray(err.details)) {
@@ -147,6 +291,13 @@ export function CheckoutPage() {
             'Some items in your bag are no longer available: ' +
               problems.map(p => `${p.sku} (only ${p.available} left)`).join(', ') +
               '. Please update your bag and try again.'
+          );
+        } else if (err.code === 'VALIDATION_ERROR' && Array.isArray(err.details)) {
+          // Surface the backend's per-field reasons instead of a generic message.
+          const details = err.details as { path: string; message: string }[];
+          setSubmitError(
+            'Please check your details: ' +
+            details.map(d => `${fieldLabel(d.path)} — ${d.message}`).join(' ')
           );
         } else {
           setSubmitError(err.message);
@@ -219,6 +370,19 @@ export function CheckoutPage() {
     // confirms the payment. No fake success is ever shown.
     pollOrderStatus(order.orderNumber, () => setPhase('done'));
   };
+
+  // ---- Authentication gate ----
+  if (initializing) {
+    return (
+      <main className="bg-kien-stone min-h-screen py-8">
+        <div className="kien-container">
+          <div className="bg-white p-8 text-center max-w-md mx-auto">
+            <p className="text-sm text-kien-grey">Loading checkout…</p>
+          </div>
+        </div>
+      </main>
+    );
+  }
 
   // ---- Empty cart ----
   if (!loading && items.length === 0 && phase === 'form') {
@@ -331,37 +495,50 @@ export function CheckoutPage() {
                   <h2 className="text-lg font-bold mb-6">Contact Information</h2>
                   <div className="space-y-4">
                     <div>
-                      <label className="text-xs font-semibold uppercase tracking-wider text-kien-grey block mb-2">Email</label>
+                      <label htmlFor="checkout-email" className="text-xs font-semibold uppercase tracking-wider text-kien-grey block mb-2">Email</label>
                       <input
+                        id="checkout-email"
                         type="email"
                         value={formData.email}
                         onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                        className="w-full px-4 py-3 border border-kien-light-grey text-sm focus:border-kien-black focus:outline-none"
+                        aria-invalid={!!fieldErrors.email}
+                        aria-describedby={fieldErrors.email ? 'checkout-email-error' : undefined}
+                        className={inputClass(!!fieldErrors.email)}
                         placeholder="your@email.com"
+                        maxLength={254}
                       />
+                      <FieldError id="checkout-email-error" message={fieldErrors.email} />
                     </div>
                     <div className="grid grid-cols-2 gap-4">
                       <div>
-                        <label className="text-xs font-semibold uppercase tracking-wider text-kien-grey block mb-2">First Name</label>
+                        <label htmlFor="checkout-firstName" className="text-xs font-semibold uppercase tracking-wider text-kien-grey block mb-2">First Name</label>
                         <input
+                          id="checkout-firstName"
                           type="text"
                           value={formData.firstName}
                           onChange={(e) => setFormData({ ...formData, firstName: e.target.value })}
-                          className="w-full px-4 py-3 border border-kien-light-grey text-sm focus:border-kien-black focus:outline-none"
+                          aria-invalid={!!fieldErrors.firstName}
+                          className={inputClass(!!fieldErrors.firstName)}
+                          maxLength={80}
                         />
+                        <FieldError id="checkout-firstName-error" message={fieldErrors.firstName} />
                       </div>
                       <div>
-                        <label className="text-xs font-semibold uppercase tracking-wider text-kien-grey block mb-2">Last Name</label>
+                        <label htmlFor="checkout-lastName" className="text-xs font-semibold uppercase tracking-wider text-kien-grey block mb-2">Last Name</label>
                         <input
+                          id="checkout-lastName"
                           type="text"
                           value={formData.lastName}
                           onChange={(e) => setFormData({ ...formData, lastName: e.target.value })}
-                          className="w-full px-4 py-3 border border-kien-light-grey text-sm focus:border-kien-black focus:outline-none"
+                          aria-invalid={!!fieldErrors.lastName}
+                          className={inputClass(!!fieldErrors.lastName)}
+                          maxLength={80}
                         />
+                        <FieldError id="checkout-lastName-error" message={fieldErrors.lastName} />
                       </div>
                     </div>
                   </div>
-                  <Button variant="primary" className="w-full mt-6" onClick={() => setStep(2)}>
+                  <Button variant="primary" className="w-full mt-6" onClick={() => { if (validateStep1()) setStep(2); }}>
                     Continue to Shipping
                   </Button>
                 </div>
@@ -372,71 +549,92 @@ export function CheckoutPage() {
                   <h2 className="text-lg font-bold mb-6">Shipping Address</h2>
                   <div className="space-y-4">
                     <div>
-                      <label className="text-xs font-semibold uppercase tracking-wider text-kien-grey block mb-2">Address</label>
+                      <label htmlFor="checkout-address" className="text-xs font-semibold uppercase tracking-wider text-kien-grey block mb-2">Address</label>
                       <input
+                        id="checkout-address"
                         type="text"
                         value={formData.address}
                         onChange={(e) => setFormData({ ...formData, address: e.target.value })}
-                        className="w-full px-4 py-3 border border-kien-light-grey text-sm focus:border-kien-black focus:outline-none"
+                        aria-invalid={!!fieldErrors.address}
+                        className={inputClass(!!fieldErrors.address)}
                         placeholder="Street address"
+                        maxLength={200}
                       />
+                      <FieldError id="checkout-address-error" message={fieldErrors.address} />
                     </div>
                     <div>
-                      <label className="text-xs font-semibold uppercase tracking-wider text-kien-grey block mb-2">Apartment, suite, etc. (optional)</label>
+                      <label htmlFor="checkout-apartment" className="text-xs font-semibold uppercase tracking-wider text-kien-grey block mb-2">Apartment, suite, etc. (optional)</label>
                       <input
+                        id="checkout-apartment"
                         type="text"
                         value={formData.apartment}
                         onChange={(e) => setFormData({ ...formData, apartment: e.target.value })}
-                        className="w-full px-4 py-3 border border-kien-light-grey text-sm focus:border-kien-black focus:outline-none"
+                        className={inputClass(!!fieldErrors.apartment)}
+                        maxLength={200}
                       />
+                      <FieldError id="checkout-apartment-error" message={fieldErrors.apartment} />
                     </div>
                     <div className="grid grid-cols-2 gap-4">
                       <div>
-                        <label className="text-xs font-semibold uppercase tracking-wider text-kien-grey block mb-2">City</label>
+                        <label htmlFor="checkout-city" className="text-xs font-semibold uppercase tracking-wider text-kien-grey block mb-2">City</label>
                         <input
+                          id="checkout-city"
                           type="text"
                           value={formData.city}
                           onChange={(e) => setFormData({ ...formData, city: e.target.value })}
-                          className="w-full px-4 py-3 border border-kien-light-grey text-sm focus:border-kien-black focus:outline-none"
+                          aria-invalid={!!fieldErrors.city}
+                          className={inputClass(!!fieldErrors.city)}
+                          maxLength={80}
                         />
+                        <FieldError id="checkout-city-error" message={fieldErrors.city} />
                       </div>
                       <div>
-                        <label className="text-xs font-semibold uppercase tracking-wider text-kien-grey block mb-2">State</label>
+                        <label htmlFor="checkout-state" className="text-xs font-semibold uppercase tracking-wider text-kien-grey block mb-2">State</label>
                         <input
+                          id="checkout-state"
                           type="text"
                           value={formData.state}
                           onChange={(e) => setFormData({ ...formData, state: e.target.value })}
-                          className="w-full px-4 py-3 border border-kien-light-grey text-sm focus:border-kien-black focus:outline-none"
+                          aria-invalid={!!fieldErrors.state}
+                          className={inputClass(!!fieldErrors.state)}
+                          maxLength={80}
                         />
+                        <FieldError id="checkout-state-error" message={fieldErrors.state} />
                       </div>
                     </div>
                     <div className="grid grid-cols-2 gap-4">
                       <div>
-                        <label className="text-xs font-semibold uppercase tracking-wider text-kien-grey block mb-2">PIN Code</label>
+                        <label htmlFor="checkout-pincode" className="text-xs font-semibold uppercase tracking-wider text-kien-grey block mb-2">PIN Code</label>
                         <input
+                          id="checkout-pincode"
                           type="text"
                           value={formData.pincode}
                           onChange={(e) => setFormData({ ...formData, pincode: e.target.value })}
-                          className="w-full px-4 py-3 border border-kien-light-grey text-sm focus:border-kien-black focus:outline-none"
+                          aria-invalid={!!fieldErrors.pincode}
+                          className={inputClass(!!fieldErrors.pincode)}
                           inputMode="numeric"
                           maxLength={6}
                         />
+                        <FieldError id="checkout-pincode-error" message={fieldErrors.pincode} />
                       </div>
                       <div>
-                        <label className="text-xs font-semibold uppercase tracking-wider text-kien-grey block mb-2">Phone</label>
+                        <label htmlFor="checkout-phone" className="text-xs font-semibold uppercase tracking-wider text-kien-grey block mb-2">Phone</label>
                         <input
+                          id="checkout-phone"
                           type="tel"
                           value={formData.phone}
                           onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                          className="w-full px-4 py-3 border border-kien-light-grey text-sm focus:border-kien-black focus:outline-none"
+                          aria-invalid={!!fieldErrors.phone}
+                          className={inputClass(!!fieldErrors.phone)}
                           placeholder="+919876543210"
                         />
+                        <FieldError id="checkout-phone-error" message={fieldErrors.phone} />
                       </div>
                     </div>
                   </div>
                   <div className="flex gap-4 mt-6">
                     <Button variant="secondary" onClick={() => setStep(1)}>Back</Button>
-                    <Button variant="primary" className="flex-1" onClick={() => setStep(3)}>
+                    <Button variant="primary" className="flex-1" onClick={() => { if (validateStep2()) setStep(3); }}>
                       Continue to Payment
                     </Button>
                   </div>
@@ -500,11 +698,7 @@ export function CheckoutPage() {
                 {items.map((item) => (
                   <div key={item.id} className="flex gap-4">
                     <div className="w-16 h-20 bg-kien-stone flex-shrink-0 overflow-hidden">
-                      {item.image ? (
-                        <img src={item.image} alt={item.name} className="w-full h-full object-cover" />
-                      ) : (
-                        <span className="w-full h-full flex items-center justify-center text-[9px] uppercase tracking-wider text-kien-grey">KIEN</span>
-                      )}
+                      <ItemThumb src={item.image} alt={item.name} />
                     </div>
                     <div className="flex-1 min-w-0">
                       <h3 className="text-sm font-semibold truncate">{item.name}</h3>
