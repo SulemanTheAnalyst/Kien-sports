@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { ChevronLeft, ChevronRight, ChevronRight as BreadcrumbChevron, Minus, Plus, Truck, RotateCcw, Shield, Star } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Minus, Plus, Truck, RotateCcw, Shield, Star } from 'lucide-react';
 import { useProduct, useProducts, useAsync } from '../hooks/useApi';
 import { useCart } from '../context/CartContext';
 import { useAuth } from '../context/AuthContext';
