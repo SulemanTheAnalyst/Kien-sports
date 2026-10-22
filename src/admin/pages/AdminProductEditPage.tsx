@@ -2,19 +2,24 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { adminApi } from '../../services/adminApi';
 import { kienApi } from '../../services/api';
-import type { AdminProduct, AdminProductCreateInput, AdminProductStatus } from '../types';
+import type { AdminProduct, AdminProductCreateInput, AdminProductStatus, AdminProductUpdateInput } from '../types';
 import type { Category, Collection } from '../../types';
 import { ApiError } from '../../services/api';
 import { Card, CardHeader, ErrorBlock, LoadingBlock, StatusBadge, cn, errorMessage } from '../ui';
+import { ImageManager, imageEntry, type ImageEntry } from '../ImageManager';
 
 /**
  * Product create/edit.
  *
  * - Prices are rupee integers, matching the backend contract (money is stored
  *   as paise server-side; the API boundary converts).
- * - On edit, only fields supported by PATCH /admin/products/:id are editable.
- *   Images, features and variants are managed at creation time; editing them
- *   on existing products is not yet supported by the backend API.
+ * - Images are uploaded straight from the admin's computer via the image
+ *   manager (POST /admin/images) or added by existing https URL.
+ * - On edit, images and features are updated atomically via PATCH: entries
+ *   with an id are updated and re-ordered by array position; entries without
+ *   an id are created; rows whose ids are missing are deleted.
+ * - Variants are created here but edited via the Inventory section; stock
+ *   always flows through the audited inventory-adjust workflow.
  */
 
 const inputCls = 'mt-1.5 w-full rounded-md border border-neutral-300 px-3 py-2 text-sm outline-none focus:border-neutral-900';
@@ -35,13 +40,8 @@ interface VariantDraft {
   inventoryQty: string;
 }
 
-interface ImageDraft {
-  url: string;
-  alt: string;
-  colorName: string;
-}
-
 interface FeatureDraft {
+  id?: string;
   title: string;
   description: string;
   icon: string;
@@ -86,7 +86,7 @@ export function AdminProductEditPage() {
   const [tags, setTags] = useState('');
   const [seoTitle, setSeoTitle] = useState('');
   const [seoDescription, setSeoDescription] = useState('');
-  const [images, setImages] = useState<ImageDraft[]>([{ url: '', alt: '', colorName: '' }]);
+  const [images, setImages] = useState<ImageEntry[]>([]);
   const [features, setFeatures] = useState<FeatureDraft[]>([{ title: '', description: '', icon: '' }]);
   const [variants, setVariants] = useState<VariantDraft[]>([{ sku: '', colorName: '', colorHex: '#000000', size: '', price: '', inventoryQty: '0' }]);
 
@@ -117,13 +117,10 @@ export function AdminProductEditPage() {
       });
     if (isEdit && productId) {
       setLoading(true);
-      // Load the full product via the admin catalog endpoint (search by slug,
-      // then exact-match by slug or id).
+      // Load the full product by id or slug (the product list links by slug).
       adminApi.products
-        .list({ search: productId, limit: 60 }, controller.signal)
-        .then((res) => {
-          const found = res.data.find((p) => p.slug === productId || p.id === productId) ?? null;
-          if (!found) throw new ApiError(404, 'NOT_FOUND', 'Product not found.');
+        .detail(productId, controller.signal)
+        .then((found) => {
           setProduct(found);
           setName(found.name);
           setSlug(found.slug);
@@ -144,6 +141,16 @@ export function AdminProductEditPage() {
           setTags(found.tags.join(', '));
           setSeoTitle(found.seoTitle ?? '');
           setSeoDescription(found.seoDescription ?? '');
+          setImages(
+            found.images.map((img) =>
+              imageEntry({ id: img.id, url: img.url, alt: img.alt ?? '', colorName: img.colorName ?? '' }),
+            ),
+          );
+          setFeatures(
+            found.features.length > 0
+              ? found.features.map((f) => ({ id: f.id, title: f.title, description: f.description, icon: f.icon ?? '' }))
+              : [{ title: '', description: '', icon: '' }],
+          );
         })
         .catch((err) => {
           if (err instanceof DOMException && err.name === 'AbortError') return;
@@ -158,7 +165,7 @@ export function AdminProductEditPage() {
 
   const validate = (): string | null => {
     if (!name.trim()) return 'Name is required.';
-    if (isNew && !/^[a-z0-9-]+$/.test(slug.trim())) return 'Slug must be lowercase letters, numbers and hyphens only.';
+    if (!/^[a-z0-9-]+$/.test(slug.trim()) || slug.trim().length < 2) return 'Slug must be lowercase letters, numbers and hyphens only.';
     if (description.trim().length < 10) return 'Description must be at least 10 characters.';
     if (!categorySlug) return taxonomyLoading ? 'Categories are still loading - please wait.' : 'Category is required.';
     const p = intFromInput(price);
@@ -169,6 +176,9 @@ export function AdminProductEditPage() {
       if (c <= p) return 'Compare-at price must be greater than the selling price.';
     }
     if (weightGrams !== '' && intFromInput(weightGrams) === undefined) return 'Weight must be a whole number of grams.';
+    if (images.some((i) => i.uploading)) return 'Image uploads are still in progress - please wait for them to finish.';
+    if (images.some((i) => !i.uploading && i.url.trim() && !/^https:\/\//.test(i.url.trim()))) return 'Image URLs must be valid https URLs.';
+    if (images.some((i) => !i.uploading && i.error)) return 'At least one image failed to upload - remove or retry it before saving.';
     if (isNew) {
       const active = variants.filter((v) => v.sku.trim() || v.colorName.trim());
       if (active.length === 0) return 'At least one variant is required.';
@@ -177,10 +187,29 @@ export function AdminProductEditPage() {
       if (new Set(skus).size !== skus.length) return 'SKU values must be unique.';
       if (active.some((v) => !v.colorName.trim() || !/^#[0-9a-fA-F]{6}$/.test(v.colorHex))) return 'Each variant needs a colour name and a valid hex code.';
       if (active.some((v) => v.inventoryQty !== '' && intFromInput(v.inventoryQty) === undefined)) return 'Inventory quantities must be whole numbers.';
-      if (images.some((i) => i.url.trim() && !/^https:\/\//.test(i.url.trim()))) return 'Image URLs must be valid https URLs.';
     }
     return null;
   };
+
+  const imagesPayload = () =>
+    images
+      .filter((i) => !i.uploading && i.url.trim())
+      .map((i) => ({
+        ...(i.id ? { id: i.id } : {}),
+        url: i.url.trim(),
+        alt: i.alt.trim() || null,
+        colorName: i.colorName.trim() || null,
+      }));
+
+  const featuresPayload = () =>
+    features
+      .filter((f) => f.title.trim())
+      .map((f) => ({
+        ...(f.id ? { id: f.id } : {}),
+        title: f.title.trim(),
+        description: f.description.trim(),
+        icon: f.icon.trim() || null,
+      }));
 
   const onSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -214,15 +243,15 @@ export function AdminProductEditPage() {
           tags: splitList(tags),
           seoTitle: seoTitle.trim() || null,
           seoDescription: seoDescription.trim() || null,
-          images: images.filter((i) => i.url.trim()).map((i) => ({
-            url: i.url.trim(),
-            alt: i.alt.trim() || undefined,
-            colorName: i.colorName.trim() || undefined,
+          images: imagesPayload().map((i) => ({
+            url: i.url,
+            ...(i.alt ? { alt: i.alt } : {}),
+            ...(i.colorName ? { colorName: i.colorName } : {}),
           })),
-          features: features.filter((f) => f.title.trim()).map((f) => ({
-            title: f.title.trim(),
-            description: f.description.trim(),
-            icon: f.icon.trim() || undefined,
+          features: featuresPayload().map((f) => ({
+            title: f.title,
+            description: f.description,
+            ...(f.icon ? { icon: f.icon } : {}),
           })),
           variants: variants.filter((v) => v.sku.trim()).map((v) => ({
             sku: v.sku.trim(),
@@ -236,7 +265,8 @@ export function AdminProductEditPage() {
         const created = await adminApi.products.create(body);
         navigate(`/studio/products/${encodeURIComponent(created.slug)}`, { replace: true });
       } else if (product) {
-        await adminApi.products.update(product.id, {
+        const body: AdminProductUpdateInput = {
+          slug: slug.trim(),
           name: name.trim(),
           shortDescription: shortDescription.trim(),
           description: description.trim(),
@@ -255,7 +285,11 @@ export function AdminProductEditPage() {
           tags: splitList(tags),
           seoTitle: seoTitle.trim() || null,
           seoDescription: seoDescription.trim() || null,
-        });
+          images: imagesPayload(),
+          features: featuresPayload(),
+        };
+        const saved = await adminApi.products.update(product.id, body);
+        setProduct({ ...product, slug: saved.slug, status });
         setNotice('Product saved. Changes are audit-logged.');
       }
     } catch (err) {
@@ -293,42 +327,22 @@ export function AdminProductEditPage() {
         </Link>
       </div>
 
-      {product && (
+      {product && product.variants.length > 0 && (
         <Card className="p-4">
           <p className="text-xs text-neutral-500">
-            Variants, images and feature blocks are set at creation and shown below for reference. Editing them on an
-            existing product requires new backend endpoints and is not yet available.
+            Variants and their stock are managed through the Inventory section (audited stock movements). Edit prices and
+            details of a variant there.
           </p>
-          <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-3">
-            <div>
-              <div className="text-xs font-medium uppercase tracking-wider text-neutral-400">Variants</div>
-              <ul className="mt-1 space-y-1 text-sm">
-                {product.variants.map((v) => (
-                  <li key={v.id} className="flex items-center gap-2">
-                    <span className="inline-block h-3 w-3 rounded-full border border-neutral-300" style={{ background: v.colorHex }} />
-                    {v.sku} · {v.colorName}{v.size ? ` · ${v.size}` : ''} · {v.inventory?.availableQty ?? 0} in stock
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div>
-              <div className="text-xs font-medium uppercase tracking-wider text-neutral-400">Images</div>
-              <div className="mt-1 flex flex-wrap gap-2">
-                {product.images.length === 0 ? (
-                  <span className="text-sm text-neutral-500">No images.</span>
-                ) : (
-                  product.images.map((img) => (
-                    <img key={img.id} src={img.url} alt={img.alt ?? product.name} className="h-16 w-16 rounded-md object-cover" />
-                  ))
-                )}
-              </div>
-            </div>
-            <div>
-              <div className="text-xs font-medium uppercase tracking-wider text-neutral-400">Features</div>
-              <ul className="mt-1 text-sm text-neutral-600">
-                {product.features.length === 0 ? <li>None.</li> : product.features.map((f) => <li key={f.id}>{f.title}</li>)}
-              </ul>
-            </div>
+          <div className="mt-3">
+            <div className="text-xs font-medium uppercase tracking-wider text-neutral-400">Variants</div>
+            <ul className="mt-1 space-y-1 text-sm">
+              {product.variants.map((v) => (
+                <li key={v.id} className="flex items-center gap-2">
+                  <span className="inline-block h-3 w-3 rounded-full border border-neutral-300" style={{ background: v.colorHex }} />
+                  {v.sku} · {v.colorName}{v.size ? ` · ${v.size}` : ''} · {v.inventory?.availableQty ?? 0} in stock
+                </li>
+              ))}
+            </ul>
           </div>
         </Card>
       )}
@@ -343,11 +357,7 @@ export function AdminProductEditPage() {
             </label>
             <label className={labelCls}>
               Slug
-              {isNew ? (
-                <input value={slug} onChange={(e) => setSlug(e.target.value)} placeholder="athlete-40l-backpack" className={inputCls} />
-              ) : (
-                <input value={slug} disabled className={cn(inputCls, 'bg-neutral-100 text-neutral-500')} />
-              )}
+              <input value={slug} onChange={(e) => setSlug(e.target.value)} placeholder="athlete-40l-backpack" className={inputCls} />
             </label>
             <label className={labelCls}>
               Category
@@ -416,6 +426,29 @@ export function AdminProductEditPage() {
           </div>
         </Card>
 
+        <ImageManager entries={images} setEntries={setImages} />
+
+        <Card className="p-5">
+          <CardHeader
+            title="Features"
+            action={
+              <button type="button" onClick={() => setFeatures([...features, { title: '', description: '', icon: '' }])} className="text-xs font-medium text-neutral-600 hover:text-neutral-900">
+                + Add feature
+              </button>
+            }
+          />
+          <div className="mt-3 space-y-3">
+            {features.map((f, idx) => (
+              <div key={idx} className="grid grid-cols-1 gap-3 sm:grid-cols-[1fr_2fr_1fr_auto]">
+                <input value={f.title} onChange={(e) => setFeatures(features.map((m, i) => (i === idx ? { ...m, title: e.target.value } : m)))} placeholder="Title" className={inputCls} />
+                <input value={f.description} onChange={(e) => setFeatures(features.map((m, i) => (i === idx ? { ...m, description: e.target.value } : m)))} placeholder="Description" className={inputCls} />
+                <input value={f.icon} onChange={(e) => setFeatures(features.map((m, i) => (i === idx ? { ...m, icon: e.target.value } : m)))} placeholder="Icon (optional)" className={inputCls} />
+                <button type="button" onClick={() => deleteRow(features, setFeatures, idx)} className="mt-1.5 rounded-md border border-neutral-300 px-3 text-sm text-red-600 hover:bg-red-50">Remove</button>
+              </div>
+            ))}
+          </div>
+        </Card>
+
         <Card className="p-5">
           <CardHeader title="Specifications" />
           <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-3">
@@ -457,81 +490,33 @@ export function AdminProductEditPage() {
         </Card>
 
         {isNew && (
-          <>
-            <Card className="p-5">
-              <CardHeader
-                title="Images"
-                action={
-                  <button type="button" onClick={() => setImages([...images, { url: '', alt: '', colorName: '' }])} className="text-xs font-medium text-neutral-600 hover:text-neutral-900">
-                    + Add image
-                  </button>
-                }
-              />
-              <p className="mt-3 text-xs text-neutral-500">
-                Provide hosted image URLs (e.g. Cloudinary-delivered URLs). Uploads are stored and served by the existing
-                image infrastructure; no upload credentials are exposed to this panel.
-              </p>
-              <div className="mt-3 space-y-3">
-                {images.map((img, idx) => (
-                  <div key={idx} className="grid grid-cols-1 gap-3 sm:grid-cols-[2fr_1fr_1fr_auto]">
-                    <input value={img.url} onChange={(e) => setImages(images.map((m, i) => (i === idx ? { ...m, url: e.target.value } : m)))} placeholder="https://… (in display order)" className={inputCls} />
-                    <input value={img.alt} onChange={(e) => setImages(images.map((m, i) => (i === idx ? { ...m, alt: e.target.value } : m)))} placeholder="Alt text" className={inputCls} />
-                    <input value={img.colorName} onChange={(e) => setImages(images.map((m, i) => (i === idx ? { ...m, colorName: e.target.value } : m)))} placeholder="Colour name (optional)" className={inputCls} />
-                    <button type="button" onClick={() => deleteRow(images, setImages, idx)} className="mt-1.5 rounded-md border border-neutral-300 px-3 text-sm text-red-600 hover:bg-red-50">Remove</button>
-                  </div>
-                ))}
-              </div>
-            </Card>
-
-            <Card className="p-5">
-              <CardHeader
-                title="Features"
-                action={
-                  <button type="button" onClick={() => setFeatures([...features, { title: '', description: '', icon: '' }])} className="text-xs font-medium text-neutral-600 hover:text-neutral-900">
-                    + Add feature
-                  </button>
-                }
-              />
-              <div className="mt-3 space-y-3">
-                {features.map((f, idx) => (
-                  <div key={idx} className="grid grid-cols-1 gap-3 sm:grid-cols-[1fr_2fr_1fr_auto]">
-                    <input value={f.title} onChange={(e) => setFeatures(features.map((m, i) => (i === idx ? { ...m, title: e.target.value } : m)))} placeholder="Title" className={inputCls} />
-                    <input value={f.description} onChange={(e) => setFeatures(features.map((m, i) => (i === idx ? { ...m, description: e.target.value } : m)))} placeholder="Description" className={inputCls} />
-                    <input value={f.icon} onChange={(e) => setFeatures(features.map((m, i) => (i === idx ? { ...m, icon: e.target.value } : m)))} placeholder="Icon (optional)" className={inputCls} />
-                    <button type="button" onClick={() => deleteRow(features, setFeatures, idx)} className="mt-1.5 rounded-md border border-neutral-300 px-3 text-sm text-red-600 hover:bg-red-50">Remove</button>
-                  </div>
-                ))}
-              </div>
-            </Card>
-
-            <Card className="p-5">
-              <CardHeader
-                title="Variants & SKUs"
-                action={
-                  <button type="button" onClick={() => setVariants([...variants, { sku: '', colorName: '', colorHex: '#000000', size: '', price: '', inventoryQty: '0' }])} className="text-xs font-medium text-neutral-600 hover:text-neutral-900">
-                    + Add variant
-                  </button>
-                }
-              />
-              <p className="mt-3 text-xs text-neutral-500">
-                At least one variant is required. Sizes are optional (not every product has sizes). Stock set here is
-                recorded as the initial inventory movement.
-              </p>
-              <div className="mt-3 space-y-3">
-                {variants.map((v, idx) => (
-                  <div key={idx} className="grid grid-cols-2 gap-3 sm:grid-cols-[1fr_1fr_auto_1fr_1fr_1fr_auto]">
-                    <input value={v.sku} onChange={(e) => setVariants(variants.map((m, i) => (i === idx ? { ...m, sku: e.target.value.toUpperCase() } : m)))} placeholder="SKU (e.g. KIEN-ATH-BLK)" className={inputCls} />
-                    <input value={v.colorName} onChange={(e) => setVariants(variants.map((m, i) => (i === idx ? { ...m, colorName: e.target.value } : m)))} placeholder="Colour name" className={inputCls} />
-                    <input type="color" value={v.colorHex} onChange={(e) => setVariants(variants.map((m, i) => (i === idx ? { ...m, colorHex: e.target.value } : m)))} title="Colour" className="mt-1.5 h-9 w-12 rounded border border-neutral-300" />
-                    <input value={v.size} onChange={(e) => setVariants(variants.map((m, i) => (i === idx ? { ...m, size: e.target.value } : m)))} placeholder="Size (optional)" className={inputCls} />
-                    <input type="number" min={1} step={1} value={v.price} onChange={(e) => setVariants(variants.map((m, i) => (i === idx ? { ...m, price: e.target.value } : m)))} placeholder="Price override ₹" className={inputCls} />
-                    <input type="number" min={0} step={1} value={v.inventoryQty} onChange={(e) => setVariants(variants.map((m, i) => (i === idx ? { ...m, inventoryQty: e.target.value } : m)))} placeholder="Stock qty" className={inputCls} />
-                    <button type="button" onClick={() => deleteRow(variants, setVariants, idx)} className="mt-1.5 rounded-md border border-neutral-300 px-3 text-sm text-red-600 hover:bg-red-50">Remove</button>
-                  </div>
-                ))}
-              </div>
-            </Card>
-          </>
+          <Card className="p-5">
+            <CardHeader
+              title="Variants & SKUs"
+              action={
+                <button type="button" onClick={() => setVariants([...variants, { sku: '', colorName: '', colorHex: '#000000', size: '', price: '', inventoryQty: '0' }])} className="text-xs font-medium text-neutral-600 hover:text-neutral-900">
+                  + Add variant
+                </button>
+              }
+            />
+            <p className="mt-3 text-xs text-neutral-500">
+              At least one variant is required. Sizes are optional (not every product has sizes). Stock set here is
+              recorded as the initial inventory movement.
+            </p>
+            <div className="mt-3 space-y-3">
+              {variants.map((v, idx) => (
+                <div key={idx} className="grid grid-cols-2 gap-3 sm:grid-cols-[1fr_1fr_auto_1fr_1fr_1fr_auto]">
+                  <input value={v.sku} onChange={(e) => setVariants(variants.map((m, i) => (i === idx ? { ...m, sku: e.target.value.toUpperCase() } : m)))} placeholder="SKU (e.g. KIEN-ATH-BLK)" className={inputCls} />
+                  <input value={v.colorName} onChange={(e) => setVariants(variants.map((m, i) => (i === idx ? { ...m, colorName: e.target.value } : m)))} placeholder="Colour name" className={inputCls} />
+                  <input type="color" value={v.colorHex} onChange={(e) => setVariants(variants.map((m, i) => (i === idx ? { ...m, colorHex: e.target.value } : m)))} title="Colour" className="mt-1.5 h-9 w-12 rounded border border-neutral-300" />
+                  <input value={v.size} onChange={(e) => setVariants(variants.map((m, i) => (i === idx ? { ...m, size: e.target.value } : m)))} placeholder="Size (optional)" className={inputCls} />
+                  <input type="number" min={1} step={1} value={v.price} onChange={(e) => setVariants(variants.map((m, i) => (i === idx ? { ...m, price: e.target.value } : m)))} placeholder="Price override ₹" className={inputCls} />
+                  <input type="number" min={0} step={1} value={v.inventoryQty} onChange={(e) => setVariants(variants.map((m, i) => (i === idx ? { ...m, inventoryQty: e.target.value } : m)))} placeholder="Stock qty" className={inputCls} />
+                  <button type="button" onClick={() => deleteRow(variants, setVariants, idx)} className="mt-1.5 rounded-md border border-neutral-300 px-3 text-sm text-red-600 hover:bg-red-50">Remove</button>
+                </div>
+              ))}
+            </div>
+          </Card>
         )}
 
         {taxonomyError && (
