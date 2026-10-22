@@ -120,6 +120,9 @@ export function CheckoutPage() {
   const [orderNumber, setOrderNumber] = useState<string | null>(null);
   const [, setOrderStatus] = useState<string | null>(null);
   const [paymentStatus, setPaymentStatus] = useState<string | null>(null);
+  // True when the placed order is a Cash on Delivery order (confirmed
+  // without an online payment; cash is collected on delivery).
+  const [codOrder, setCodOrder] = useState(false);
   const pollRef = useRef<number | null>(null);
   // Duplicate-submit guard: exactly one order per customer intent, even with
   // rapid double clicks (the backend also enforces stock/price integrity).
@@ -314,9 +317,11 @@ export function CheckoutPage() {
 
     // ---- Provider flows ----
     if (payment.provider === 'cod' || payment.method === 'COD') {
-      // COD is confirmed operationally, not by a gateway.
+      // COD is confirmed operationally, not by a gateway: the order is valid
+      // as soon as the backend accepts it (CONFIRMED / COD_PENDING).
       setOrderStatus(order.status);
       setPaymentStatus(order.paymentStatus);
+      setCodOrder(true);
       setPhase('done');
       void refresh();
       return;
@@ -403,7 +408,12 @@ export function CheckoutPage() {
 
   // ---- Confirmation views ----
   if (phase === 'done') {
-    const paid = paymentStatus === 'PAID';
+    const paid = paymentStatus === 'PAID' || codOrder;
+    const message = codOrder
+      ? 'Your order has been placed with Cash on Delivery. Please keep the exact amount ready to pay the courier when your order arrives.'
+      : paid
+        ? 'Your payment has been verified. Thank you for shopping with KIEN.'
+        : 'Your order has been received. You will get an email once the payment is confirmed.';
     return (
       <main className="bg-kien-stone min-h-screen py-8">
         <div className="kien-container">
@@ -415,11 +425,7 @@ export function CheckoutPage() {
             <p className="text-sm text-kien-grey mb-1">
               Order <span className="font-bold text-kien-black">{orderNumber}</span>
             </p>
-            <p className="text-sm text-kien-grey mb-6">
-              {paid
-                ? 'Your payment has been verified. Thank you for shopping with KIEN.'
-                : 'Your order has been received. You will get an email once the payment is confirmed.'}
-            </p>
+            <p className="text-sm text-kien-grey mb-6">{message}</p>
             <div className="flex flex-wrap gap-4 justify-center">
               {user ? (
                 <Link to="/account">
