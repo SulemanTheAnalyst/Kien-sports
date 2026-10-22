@@ -6,7 +6,7 @@ import type { AdminProduct, AdminProductCreateInput, AdminProductStatus, AdminPr
 import type { Category, Collection } from '../../types';
 
 import { Card, CardHeader, ErrorBlock, LoadingBlock, StatusBadge, cn, errorMessage } from '../ui';
-import { ImageManager, imageEntry, type ImageEntry } from '../ImageManager';
+import { MediaManager, mediaEntry, type MediaEntry } from '../MediaManager';
 
 /**
  * Product create/edit.
@@ -86,7 +86,7 @@ export function AdminProductEditPage() {
   const [tags, setTags] = useState('');
   const [seoTitle, setSeoTitle] = useState('');
   const [seoDescription, setSeoDescription] = useState('');
-  const [images, setImages] = useState<ImageEntry[]>([]);
+  const [images, setImages] = useState<MediaEntry[]>([]);
   const [features, setFeatures] = useState<FeatureDraft[]>([{ title: '', description: '', icon: '' }]);
   const [variants, setVariants] = useState<VariantDraft[]>([{ sku: '', colorName: '', colorHex: '#000000', size: '', price: '', inventoryQty: '0' }]);
 
@@ -143,7 +143,18 @@ export function AdminProductEditPage() {
           setSeoDescription(found.seoDescription ?? '');
           setImages(
             found.images.map((img) =>
-              imageEntry({ id: img.id, url: img.url, alt: img.alt ?? '', colorName: img.colorName ?? '' }),
+              mediaEntry({
+                id: img.id,
+                url: img.url,
+                alt: img.alt ?? '',
+                colorName: img.colorName ?? '',
+                kind: img.mediaType === 'VIDEO' ? 'VIDEO' : 'IMAGE',
+                publicId: img.publicId ?? null,
+                format: img.format ?? null,
+                width: img.width ?? null,
+                height: img.height ?? null,
+                durationSeconds: img.durationSeconds ?? null,
+              }),
             ),
           );
           setFeatures(
@@ -176,7 +187,7 @@ export function AdminProductEditPage() {
       if (c <= p) return 'Compare-at price must be greater than the selling price.';
     }
     if (weightGrams !== '' && intFromInput(weightGrams) === undefined) return 'Weight must be a whole number of grams.';
-    if (images.some((i) => i.uploading)) return 'Image uploads are still in progress - please wait for them to finish.';
+    if (images.some((i) => i.uploading)) return 'Media uploads are still in progress - please wait for them to finish.';
     if (images.some((i) => !i.uploading && i.url.trim() && !/^https:\/\//.test(i.url.trim()))) return 'Image URLs must be valid https URLs.';
     if (images.some((i) => !i.uploading && i.error)) return 'At least one image failed to upload - remove or retry it before saving.';
     if (isNew) {
@@ -199,6 +210,12 @@ export function AdminProductEditPage() {
         url: i.url.trim(),
         alt: i.alt.trim() || null,
         colorName: i.colorName.trim() || null,
+        mediaType: i.kind,
+        ...(i.publicId ? { publicId: i.publicId } : {}),
+        ...(i.format ? { format: i.format } : {}),
+        ...(i.width != null ? { width: i.width } : {}),
+        ...(i.height != null ? { height: i.height } : {}),
+        ...(i.durationSeconds != null ? { durationSeconds: i.durationSeconds } : {}),
       }));
 
   const featuresPayload = () =>
@@ -247,6 +264,12 @@ export function AdminProductEditPage() {
             url: i.url,
             ...(i.alt ? { alt: i.alt } : {}),
             ...(i.colorName ? { colorName: i.colorName } : {}),
+            ...(i.mediaType ? { mediaType: i.mediaType } : {}),
+            ...(i.publicId ? { publicId: i.publicId } : {}),
+            ...(i.format ? { format: i.format } : {}),
+            ...(i.width != null ? { width: i.width } : {}),
+            ...(i.height != null ? { height: i.height } : {}),
+            ...(i.durationSeconds != null ? { durationSeconds: i.durationSeconds } : {}),
           })),
           features: featuresPayload().map((f) => ({
             title: f.title,
@@ -426,7 +449,7 @@ export function AdminProductEditPage() {
           </div>
         </Card>
 
-        <ImageManager entries={images} setEntries={setImages} />
+        <MediaManager entries={images} setEntries={setImages} />
 
         <Card className="p-5">
           <CardHeader

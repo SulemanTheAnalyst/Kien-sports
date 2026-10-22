@@ -12,6 +12,7 @@ import type {
   AdminOrderRecord,
   AdminPaymentRecord,
   AdminProduct,
+  AdminMediaUploadResult,
   AdminProductCreateInput,
   AdminProductStatus,
   AdminProductUpdateInput,
@@ -63,9 +64,12 @@ export const adminApi = {
         method: 'DELETE',
         auth: true,
       }),
-    /** Upload one image; returns the hosted url once storage accepts it. */
+    /** Upload one image; returns the hosted url + asset metadata. */
     uploadImage: (file: File, onProgress?: (loaded: number, total: number) => void) =>
-      apiUpload<{ url: string }>('/admin/images', file, { params: { filename: file.name }, onProgress }),
+      apiUpload<AdminMediaUploadResult>('/admin/images', file, { params: { filename: file.name }, onProgress }),
+    /** Upload one video (MP4/WebM/MOV, max 100 MB server-side). */
+    uploadVideo: (file: File, onProgress?: (loaded: number, total: number) => void) =>
+      apiUpload<AdminMediaUploadResult>('/admin/videos', file, { params: { filename: file.name }, onProgress }),
   },
 
   inventory: {
