@@ -1,4 +1,4 @@
-import { apiRequest, apiRequestEnvelope } from './api';
+import { apiRequest, apiRequestEnvelope, apiUpload } from './api';
 import type {
   AdminAuditLog,
   AdminContactMessage,
@@ -40,6 +40,9 @@ export const adminApi = {
       params: { search?: string; status?: AdminProductStatus; category?: string; page?: number; limit?: number } = {},
       signal?: AbortSignal,
     ) => apiRequestEnvelope<AdminPaged<AdminProduct>>('/admin/catalog/products', { params, auth: true, signal }),
+    /** Full product record for the edit form. Accepts the product id or slug. */
+    detail: (idOrSlug: string, signal?: AbortSignal) =>
+      apiRequest<AdminProduct>(`/admin/catalog/products/${encodeURIComponent(idOrSlug)}`, { auth: true, signal }),
     create: (body: AdminProductCreateInput) =>
       apiRequest<{ id: string; slug: string }>('/admin/products', { method: 'POST', auth: true, body }),
     update: (id: string, body: AdminProductUpdateInput) =>
@@ -48,6 +51,21 @@ export const adminApi = {
         auth: true,
         body,
       }),
+    /** One-click archive (safe alternative to delete for ordered products). */
+    archive: (id: string) =>
+      apiRequest<{ id: string; slug: string; status: AdminProductStatus }>(`/admin/products/${encodeURIComponent(id)}/archive`, {
+        method: 'POST',
+        auth: true,
+      }),
+    /** Hard delete; the backend refuses with 409 when the product has orders. */
+    remove: (id: string) =>
+      apiRequest<{ id: string; deleted: boolean }>(`/admin/products/${encodeURIComponent(id)}`, {
+        method: 'DELETE',
+        auth: true,
+      }),
+    /** Upload one image; returns the hosted url once storage accepts it. */
+    uploadImage: (file: File, onProgress?: (loaded: number, total: number) => void) =>
+      apiUpload<{ url: string }>('/admin/images', file, { params: { filename: file.name }, onProgress }),
   },
 
   inventory: {
