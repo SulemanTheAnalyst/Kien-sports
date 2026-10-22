@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
-import { ChevronRight, Minus, Plus, Truck, RotateCcw, Shield, Star } from 'lucide-react';
+import { ChevronLeft, ChevronRight, ChevronRight as BreadcrumbChevron, Minus, Plus, Truck, RotateCcw, Shield, Star } from 'lucide-react';
 import { useProduct, useProducts, useAsync } from '../hooks/useApi';
 import { useCart } from '../context/CartContext';
 import { useAuth } from '../context/AuthContext';
@@ -164,13 +164,142 @@ function ProductReviews({ productId }: { productId: string }) {
   );
 }
 
+interface GalleryItem {
+  type: 'IMAGE' | 'VIDEO';
+  url: string;
+  alt?: string;
+}
+
+// Branded fallback for media that fails to load (never a broken-image icon).
+function MediaUnavailable({ label }: { label: string }) {
+  return (
+    <div className="w-full h-full flex flex-col items-center justify-center bg-kien-stone">
+      <span className="text-xs font-bold uppercase tracking-[0.3em] text-kien-grey">KIEN</span>
+      <span className="text-[10px] text-kien-grey mt-1">{label}</span>
+    </div>
+  );
+}
+
+// Unified product gallery: photos and videos in ONE viewer with left/right
+// arrows, thumbnails and keyboard navigation. Product photographs use
+// object-contain so the entire product stays visible (never cropped);
+// thumbnails are square crops, which is the intended place for cover.
+function ProductGallery({ media, productName }: { media: GalleryItem[]; productName: string }) {
+  const [selected, setSelected] = useState(0);
+  const [broken, setBroken] = useState<Record<string, boolean>>({});
+  const clamped = Math.min(selected, Math.max(0, media.length - 1));
+  const active = media[clamped];
+
+  // Arrow-key navigation between items (ignored while typing in a field).
+  React.useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      const target = e.target as HTMLElement | null;
+      if (target && ['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName)) return;
+      if (e.key === 'ArrowLeft') setSelected(i => Math.max(0, Math.min(i, media.length - 1) - 1));
+      if (e.key === 'ArrowRight') setSelected(i => Math.min(i + 1, media.length - 1));
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [media.length]);
+
+  if (media.length === 0) {
+    return (
+      <div className="aspect-[4/5] bg-kien-stone">
+        <MediaUnavailable label="Image coming soon" />
+      </div>
+    );
+  }
+
+  const markBroken = (url: string) => setBroken(prev => ({ ...prev, [url]: true }));
+
+  return (
+    <div>
+      <div className="relative aspect-[4/5] bg-kien-stone overflow-hidden">
+        {active.type === 'IMAGE' ? (
+          broken[active.url] ? (
+            <MediaUnavailable label="Image unavailable" />
+          ) : (
+            <img
+              src={active.url}
+              alt={active.alt ?? productName}
+              onError={() => markBroken(active.url)}
+              className="w-full h-full object-contain"
+            />
+          )
+        ) : broken[active.url] ? (
+          <MediaUnavailable label="Video unavailable" />
+        ) : (
+          // key remounts the element per item, so the previous video stops
+          // playing as soon as the gallery moves on. No autoplay, no sound.
+          <video
+            key={active.url}
+            src={active.url}
+            controls
+            preload="metadata"
+            playsInline
+            aria-label={active.alt ?? `${productName} video`}
+            onError={() => markBroken(active.url)}
+            className="w-full h-full object-contain bg-black"
+          />
+        )}
+
+        {media.length > 1 && (
+          <>
+            <button
+              onClick={() => setSelected(Math.max(0, clamped - 1))}
+              disabled={clamped === 0}
+              aria-label="Previous media"
+              className="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 flex items-center justify-center bg-white/90 hover:bg-white transition-colors disabled:opacity-0 disabled:cursor-default"
+            >
+              <ChevronLeft className="w-5 h-5" />
+            </button>
+            <button
+              onClick={() => setSelected(Math.min(media.length - 1, clamped + 1))}
+              disabled={clamped === media.length - 1}
+              aria-label="Next media"
+              className="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 flex items-center justify-center bg-white/90 hover:bg-white transition-colors disabled:opacity-0 disabled:cursor-default"
+            >
+              <ChevronRight className="w-5 h-5" />
+            </button>
+          </>
+        )}
+      </div>
+
+      {media.length > 1 && (
+        <div className="grid grid-cols-5 gap-2 mt-2">
+          {media.map((item, index) => (
+            <button
+              key={item.url}
+              onClick={() => setSelected(index)}
+              aria-label={item.type === 'VIDEO' ? 'Play product video' : `View image ${index + 1}`}
+              className={`relative aspect-square bg-kien-stone overflow-hidden border-2 transition-colors ${
+                clamped === index ? 'border-kien-black' : 'border-transparent'
+              }`}
+            >
+              {item.type === 'IMAGE' ? (
+                <img src={item.url} alt={`${productName} view ${index + 1}`} className="w-full h-full object-cover" />
+              ) : (
+                <>
+                  <video src={item.url} preload="metadata" muted playsInline className="w-full h-full object-cover" />
+                  <span className="absolute bottom-1 right-1 text-[9px] font-bold uppercase tracking-wider bg-kien-black text-white px-1.5 py-0.5">
+                    Video
+                  </span>
+                </>
+              )}
+            </button>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+
 export function ProductPage() {
   const { slug } = useParams<{ slug: string }>();
   const navigate = useNavigate();
   const { data: product, loading, error, reload } = useProduct(slug);
   const { addItem } = useCart();
   const [selectedColor, setSelectedColor] = useState(0);
-  const [selectedImage, setSelectedImage] = useState(0);
   const [selectedSize, setSelectedSize] = useState<string | null>(null);
   const [quantity, setQuantity] = useState(1);
   const [expandedSection, setExpandedSection] = useState<string | null>('features');
@@ -205,7 +334,6 @@ export function ProductPage() {
 
   React.useEffect(() => {
     setSelectedColor(0);
-    setSelectedImage(0);
     setSelectedSize(null);
     setQuantity(1);
   }, [slug]);
@@ -232,9 +360,22 @@ export function ProductPage() {
     }).format(price);
   };
 
-  const currentImages = product.colors[selectedColor]?.images?.length
+  const colorImages = product.colors[selectedColor]?.images?.length
     ? product.colors[selectedColor].images
     : product.images;
+
+  // Unified gallery: product photographs for the selected colour, followed by
+  // the product's videos - all driven by the stored product media data, so any
+  // product (not one hardcoded backpack) gets the same behaviour.
+  const galleryMedia: GalleryItem[] = [
+    ...colorImages.map(url => ({ type: 'IMAGE' as const, url })),
+    ...(product.videos ?? []).map(v => ({ type: 'VIDEO' as const, url: v.url, alt: v.alt })),
+  ];
+
+  // The backend charges the resolved VARIANT price (variant.pricePaise ??
+  // product.pricePaise). The PDP must display the same price the cart and
+  // checkout will charge, so the two can never disagree.
+  const displayPrice = activeVariant?.price ?? product.price;
 
   const available = Boolean(activeVariant && activeVariant.availableQty > 0);
 
@@ -282,46 +423,7 @@ export function ProductPage() {
             transition={{ duration: 0.5 }}
           >
             <div className="sticky top-24">
-              <div className="aspect-[4/5] bg-kien-stone overflow-hidden">
-                <img
-                  src={currentImages[selectedImage] || product.images[0]}
-                  alt={product.name}
-                  className="w-full h-full object-cover"
-                />
-              </div>
-              {currentImages.length > 1 && (
-                <div className="grid grid-cols-4 gap-2 mt-2">
-                  {currentImages.map((img, index) => (
-                    <button
-                      key={index}
-                      onClick={() => setSelectedImage(index)}
-                      className={`aspect-square bg-kien-stone overflow-hidden border-2 transition-colors ${
-                        selectedImage === index ? 'border-kien-black' : 'border-transparent'
-                      }`}
-                    >
-                      <img src={img} alt={`${product.name} view ${index + 1}`} className="w-full h-full object-cover" />
-                    </button>
-                  ))}
-                </div>
-              )}
-              {(product.videos?.length ?? 0) > 0 && (
-                <div className="mt-4">
-                  <p className="text-xs font-bold uppercase tracking-wider mb-2">Product Videos</p>
-                  <div className="space-y-3">
-                    {(product.videos ?? []).map((video, index) => (
-                      <video
-                        key={index}
-                        src={video.url}
-                        controls
-                        preload="metadata"
-                        playsInline
-                        aria-label={video.alt || `${product.name} video ${index + 1}`}
-                        className="w-full rounded border border-kien-light-grey bg-black"
-                      />
-                    ))}
-                  </div>
-                </div>
-              )}
+              <ProductGallery media={galleryMedia} productName={product.name} />
             </div>
           </motion.div>
 
@@ -337,7 +439,7 @@ export function ProductPage() {
             <h1 className="text-2xl md:text-3xl font-bold">{product.name}</h1>
 
             <div className="mt-4 flex items-center gap-3">
-              <span className="text-2xl font-bold">{formatPrice(product.price)}</span>
+              <span className="text-2xl font-bold">{formatPrice(displayPrice)}</span>
               {product.compareAtPrice && (
                 <span className="text-lg text-kien-grey line-through">{formatPrice(product.compareAtPrice)}</span>
               )}
@@ -359,7 +461,7 @@ export function ProductPage() {
                 {product.colors.map((color, index) => (
                   <button
                     key={color.name}
-                    onClick={() => { setSelectedColor(index); setSelectedImage(0); setSelectedSize(null); }}
+                    onClick={() => { setSelectedColor(index); setSelectedSize(null); }}
                     className={`w-8 h-8 rounded-full border-2 transition-all ${
                       selectedColor === index ? 'border-kien-black scale-110' : 'border-kien-light-grey'
                     }`}
@@ -427,7 +529,7 @@ export function ProductPage() {
                 disabled={!available || adding}
                 onClick={() => handleAddToBag(false)}
               >
-                {adding ? 'Adding…' : available ? `Add to Bag — ${formatPrice(product.price * quantity)}` : 'Out of Stock'}
+                {adding ? 'Adding…' : available ? `Add to Bag — ${formatPrice(displayPrice * quantity)}` : 'Out of Stock'}
               </Button>
               <Button
                 variant="secondary"

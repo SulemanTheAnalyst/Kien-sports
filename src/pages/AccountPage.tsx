@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Link } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { Package, MapPin, Heart, Settings, LogOut, Plus } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { kienApi, ApiError } from '../services/api';
@@ -18,6 +18,8 @@ const formatPrice = (price: number) =>
 
 function AuthForms() {
   const { login, register } = useAuth();
+  const location = useLocation();
+  const navigate = useNavigate();
   const [mode, setMode] = useState<'login' | 'register'>('login');
   const [form, setForm] = useState({ email: '', password: '', firstName: '', lastName: '' });
   const [error, setError] = useState<string | null>(null);
@@ -38,6 +40,11 @@ function AuthForms() {
           lastName: form.lastName.trim(),
         });
       }
+      // If the customer was sent here from a protected page (e.g. checkout),
+      // return them there after signing in. The cart is server-side, so it
+      // survives the round trip.
+      const from = (location.state as { from?: string } | null)?.from;
+      if (from) navigate(from, { replace: true });
     } catch (err) {
       setError(err instanceof ApiError ? err.message : 'Something went wrong. Please try again.');
     } finally {
