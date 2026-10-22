@@ -66,6 +66,16 @@ export const adminApi = {
     /** Upload one image; returns the hosted url once storage accepts it. */
     uploadImage: (file: File, onProgress?: (loaded: number, total: number) => void) =>
       apiUpload<{ url: string }>('/admin/images', file, { params: { filename: file.name }, onProgress }),
+    /** Upload one image or video; the server detects the type from magic bytes. */
+    uploadMedia: (
+      file: File,
+      onProgress?: (loaded: number, total: number) => void,
+    ) =>
+      apiUpload<{ url: string; mediaType: 'IMAGE' | 'VIDEO'; publicId: string; resourceType: string; format: string }>(
+        '/admin/media',
+        file,
+        { params: { filename: file.name }, onProgress },
+      ),
   },
 
   inventory: {

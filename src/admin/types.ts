@@ -97,7 +97,7 @@ export interface AdminProduct {
   tags: string[];
   seoTitle: string | null;
   seoDescription: string | null;
-  images: { id: string; url: string; alt: string | null; colorName: string | null; sortOrder: number }[];
+  images: ({ id: string; url: string; alt: string | null; colorName: string | null; sortOrder: number; mediaType: 'IMAGE' | 'VIDEO'; publicId: string | null; resourceType: string | null; format: string | null })[];
   features: { id: string; title: string; description: string; icon: string | null; sortOrder: number }[];
   variants: AdminProductVariant[];
   createdAt: string;
@@ -133,7 +133,7 @@ export interface AdminProductCreateInput {
   tags: string[];
   seoTitle?: string | null;
   seoDescription?: string | null;
-  images: { url: string; alt?: string; colorName?: string }[];
+  images: Omit<AdminProductImageInput, 'id'>[];
   features: { title: string; description: string; icon?: string }[];
   variants: AdminProductVariantInput[];
 }
@@ -144,6 +144,10 @@ export interface AdminProductImageInput {
   url: string;
   alt?: string | null;
   colorName?: string | null;
+  mediaType?: 'IMAGE' | 'VIDEO';
+  publicId?: string | null;
+  resourceType?: string | null;
+  format?: string | null;
 }
 
 export interface AdminProductFeatureInput {

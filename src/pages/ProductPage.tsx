@@ -304,6 +304,24 @@ export function ProductPage() {
                   ))}
                 </div>
               )}
+              {(product.videos?.length ?? 0) > 0 && (
+                <div className="mt-4">
+                  <p className="text-xs font-bold uppercase tracking-wider mb-2">Product Videos</p>
+                  <div className="space-y-3">
+                    {(product.videos ?? []).map((video, index) => (
+                      <video
+                        key={index}
+                        src={video.url}
+                        controls
+                        preload="metadata"
+                        playsInline
+                        aria-label={video.alt || `${product.name} video ${index + 1}`}
+                        className="w-full rounded border border-kien-light-grey bg-black"
+                      />
+                    ))}
+                  </div>
+                </div>
+              )}
             </div>
           </motion.div>
 
