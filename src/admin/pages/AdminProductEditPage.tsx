@@ -4,7 +4,7 @@ import { adminApi } from '../../services/adminApi';
 import { kienApi } from '../../services/api';
 import type { AdminProduct, AdminProductCreateInput, AdminProductStatus, AdminProductUpdateInput } from '../types';
 import type { Category, Collection } from '../../types';
-import { ApiError } from '../../services/api';
+
 import { Card, CardHeader, ErrorBlock, LoadingBlock, StatusBadge, cn, errorMessage } from '../ui';
 import { ImageManager, imageEntry, type ImageEntry } from '../ImageManager';
 
