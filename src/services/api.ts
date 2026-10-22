@@ -203,6 +203,62 @@ export async function apiRequestEnvelope<T>(path: string, opts: RequestOptions =
   return body as T;
 }
 
+
+// ---- Binary upload (XHR for progress events) ----
+
+export interface UploadOptions {
+  params?: Record<string, string | number | boolean | undefined | null>;
+  /** Progress callback while the body is being sent. */
+  onProgress?: (loaded: number, total: number) => void;
+}
+
+/**
+ * Raw binary upload (application/octet-stream) with the same envelope
+ * handling, ApiError parsing, in-memory access token and single transparent
+ * refresh-on-401 as apiRequest. Used for admin image uploads, where fetch's
+ * missing upload progress requires XMLHttpRequest.
+ */
+export function apiUpload<T>(path: string, file: Blob, opts: UploadOptions = {}): Promise<T> {
+  return new Promise<T>((resolve, reject) => {
+    let retried = false;
+    const attempt = () => {
+      const xhr = new XMLHttpRequest();
+      xhr.open('POST', buildUrl(path, opts.params));
+      xhr.withCredentials = true;
+      if (accessToken) xhr.setRequestHeader('Authorization', 'Bearer ' + accessToken);
+      xhr.setRequestHeader('Content-Type', 'application/octet-stream');
+      xhr.upload.onprogress = (e) => opts.onProgress?.(e.loaded, e.total);
+      xhr.onerror = () => reject(new ApiError(0, 'NETWORK', 'We could not reach the KIEN server. Please check your connection and try again.'));
+      xhr.onload = async () => {
+        if (xhr.status === 401 && !retried) {
+          retried = true;
+          const refreshed = await tryRefresh();
+          if (refreshed) {
+            attempt();
+            return;
+          }
+          reject(new ApiError(401, 'HTTP_401', statusMessage(401)));
+          return;
+        }
+        let body: unknown = null;
+        try { body = xhr.responseText ? JSON.parse(xhr.responseText) : null; } catch { body = null; }
+        if (xhr.status < 200 || xhr.status >= 300) {
+          reject(toApiError(xhr.status, body));
+          return;
+        }
+        const envelope = body as { data?: unknown } | null;
+        if (envelope === null || typeof envelope !== 'object' || !('data' in envelope)) {
+          reject(new ApiError(xhr.status, 'BAD_RESPONSE', 'The server returned an unexpected response.'));
+          return;
+        }
+        resolve(envelope.data as T);
+      };
+      xhr.send(file);
+    };
+    attempt();
+  });
+}
+
 // ---- Catalog ----
 
 export interface ProductQuery {

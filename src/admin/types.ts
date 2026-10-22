@@ -138,7 +138,32 @@ export interface AdminProductCreateInput {
   variants: AdminProductVariantInput[];
 }
 
-export type AdminProductUpdateInput = Partial<AdminProductCreateInput>;
+export interface AdminProductImageInput {
+  /** Existing ProductImage id: keep + update + reorder. Absent = create new. */
+  id?: string;
+  url: string;
+  alt?: string | null;
+  colorName?: string | null;
+}
+
+export interface AdminProductFeatureInput {
+  /** Existing ProductFeature id: keep + update + reorder. Absent = create new. */
+  id?: string;
+  title: string;
+  description: string;
+  icon?: string | null;
+}
+
+export type AdminProductUpdateInput = Partial<Omit<AdminProductCreateInput, 'images' | 'features' | 'variants'>> & {
+  /**
+   * Full replacement semantics: entries with an id are updated and re-ordered
+   * by array position, entries without an id are created, and existing rows
+   * whose ids are missing from the array are deleted (one atomic transaction).
+   * Variants are not editable via PATCH; inventory stays in the inventory workflow.
+   */
+  images?: AdminProductImageInput[];
+  features?: AdminProductFeatureInput[];
+};
 
 // ---- Inventory ----
 
