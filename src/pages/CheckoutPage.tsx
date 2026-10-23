@@ -161,6 +161,15 @@ export function CheckoutPage() {
     };
   }, []);
 
+  // Warm the Razorpay checkout script as soon as the customer reaches the
+  // payment step, so clicking "Pay" opens the window immediately instead of
+  // waiting for the script to download (several seconds on slow mobile
+  // connections). loadRazorpayScript is idempotent: the later call at submit
+  // time resolves instantly when the script is already present.
+  useEffect(() => {
+    if (step === 3) void loadRazorpayScript();
+  }, [step]);
+
   // ---- Coupon: apply / remove / revalidate on cart changes ----
   // The backend is the only authority on the discount and totals; this UI
   // merely displays what POST /coupons/validate computes against the real

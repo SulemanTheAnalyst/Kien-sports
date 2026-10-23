@@ -53,6 +53,10 @@ export function PromoCoupons() {
               {c.publicDescription ?? 'Save on eligible orders.'}
               {c.minimumOrderRupees ? ` Minimum order ₹${c.minimumOrderRupees.toLocaleString('en-IN')}.` : ''}
               {c.maximumDiscountRupees ? ` Up to ₹${c.maximumDiscountRupees.toLocaleString('en-IN')} off.` : ''}
+              {c.expiresAt
+                ? ` Valid till ${new Date(c.expiresAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}.`
+                : ''}
+              {c.productIds.length > 0 ? ' Applies to selected products only.' : ''}
             </p>
             <div className="mt-4 flex items-center justify-between border border-dashed border-kien-black/30 px-3 py-2">
               <span className="font-mono text-sm font-bold tracking-widest">{c.code}</span>
