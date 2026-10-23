@@ -407,11 +407,11 @@ export function AdminSettingsPage() {
                       <span>Last successful send: <strong className="text-neutral-700">{history.summary.lastSuccessfulSendAt ? formatDateTime(history.summary.lastSuccessfulSendAt) : 'never'}</strong></span>
                       {history.summary.lastError && <span className="text-red-600">Last error ({history.summary.lastError.type}): {history.summary.lastError.error}</span>}
                     </div>
-                    {history.events.length === 0 ? (
+                    {history.data.length === 0 ? (
                       <EmptyBlock title="No notification events yet" />
                     ) : (
                       <ul className="divide-y divide-neutral-100">
-                        {history.events.map((e) => (
+                        {history.data.map((e) => (
                           <li key={e.id} className="flex flex-wrap items-center gap-2 py-2 text-sm">
                             <Badge tone={e.status === 'SENT' ? 'success' : e.status === 'PENDING' ? 'warning' : 'danger'}>{e.status}</Badge>
                             <span className="font-medium">{e.type}</span>

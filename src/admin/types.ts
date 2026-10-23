@@ -605,7 +605,8 @@ export interface AdminNotificationHistoryEvent {
 }
 
 export interface AdminNotificationHistory {
-  events: AdminNotificationHistoryEvent[];
+  /** Outbox rows come directly in `data` (backend envelope style). */
+  data: AdminNotificationHistoryEvent[];
   page: number;
   limit: number;
   total: number;
