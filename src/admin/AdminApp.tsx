@@ -19,6 +19,7 @@ import { AdminNewsletterPage } from './pages/AdminNewsletterPage';
 import { AdminReportsPage } from './pages/AdminReportsPage';
 import { AdminAuditLogsPage } from './pages/AdminAuditLogsPage';
 import { AdminSettingsPage } from './pages/AdminSettingsPage';
+import { AdminCouponsPage } from './pages/AdminCouponsPage';
 
 /**
  * KIEN Sports admin panel (/studio).
@@ -33,6 +34,7 @@ const NAV = [
   { to: '/studio', label: 'Dashboard', end: true },
   { to: '/studio/products', label: 'Products' },
   { to: '/studio/inventory', label: 'Inventory' },
+  { to: '/studio/coupons', label: 'Coupons' },
   { to: '/studio/orders', label: 'Orders' },
   { to: '/studio/customers', label: 'Customers' },
   { to: '/studio/payments', label: 'Payments' },
@@ -195,6 +197,7 @@ export default function AdminApp() {
         <Route path="products/new" element={<AdminProductEditPage />} />
         <Route path="products/:productId" element={<AdminProductEditPage />} />
         <Route path="inventory" element={<AdminInventoryPage />} />
+        <Route path="coupons" element={<AdminCouponsPage />} />
         <Route path="orders" element={<AdminOrdersPage />} />
         <Route path="orders/:orderNumber" element={<AdminOrderDetailPage />} />
         <Route path="customers" element={<AdminCustomersPage />} />

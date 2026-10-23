@@ -309,3 +309,45 @@ export function useConfirm() {
 
   return { confirm, confirmDialog: element };
 }
+
+/**
+ * Recovery path for unexpected RENDERING errors: instead of React unmounting
+ * the whole tree to a blank white screen, the boundary catches the error,
+ * shows what went wrong and offers a retry that remounts the subtree.
+ */
+export class ErrorBoundary extends React.Component<
+  { children: React.ReactNode; label?: string },
+  { error: Error | null }
+> {
+  constructor(props: { children: React.ReactNode; label?: string }) {
+    super(props);
+    this.state = { error: null };
+  }
+
+  static getDerivedStateFromError(error: Error) {
+    return { error };
+  }
+
+  render() {
+    if (this.state.error) {
+      return (
+        <div className="m-4 rounded-lg border border-red-200 bg-red-50 p-6">
+          <h3 className="text-sm font-semibold text-red-800">
+            {this.props.label ?? 'This section'} could not be displayed
+          </h3>
+          <p className="mt-1 break-words text-xs text-red-700">
+            {this.state.error.message || 'An unexpected error occurred while rendering.'}
+          </p>
+          <button
+            type="button"
+            onClick={() => this.setState({ error: null })}
+            className="mt-4 rounded-md bg-red-700 px-4 py-2 text-xs font-medium text-white hover:bg-red-800"
+          >
+            Try again
+          </button>
+        </div>
+      );
+    }
+    return this.props.children;
+  }
+}

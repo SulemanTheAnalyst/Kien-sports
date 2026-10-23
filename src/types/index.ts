@@ -143,6 +143,9 @@ export interface Order {
   status: string;
   paymentStatus: string;
   subtotal: number;
+  /** Coupon discount in whole rupees (0 when no coupon was applied). */
+  discount?: number;
+  couponCode?: string | null;
   shipping: number;
   tax: number;
   total: number;
@@ -190,4 +193,37 @@ export interface NavItem {
   label: string;
   href: string;
   children?: NavItem[];
+}
+
+// ---- Coupons (public, server-validated) ----
+
+export interface PublicCoupon {
+  code: string;
+  discountType: 'PERCENT' | 'FIXED' | 'FREE_SHIPPING';
+  description: string;
+  publicDescription: string | null;
+  promoHeadline: string | null;
+  minimumOrderRupees: number | null;
+  maximumDiscountRupees: number | null;
+  expiresAt: string | null;
+  displayPriority: number;
+  /** Empty array = applies to all products. */
+  productIds: string[];
+}
+
+export interface CouponValidation {
+  coupon: {
+    code: string;
+    discountType: 'PERCENT' | 'FIXED' | 'FREE_SHIPPING';
+    description: string;
+    minimumOrderRupees: number | null;
+    maximumDiscountRupees: number | null;
+    expiresAt: string | null;
+  };
+  /** Authoritative totals (whole rupees) computed by the backend. */
+  subtotal: number;
+  discount: number;
+  shipping: number;
+  tax: number;
+  total: number;
 }
