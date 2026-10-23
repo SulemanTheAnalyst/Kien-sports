@@ -13,7 +13,6 @@ import type {
 import {
   Badge,
   Card,
-  CardHeader,
   EmptyBlock,
   ErrorBlock,
   LoadingBlock,
@@ -80,13 +79,6 @@ const emptyForm: CouponFormState = {
   perCustomerUsageLimit: '',
   firstOrderOnly: false,
   productSearch: '',
-};
-
-const STATUS_TONE: Record<AdminCouponStatus, 'success' | 'warning' | 'danger' | 'neutral'> = {
-  ACTIVE: 'success',
-  SCHEDULED: 'warning',
-  EXPIRED: 'danger',
-  DISABLED: 'neutral',
 };
 
 const toLocalInput = (value: string): string => {
@@ -222,7 +214,7 @@ export function AdminCouponsPage() {
         await adminApi.coupons.create(body);
       } else if (editing) {
         // Code is immutable after creation (history integrity).
-        await adminApi.coupons.update(editing.id, { ...body, code: undefined });
+        await adminApi.coupons.update(editing.id, body);
       }
       setEditing(null);
       load();
