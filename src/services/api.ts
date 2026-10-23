@@ -3,9 +3,11 @@ import type {
   Cart,
   Category,
   Collection,
+  CouponValidation,
   Order,
   Paginated,
   Product,
+  PublicCoupon,
   ReviewSummary,
   User,
   WishlistItem,
@@ -326,6 +328,9 @@ export const kienApi = {
         phone: string;
       };
       paymentMethod: 'CARD' | 'UPI' | 'COD';
+      /** Optional coupon code. The backend re-validates the coupon and
+       *  recomputes every total server-side; the browser never supplies an amount. */
+      couponCode?: string;
     }) =>
       apiRequest<{
         order: Order;
@@ -377,6 +382,18 @@ export const kienApi = {
       remove: (productId: string) =>
         apiRequest<{ ok?: boolean }>(`/account/wishlist/${encodeURIComponent(productId)}`, { method: 'DELETE', auth: true }),
     },
+  },
+
+  // ---- Coupons (public) ----
+  coupons: {
+    /** Public, active, valid offers for the storefront promo sections.
+     *  Only safe fields; private campaigns are never listed. */
+    list: (params: { productId?: string; limit?: number } = {}, signal?: AbortSignal) =>
+      apiRequest<Paginated<PublicCoupon>>('/coupons', { params, signal }),
+    /** Validate a code against the caller's real cart. Returns the
+     *  backend-computed discount and authoritative totals. */
+    validate: (code: string) =>
+      apiRequest<CouponValidation>('/coupons/validate', { method: 'POST', body: { code } }),
   },
 
   // ---- Contact ----

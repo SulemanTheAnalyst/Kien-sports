@@ -180,7 +180,7 @@ export interface AdminInventoryVariant {
   size: string | null;
   pricePaise: number | null;
   isActive: boolean;
-  product: { id: string; name: string; slug: string; status: string };
+  product: { id: string; name: string; slug: string; status: string; image: string | null };
   inventory: {
     variantId: string;
     availableQty: number;
@@ -191,6 +191,14 @@ export interface AdminInventoryVariant {
   } | null;
 }
 
+export interface AdminInventorySummary {
+  totalItems: number;
+  unitsInStock: number;
+  unitsReserved: number;
+  lowStockItems: number;
+  outOfStockItems: number;
+}
+
 export interface AdminInventoryMovement {
   id: string;
   variantId: string;
@@ -198,7 +206,13 @@ export interface AdminInventoryMovement {
   type: string;
   reference: string | null;
   actorId: string | null;
+  /** Resolved admin email for auditability (null for system actors). */
+  actorEmail?: string | null;
   createdAt: string;
+  /** Flat fields (older API shape). */
+  sku?: string | null;
+  product?: string | null;
+  /** Nested shape the movement table renders. Always present in current API. */
   variant: { sku: string; product: { name: string } };
 }
 
@@ -431,4 +445,172 @@ export interface AdminAuditLog {
   diff: Record<string, unknown> | null;
   ip: string | null;
   createdAt: string;
+}
+
+// ---- Coupons ----
+
+export type AdminCouponDiscountType = 'PERCENT' | 'FIXED' | 'FREE_SHIPPING';
+export type AdminCouponStatus = 'ACTIVE' | 'SCHEDULED' | 'EXPIRED' | 'DISABLED';
+
+export interface AdminCoupon {
+  id: string;
+  code: string;
+  internalName: string;
+  publicDescription: string | null;
+  discountType: AdminCouponDiscountType;
+  /** Whole percent for PERCENT; rupees for FIXED/FREE_SHIPPING. */
+  discountValue: number;
+  minimumOrderRupees: number;
+  maximumDiscountRupees: number | null;
+  startsAt: string;
+  expiresAt: string | null;
+  isActive: boolean;
+  isPublic: boolean;
+  displayPriority: number;
+  promoHeadline: string | null;
+  totalUsageLimit: number | null;
+  perCustomerUsageLimit: number | null;
+  firstOrderOnly: boolean;
+  timesUsed: number;
+  status: AdminCouponStatus;
+  createdAt: string;
+  updatedAt: string;
+  products: { productId: string; name: string; slug: string }[];
+}
+
+export interface AdminCouponCreateInput {
+  code: string;
+  internalName: string;
+  publicDescription?: string | null;
+  discount: { discountType: AdminCouponDiscountType; discountValue: number };
+  minimumOrderRupees?: number;
+  maximumDiscountRupees?: number | null;
+  startsAt: string;
+  expiresAt?: string | null;
+  isActive?: boolean;
+  isPublic?: boolean;
+  displayPriority?: number;
+  promoHeadline?: string | null;
+  totalUsageLimit?: number | null;
+  perCustomerUsageLimit?: number | null;
+  firstOrderOnly?: boolean;
+  productIds?: string[];
+}
+
+export type AdminCouponUpdateInput = Partial<Omit<AdminCouponCreateInput, 'code'>>;
+
+export interface AdminCouponRedemption {
+  id: string;
+  orderNumber: string;
+  orderStatus: string;
+  paymentStatus: string;
+  email: string;
+  discountRupees: number;
+  createdAt: string;
+  releasedAt: string | null;
+  releasedReason: string | null;
+  status: 'REDEEMED' | 'RELEASED';
+}
+
+export interface AdminCouponReport {
+  code: string;
+  totalRedemptions: number;
+  activeRedemptions: number;
+  releasedRedemptions: number;
+  totalDiscountGivenRupees: number;
+  paidOrders: number;
+  revenueFromPaidOrdersRupees: number;
+}
+
+// ---- Settings ----
+
+export interface AdminSettings {
+  general: {
+    brandName: string;
+    registeredCompanyName: string;
+    logoUrl: string;
+    supportEmail: string;
+    supportPhone: string;
+    websiteUrl: string;
+    businessAddress: string;
+    currency: string;
+    timezone: string;
+    taxRegistration: string;
+  };
+  orders: {
+    sendOrderConfirmationEmails: boolean;
+    sendBusinessOrderAlerts: boolean;
+    sendDispatchEmails: boolean;
+    orderPrepTimeDays: number;
+    returnProcessingDays: number;
+    cancellationPolicyNote: string;
+  };
+  inventory: {
+    lowStockThresholdDefault: number;
+    lowStockEmailAlerts: boolean;
+    outOfStockPurchaseRestricted: boolean;
+    adjustmentReasonRequired: boolean;
+    alertRecipientsEmail: string;
+  };
+  checkout: {
+    codEnabled: boolean;
+    prepaidEnabled: boolean;
+    codMinOrderRupees: number;
+    codMaxOrderRupees: number;
+    flatShippingRupees: number;
+    freeShippingThresholdRupees: number;
+  };
+  shippingReturns: {
+    shippingPolicy: string;
+    handlingTimeDays: number;
+    returnWindowDays: number;
+    returnEligibilityRules: string;
+    sendReturnRequestNotifications: boolean;
+    refundProcessingDays: number;
+  };
+  notifications: {
+    businessNotificationEmail: string;
+    supportEmail: string;
+    notifyNewOrder: boolean;
+    notifyPaymentFailure: boolean;
+    notifyLowStock: boolean;
+    notifyContactForm: boolean;
+    notifyReturnRequest: boolean;
+    notifyCartActivity: boolean;
+    cartActivityWindowMinutes: number;
+    sendCustomerOrderEmails: boolean;
+  };
+}
+
+export interface AdminSystemHealth {
+  api: { status: string; environment: string };
+  database: { status: string };
+  email: { status: string; sendingConfigured: boolean; inboundConfigured: boolean; issues: string[] };
+  payments: { provider: string; status: string };
+  productMediaStorage: { status: string };
+  shippingProvider: { status: string; note: string };
+  backups: { status: string; note: string };
+  businessNotificationEmail: { status: string; source: string };
+}
+
+export interface AdminNotificationHistoryEvent {
+  id: string;
+  type: string;
+  status: string;
+  attempts: number;
+  lastError: string | null;
+  createdAt: string;
+  sentAt: string | null;
+  payload: Record<string, unknown>;
+}
+
+export interface AdminNotificationHistory {
+  events: AdminNotificationHistoryEvent[];
+  page: number;
+  limit: number;
+  total: number;
+  summary: {
+    lastSuccessfulSendAt: string | null;
+    lastError: { error: string; at: string; type: string } | null;
+  };
 }

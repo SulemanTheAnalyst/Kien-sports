@@ -14,6 +14,16 @@ import type {
   AdminProduct,
   AdminProductCreateInput,
   AdminProductStatus,
+  AdminCoupon,
+  AdminCouponCreateInput,
+  AdminCouponRedemption,
+  AdminCouponReport,
+  AdminCouponStatus,
+  AdminCouponUpdateInput,
+  AdminNotificationHistory,
+  AdminSettings,
+  AdminSystemHealth,
+  AdminInventorySummary,
   AdminProductUpdateInput,
   AdminReturnRecord,
   AdminReviewRecord,
@@ -79,13 +89,51 @@ export const adminApi = {
   },
 
   inventory: {
-    list: (params: { search?: string; page?: number; limit?: number } = {}, signal?: AbortSignal) =>
-      apiRequestEnvelope<AdminPaged<AdminInventoryVariant>>('/admin/inventory', { params, auth: true, signal }),
+    list: (
+      params: { search?: string; filter?: 'low' | 'out'; page?: number; limit?: number } = {},
+      signal?: AbortSignal,
+    ) => apiRequestEnvelope<AdminPaged<AdminInventoryVariant>>('/admin/inventory', { params, auth: true, signal }),
+    /** Overview metrics for the page header. No valuation: the catalogue has
+     *  no cost prices, so retail-price "inventory value" would be invented. */
+    summary: (signal?: AbortSignal) =>
+      apiRequest<AdminInventorySummary>('/admin/inventory/summary', { auth: true, signal }),
     movements: (params: { sku?: string; page?: number; limit?: number } = {}, signal?: AbortSignal) =>
       apiRequestEnvelope<AdminPaged<AdminInventoryMovement>>('/admin/inventory/movements', { params, auth: true, signal }),
     lowStock: () => apiRequest<{ sku: string; product: string; availableQty: number; threshold: number }[]>('/admin/inventory/low-stock', { auth: true }),
     adjust: (body: AdminInventoryAdjustInput) =>
       apiRequest<{ sku: string; availableQty: number }>('/admin/inventory/adjust', { method: 'POST', auth: true, body }),
+  },
+
+  coupons: {
+    list: (
+      params: { search?: string; status?: AdminCouponStatus | 'ALL'; sort?: 'createdAt' | 'code' | 'usage' | 'expiresAt'; page?: number; limit?: number } = {},
+      signal?: AbortSignal,
+    ) => apiRequestEnvelope<AdminPaged<AdminCoupon>>('/admin/coupons', { params, auth: true, signal }),
+    detail: (id: string, signal?: AbortSignal) =>
+      apiRequest<AdminCoupon>(`/admin/coupons/${encodeURIComponent(id)}`, { auth: true, signal }),
+    create: (body: AdminCouponCreateInput) =>
+      apiRequest<{ id: string; code: string }>('/admin/coupons', { method: 'POST', auth: true, body }),
+    update: (id: string, body: AdminCouponUpdateInput) =>
+      apiRequest<{ id: string; code: string }>(`/admin/coupons/${encodeURIComponent(id)}`, { method: 'PATCH', auth: true, body }),
+    setActivation: (id: string, isActive: boolean) =>
+      apiRequest<{ id: string; code: string; isActive: boolean }>(`/admin/coupons/${encodeURIComponent(id)}/${isActive ? 'enable' : 'disable'}`, { method: 'POST', auth: true }),
+    usage: (id: string, params: { page?: number; limit?: number } = {}, signal?: AbortSignal) =>
+      apiRequestEnvelope<AdminPaged<AdminCouponRedemption>>(`/admin/coupons/${encodeURIComponent(id)}/usage`, { params, auth: true, signal }),
+    report: (id: string, signal?: AbortSignal) =>
+      apiRequest<AdminCouponReport>(`/admin/coupons/${encodeURIComponent(id)}/report`, { auth: true, signal }),
+  },
+
+  settings: {
+    get: (signal?: AbortSignal) => apiRequest<AdminSettings>('/admin/settings', { auth: true, signal }),
+    /** Partial per-section patch; the backend validates strictly and audits. */
+    update: (body: Partial<AdminSettings>) =>
+      apiRequest<AdminSettings>('/admin/settings', { method: 'PATCH', auth: true, body }),
+    sendTestEmail: (to: string) =>
+      apiRequest<{ accepted: boolean; error: string | null }>('/admin/settings/test-email', { method: 'POST', auth: true, body: { to } }),
+    systemHealth: (signal?: AbortSignal) =>
+      apiRequest<AdminSystemHealth>('/admin/settings/system-health', { auth: true, signal }),
+    notificationHistory: (params: { page?: number; limit?: number } = {}, signal?: AbortSignal) =>
+      apiRequestEnvelope<AdminNotificationHistory>('/admin/settings/notification-history', { params, auth: true, signal }),
   },
 
   orders: {

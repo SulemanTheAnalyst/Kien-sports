@@ -6,6 +6,7 @@ import { useCart } from '../context/CartContext';
 import { useAuth } from '../context/AuthContext';
 import { Button } from '../components/ui/Button';
 import { kienApi, ApiError } from '../services/api';
+import type { CouponValidation } from '../types';
 
 type CheckoutPhase = 'form' | 'processing' | 'confirming' | 'done' | 'failed';
 
@@ -123,6 +124,11 @@ export function CheckoutPage() {
   // True when the placed order is a Cash on Delivery order (confirmed
   // without an online payment; cash is collected on delivery).
   const [codOrder, setCodOrder] = useState(false);
+  // ---- Coupon (server-authoritative; the browser only ever sends the code) ----
+  const [coupon, setCoupon] = useState<CouponValidation | null>(null);
+  const [couponInput, setCouponInput] = useState('');
+  const [couponError, setCouponError] = useState<string | null>(null);
+  const [couponBusy, setCouponBusy] = useState(false);
   const pollRef = useRef<number | null>(null);
   // Duplicate-submit guard: exactly one order per customer intent, even with
   // rapid double clicks (the backend also enforces stock/price integrity).
@@ -154,6 +160,49 @@ export function CheckoutPage() {
       if (pollRef.current) window.clearInterval(pollRef.current);
     };
   }, []);
+
+  // ---- Coupon: apply / remove / revalidate on cart changes ----
+  // The backend is the only authority on the discount and totals; this UI
+  // merely displays what POST /coupons/validate computes against the real
+  // server-side cart. When the bag changes, the coupon is revalidated and
+  // removed with a message if it no longer applies.
+  const cartSignature = items.map(i => `${i.id}:${i.quantity}`).join(',');
+
+  const applyCoupon = async () => {
+    const code = couponInput.trim().toUpperCase();
+    if (!code || couponBusy) return;
+    setCouponBusy(true);
+    setCouponError(null);
+    try {
+      const validation = await kienApi.coupons.validate(code);
+      setCoupon(validation);
+      setCouponInput('');
+    } catch (err) {
+      setCoupon(null);
+      setCouponError(err instanceof ApiError ? err.message : 'That coupon could not be applied.');
+    } finally {
+      setCouponBusy(false);
+    }
+  };
+
+  const removeCoupon = () => {
+    setCoupon(null);
+    setCouponError(null);
+  };
+
+  useEffect(() => {
+    if (!coupon || loading || items.length === 0) return;
+    let cancelled = false;
+    kienApi.coupons.validate(coupon.coupon.code)
+      .then((v) => { if (!cancelled) setCoupon(v); })
+      .catch(() => {
+        if (cancelled) return;
+        setCoupon(null);
+        setCouponError('Your coupon no longer applies to the current bag.');
+      });
+    return () => { cancelled = true; };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [cartSignature, loading]);
 
   const formatPrice = (price: number) => {
     return new Intl.NumberFormat('en-IN', {
@@ -283,6 +332,9 @@ export function CheckoutPage() {
           phone: formData.phone.trim(),
         },
         paymentMethod,
+        // The backend re-validates the coupon transactionally and computes
+        // every amount itself; only the code travels from the browser.
+        ...(coupon ? { couponCode: coupon.coupon.code } : {}),
       });
     } catch (err) {
       submittingRef.current = false;
@@ -718,18 +770,63 @@ export function CheckoutPage() {
                   </div>
                 ))}
               </div>
+              {/* Coupon: applied state, or the apply input. All numbers below
+                  come from the backend's validation response (authoritative). */}
+              {coupon ? (
+                <div className="border-t border-kien-light-grey pt-4">
+                  <div className="flex items-center justify-between gap-2 rounded border border-kien-black/20 bg-kien-stone/60 px-3 py-2.5">
+                    <div className="min-w-0">
+                      <p className="text-xs font-semibold tracking-wider">{coupon.coupon.code}</p>
+                      <p className="text-xs text-kien-grey">{coupon.coupon.description}</p>
+                    </div>
+                    <button type="button" onClick={removeCoupon} className="text-xs font-medium underline text-kien-grey hover:text-kien-black">Remove</button>
+                  </div>
+                </div>
+              ) : (
+                <div className="border-t border-kien-light-grey pt-4">
+                  <label htmlFor="coupon-code" className="text-xs font-medium uppercase tracking-wider text-kien-grey">Coupon code</label>
+                  <div className="mt-1.5 flex gap-2">
+                    <input
+                      id="coupon-code"
+                      value={couponInput}
+                      onChange={(e) => setCouponInput(e.target.value.toUpperCase())}
+                      placeholder="e.g. KIEN10"
+                      maxLength={40}
+                      className="flex-1 min-w-0 px-3 py-2 border border-kien-light-grey text-sm focus:outline-none focus:border-kien-black"
+                      onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); void applyCoupon(); } }}
+                    />
+                    <button
+                      type="button"
+                      onClick={() => void applyCoupon()}
+                      disabled={couponBusy || !couponInput.trim()}
+                      className="px-4 py-2 text-sm font-medium bg-kien-black text-white disabled:opacity-40"
+                    >
+                      {couponBusy ? '…' : 'Apply'}
+                    </button>
+                  </div>
+                  {couponError && <p className="mt-1.5 text-xs text-red-600">{couponError}</p>}
+                </div>
+              )}
               <div className="border-t border-kien-light-grey pt-4 space-y-3">
                 <div className="flex justify-between text-sm">
                   <span className="text-kien-grey">Subtotal</span>
-                  <span>{formatPrice(subtotal)}</span>
+                  <span>{formatPrice(coupon ? coupon.subtotal : subtotal)}</span>
                 </div>
+                {coupon && coupon.discount > 0 && (
+                  <div className="flex justify-between text-sm text-emerald-700">
+                    <span>Coupon ({coupon.coupon.code})</span>
+                    <span>−{formatPrice(coupon.discount)}</span>
+                  </div>
+                )}
                 <div className="flex justify-between text-sm">
                   <span className="text-kien-grey">Shipping</span>
-                  <span>{shipping === 0 ? 'Free' : formatPrice(shipping)}</span>
+                  <span>
+                    {(coupon ? coupon.shipping : shipping) === 0 ? 'Free' : formatPrice(coupon ? coupon.shipping : shipping)}
+                  </span>
                 </div>
                 <div className="flex justify-between text-base font-bold pt-3 border-t border-kien-light-grey">
                   <span>Total</span>
-                  <span>{formatPrice(total)}</span>
+                  <span>{formatPrice(coupon ? coupon.total : total)}</span>
                 </div>
               </div>
               <div className="mt-6 flex items-center gap-2 text-xs text-kien-grey">

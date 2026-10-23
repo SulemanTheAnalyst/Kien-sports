@@ -294,6 +294,42 @@ function ProductGallery({ media, productName }: { media: GalleryItem[]; productN
   );
 }
 
+// Public offers that apply to this product (backend-filtered; nothing is
+// shown for excluded or unavailable coupons).
+function ProductOffers({ productId }: { productId: string }) {
+  const { data } = useAsync(
+    signal => kienApi.coupons.list({ productId, limit: 3 }, signal),
+    [productId]
+  );
+  const offers = data?.data ?? [];
+  if (offers.length === 0) return null;
+  return (
+    <div className="mt-5 space-y-2">
+      {offers.map(c => (
+        <div key={c.code} className="flex items-center justify-between gap-3 border border-kien-light-grey px-4 py-3">
+          <div>
+            <p className="text-xs font-bold uppercase tracking-wider">{c.promoHeadline ?? c.description}</p>
+            <p className="text-[11px] text-kien-grey mt-0.5">
+              Code <span className="font-bold text-kien-black">{c.code}</span>
+              {c.minimumOrderRupees ? <> · Min order ₹{c.minimumOrderRupees}</> : null}
+              {c.maximumDiscountRupees ? <> · Up to ₹{c.maximumDiscountRupees} off</> : null}
+            </p>
+          </div>
+          <button
+            type="button"
+            className="shrink-0 text-[10px] font-bold uppercase tracking-widest border border-kien-black px-3 py-1.5 hover:bg-kien-black hover:text-white transition-colors"
+            onClick={() => {
+              if (navigator.clipboard) void navigator.clipboard.writeText(c.code);
+            }}
+          >
+            Copy
+          </button>
+        </div>
+      ))}
+    </div>
+  );
+}
+
 export function ProductPage() {
   const { slug } = useParams<{ slug: string }>();
   const navigate = useNavigate();
@@ -452,6 +488,8 @@ export function ProductPage() {
             <p className="mt-5 text-sm text-kien-grey leading-relaxed">
               {product.description}
             </p>
+
+            <ProductOffers productId={product.id} />
 
             <div className="mt-8">
               <p className="text-xs font-bold uppercase tracking-wider mb-3">
