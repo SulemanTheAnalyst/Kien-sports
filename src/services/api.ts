@@ -23,11 +23,30 @@ import type {
  * - The short-lived access token is kept in memory only (never localStorage).
  */
 
+// In development a missing VITE_API_BASE_URL is a real misconfiguration:
+// fail fast so it is fixed before anything else runs. In a PRODUCTION
+// build, however, throwing at module scope would prevent the entire
+// application from ever mounting - a completely blank white page - if the
+// hosting build environment does not define the variable. The production
+// API base is public information (the same URL every browser receives and
+// the one committed in .env.example; no secrets), so a production build
+// falls back to it and warns in the console instead of taking the whole
+// storefront down.
+const FALLBACK_PROD_API_BASE_URL = 'https://api.kiensports.com/api/v1';
+
 const rawBaseUrl = import.meta.env.VITE_API_BASE_URL as string | undefined;
-if (!rawBaseUrl) {
+if (!rawBaseUrl && !import.meta.env.PROD) {
   throw new Error('VITE_API_BASE_URL is not configured. Copy .env.example to .env.development or .env.production and set it.');
 }
-export const API_BASE_URL = rawBaseUrl.replace(/\/+$/, '');
+if (!rawBaseUrl && import.meta.env.PROD) {
+  // eslint-disable-next-line no-console
+  console.warn(
+    '[KIEN] VITE_API_BASE_URL was not set at build time; falling back to ' +
+      FALLBACK_PROD_API_BASE_URL +
+      '. Set it in the hosting build environment to keep this explicit.',
+  );
+}
+export const API_BASE_URL = (rawBaseUrl || (import.meta.env.PROD ? FALLBACK_PROD_API_BASE_URL : '')).replace(/\/+$/, '');
 
 export class ApiError extends Error {
   status: number;
@@ -217,7 +236,7 @@ export interface UploadOptions {
 /**
  * Raw binary upload (application/octet-stream) with the same envelope
  * handling, ApiError parsing, in-memory access token and single transparent
- * refresh-on-401 as apiRequest. Used for admin image uploads, where fetch's
+ * refresh-on-401 as apiRequest. Used by admin image uploads, where fetch's
  * missing upload progress requires XMLHttpRequest.
  */
 export function apiUpload<T>(path: string, file: Blob, opts: UploadOptions = {}): Promise<T> {
@@ -320,8 +339,7 @@ export const kienApi = {
       address: {
         firstName: string;
         lastName: string;
-        line1: string;
-        line2?: string;
+        line1?: string;
         city: string;
         state: string;
         pincode: string;
