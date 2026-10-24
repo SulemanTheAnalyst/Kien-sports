@@ -1,78 +1,55 @@
-import { Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
-import { useScrollReveal } from '../../hooks/useScrollReveal';
-import { Button } from '../ui/Button';
-import { useProducts } from '../../hooks/useApi';
+import type { Product } from '../../types';
+import { ProductImage } from '../ui/ProductImage';
 
-export function EditorialSection() {
-  const { ref, isVisible } = useScrollReveal(0.1);
-  const { data, loading, error } = useProducts({ featured: true, category: 'sport', limit: 1 });
-  const product = data?.data?.[0];
+interface EditorialSectionProps {
+  sport?: Product[];
+  lifestyle?: Product[];
+}
 
-  // Spec tiles are rendered from live product data only. If no featured sport
-  // product exists in the catalog we render nothing instead of hard-coded specs.
-  if (loading || error || !product) return null;
+const CARDS = [
+  { kicker: 'Strength & Training', title: 'Train Harder', copy: 'Gear that keeps up with every session.' },
+  { kicker: 'Athletic Movement', title: 'Move Freely', copy: 'Built around the way you actually move.' },
+  { kicker: 'Everyday Performance', title: 'Live Better', copy: 'Carry that fits work, travel and life.' },
+];
 
-  const specTiles = [
-    product.capacity ? { value: product.capacity, label: 'Capacity' } : null,
-    { value: String(product.features.length), label: 'Features' },
-    product.weight ? { value: product.weight, label: 'Weight' } : null,
-    product.materials[0] ? { value: product.materials[0].split(' ')[0], label: 'Fabric' } : null,
-  ].filter((tile): tile is { value: string; label: string } => tile !== null);
+/**
+ * Editorial lifestyle section. Imagery comes from real catalog products only
+ * (no third-party hotlinked media); if the catalog is unavailable the
+ * section renders nothing rather than fake content.
+ */
+export function EditorialSection({ sport = [], lifestyle = [] }: EditorialSectionProps) {
+  const images = [
+    sport[0]?.images[0],
+    sport[1]?.images[0] ?? sport[0]?.images[1],
+    lifestyle[0]?.images[0] ?? sport[2]?.images[0],
+  ].filter((src): src is string => Boolean(src));
+
+  if (images.length === 0) return null;
 
   return (
-    <section ref={ref} className="kien-section bg-kien-graphite text-white overflow-hidden">
+    <section className="bg-kien-black py-14 lg:py-20">
       <div className="kien-container">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
-          <motion.div
-            initial={{ opacity: 0, x: -30 }}
-            animate={isVisible ? { opacity: 1, x: 0 } : {}}
-            transition={{ duration: 0.7 }}
-          >
-            <p className="text-[11px] font-bold uppercase tracking-[0.25em] text-white/50 mb-3">
-              {product.collection || product.name}
-            </p>
-            <h2 className="text-heading font-black uppercase tracking-tight">
-              One Bag. Built Around<br className="hidden md:block" /> The Way You Move.
-            </h2>
-            <p className="mt-5 text-white/60 leading-relaxed max-w-lg">
-              {product.shortDescription}
-            </p>
+        <p className="text-[11px] font-bold uppercase tracking-[0.25em] text-white/40">KIEN Ethos</p>
+        <h2 className="mt-2 font-display text-3xl md:text-4xl font-bold uppercase tracking-tight text-white">
+          Engineered Without Compromise.
+        </h2>
 
-            {specTiles.length > 0 && (
-              <div className="mt-8 grid grid-cols-2 gap-4">
-                {specTiles.map(tile => (
-                  <div key={tile.label} className="border border-white/10 p-4">
-                    <p className="text-2xl font-bold">{tile.value}</p>
-                    <p className="text-xs text-white/50 uppercase tracking-wider mt-1">{tile.label}</p>
-                  </div>
-                ))}
-              </div>
-            )}
-
-            <div className="mt-8">
-              <Link to={`/products/${product.slug}`}>
-                <Button variant="white" showArrow>View Full Details</Button>
-              </Link>
-            </div>
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, x: 30 }}
-            animate={isVisible ? { opacity: 1, x: 0 } : {}}
-            transition={{ duration: 0.7, delay: 0.2 }}
-            className="relative"
-          >
-            <div className="aspect-[3/4] bg-kien-charcoal overflow-hidden">
-              <img
-                src={product.images[0]}
-                alt={product.name}
-                className="w-full h-full object-cover"
-                loading="lazy"
+        <div className="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-4">
+          {CARDS.slice(0, images.length).map((card, i) => (
+            <div key={card.kicker} className="group relative aspect-[4/5] overflow-hidden bg-kien-graphite border border-white/10">
+              <ProductImage
+                src={images[i]}
+                alt={card.kicker}
+                className="absolute inset-0 w-full h-full object-cover transition-transform duration-600 group-hover:scale-105"
               />
+              <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-kien-black via-kien-black/25 to-transparent" />
+              <div className="absolute inset-x-0 bottom-0 p-5">
+                <p className="text-[10px] font-bold uppercase tracking-widest text-kien-royal">{card.kicker}</p>
+                <h3 className="mt-1 font-display text-xl font-bold uppercase text-white">{card.title}</h3>
+                <p className="mt-1 text-xs text-white/50">{card.copy}</p>
+              </div>
             </div>
-            <div className="absolute -bottom-4 -left-4 w-24 h-24 border border-white/10" />
-          </motion.div>
+          ))}
         </div>
       </div>
     </section>

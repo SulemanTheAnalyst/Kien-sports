@@ -1,112 +1,117 @@
-import {useState, useRef, useEffect} from 'react';
 import { Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
-import { Button } from '../ui/Button';
-import { Volume2, VolumeX } from 'lucide-react';
+import { motion, useReducedMotion } from 'framer-motion';
+import type { Product } from '../../types';
+import { ProductImage } from '../ui/ProductImage';
+import { Logo } from '../ui/Logo';
 
-export function Hero() {
-  const [isMuted, setIsMuted] = useState(true);
-  const videoRef = useRef<HTMLVideoElement>(null);
+interface HeroProps {
+  /** Live featured (or first sport) product from the API. Never mock data. */
+  product?: Product | null;
+  loading?: boolean;
+}
 
-  useEffect(() => {
-    if (videoRef.current) {
-      videoRef.current.muted = isMuted;
-    }
-  }, [isMuted]);
+/**
+ * Two-column hero: bold headline and CTAs on the left, a large studio-lit
+ * product presentation on the right. Renders a clean text-only hero when
+ * the catalog is unavailable - no fake imagery.
+ */
+export function Hero({ product, loading }: HeroProps) {
+  const reduceMotion = useReducedMotion();
+
+  const benefits: { value: string; label: string }[] = [];
+  if (product) {
+    if (product.capacity) benefits.push({ value: product.capacity, label: 'Capacity' });
+    if (product.weight) benefits.push({ value: product.weight, label: 'Weight' });
+    if (product.features.length > 0)
+      benefits.push({ value: String(product.features.length), label: 'Key Features' });
+  }
+
+  const enter = (delay: number) =>
+    reduceMotion
+      ? {}
+      : { initial: { opacity: 0, y: 24 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.6, delay } };
 
   return (
-    <section className="relative h-[85vh] md:h-[90vh] bg-kien-black overflow-hidden">
-      <div className="absolute inset-0">
-        <video
-          ref={videoRef}
-          autoPlay
-          muted
-          loop
-          playsInline
-          className="w-full h-full object-cover opacity-60"
-          poster="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=1600&h=900&fit=crop&q=80"
-        >
-          <source src="https://assets.mixkit.co/videos/preview/mixkit-athlete-training-on-an-obstacle-course-7261-large.mp4" type="video/mp4" />
-        </video>
-        <div className="absolute inset-0 bg-gradient-to-t from-kien-black via-kien-black/40 to-transparent" />
-        <div className="absolute inset-0 bg-gradient-to-r from-kien-black/70 to-transparent" />
-      </div>
+    <section className="relative bg-kien-black overflow-hidden">
+      {/* Studio backdrop: subtle royal rim light + top light. Decorative only. */}
+      <div aria-hidden className="absolute inset-0 bg-[radial-gradient(ellipse_at_70%_30%,rgba(32,66,255,0.16),transparent_60%)]" />
+      <div aria-hidden className="absolute inset-0 bg-[radial-gradient(ellipse_at_20%_90%,rgba(255,255,255,0.05),transparent_55%)]" />
 
-      <div className="absolute top-24 right-6 z-10">
-        <button
-          onClick={() => setIsMuted(!isMuted)}
-          className="w-10 h-10 bg-white/10 backdrop-blur-sm flex items-center justify-center text-white hover:bg-white/20 transition-colors"
-          aria-label={isMuted ? 'Unmute' : 'Mute'}
-        >
-          {isMuted ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4" />}
-        </button>
-      </div>
+      <div className="relative kien-container grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-8 items-center py-14 md:py-16 lg:py-0 lg:min-h-[calc(100svh-4.5rem)] min-h-[calc(100svh-4rem)]">
+        <motion.div {...enter(0.1)} className="max-w-xl">
+          <p className="inline-flex items-center gap-2 px-3 py-1 border border-white/15 bg-white/5 text-[10px] font-bold uppercase tracking-[0.2em] text-white/70">
+            <span className="w-1.5 h-1.5 bg-kien-royal" aria-hidden />
+            {product?.isNewArrival ? 'New Arrival' : 'Essential Collection'}
+          </p>
 
-      <div className="relative h-full kien-container flex flex-col justify-end pb-16 md:pb-24 lg:pb-30">
-        <motion.div
-          initial={{ opacity: 0, y: 40 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8, delay: 0.2 }}
-          className="max-w-2xl"
-        >
-          <motion.div
-            initial={{ opacity: 0, x: -20 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.6, delay: 0.4 }}
-            className="inline-flex items-center gap-2 px-3 py-1.5 bg-white/10 backdrop-blur-sm mb-6"
-          >
-            <span className="w-2 h-2 bg-kien-accent rounded-full animate-pulse" />
-            <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-white/80">
-              New Collection 2026
-            </span>
-          </motion.div>
-
-          <h1 className="text-display font-black uppercase text-white tracking-tight">
-            Built For<br />Performance
+          <h1 className="mt-6 font-display text-display font-bold uppercase text-white tracking-tight leading-[0.9]">
+            Built for
+            <br />
+            <span className="text-kien-royal">Performance.</span>
           </h1>
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.6 }}
-            className="mt-5 text-base md:text-lg text-white/70 max-w-md leading-relaxed"
-          >
-            Purposeful products designed for movement, training and everyday life.
-          </motion.p>
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.9 }}
-            className="mt-8 flex flex-wrap gap-4"
-          >
-            <Link to="/sport">
-              <Button variant="white" size="lg">Shop Sport</Button>
-            </Link>
-            <Link to="/lifestyle">
-              <Button variant="secondary" size="lg" className="border-white text-white hover:bg-white hover:text-kien-black">
-                Shop Lifestyle
-              </Button>
-            </Link>
-          </motion.div>
+
+          <p className="mt-5 text-base md:text-lg text-white/60 max-w-md leading-relaxed">
+            Engineered for your training. Designed for your everyday.
+          </p>
+
+          <div className="mt-8 flex flex-wrap gap-4">
+            <Link to="/sport" className="kien-btn-royal">Shop Sport</Link>
+            <Link to="/about" className="kien-btn-outline-light">Explore Kien</Link>
+          </div>
+
+          {benefits.length > 0 && (
+            <dl className="mt-10 flex flex-wrap gap-x-8 gap-y-3">
+              {benefits.map(b => (
+                <div key={b.label}>
+                  <dt className="text-[10px] uppercase tracking-widest text-white/40">{b.label}</dt>
+                  <dd className="text-sm font-semibold text-white/90">{b.value}</dd>
+                </div>
+              ))}
+            </dl>
+          )}
         </motion.div>
 
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 1, delay: 1.2 }}
-          className="absolute bottom-8 left-1/2 -translate-x-1/2"
-        >
-          <div className="flex flex-col items-center gap-2 text-white/40">
-            <span className="text-[10px] uppercase tracking-[0.2em]">Scroll</span>
-            <motion.div
-              animate={{ y: [0, 8, 0] }}
-              transition={{ duration: 1.5, repeat: Infinity }}
-              className="w-px h-8 bg-gradient-to-b from-white/40 to-transparent"
-            />
+        <motion.div {...enter(0.25)} className="relative">
+          <div className="relative aspect-square max-h-[68vh] w-full mx-auto lg:max-h-none lg:h-[min(74vh,720px)]">
+            {/* Royal rim glow behind the product. */}
+            <div aria-hidden className="absolute -inset-6 rounded-full bg-kien-royal/20 blur-3xl" />
+
+            {loading ? (
+              <div className="absolute inset-0 animate-pulse bg-kien-graphite" aria-label="Loading product" />
+            ) : product?.images[0] ? (
+              <ProductImage
+                src={product.images[0]}
+                alt={product.name}
+                loading="eager"
+                className="relative w-full h-full object-cover animate-float-slow"
+              />
+            ) : (
+              <div className="absolute inset-0 flex items-center justify-center bg-kien-graphite">
+                <Logo variant="light" size="xl" />
+              </div>
+            )}
+
+            {product && (
+              <div className="absolute bottom-4 left-4 right-4 sm:left-6 sm:right-auto flex items-center justify-between sm:block bg-kien-black/70 backdrop-blur-sm border border-white/10 px-4 py-3">
+                <div className="min-w-0">
+                  <p className="text-[10px] uppercase tracking-widest text-white/50">
+                    {product.category === 'sport' ? 'KIEN Sport' : 'KIEN Lifestyle'}
+                  </p>
+                  <p className="text-sm font-semibold text-white truncate">{product.name}</p>
+                </div>
+                <Link
+                  to={`/products/${product.slug}`}
+                  className="ml-4 flex-shrink-0 text-xs font-bold uppercase tracking-wider text-kien-royal hover:text-white transition-colors"
+                >
+                  View
+                </Link>
+              </div>
+            )}
           </div>
         </motion.div>
       </div>
 
-      <div className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-white/20 to-transparent" />
+      <div aria-hidden className="absolute bottom-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-white/20 to-transparent" />
     </section>
   );
 }

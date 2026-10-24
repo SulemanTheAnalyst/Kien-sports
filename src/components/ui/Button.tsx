@@ -3,7 +3,7 @@ import { ArrowRight } from 'lucide-react';
 
 interface ButtonProps {
   children: React.ReactNode;
-  variant?: 'primary' | 'secondary' | 'white' | 'ghost';
+  variant?: 'primary' | 'secondary' | 'white' | 'ghost' | 'royal';
   size?: 'sm' | 'md' | 'lg';
   showArrow?: boolean;
   onClick?: () => void;
@@ -29,6 +29,7 @@ export function Button({
     secondary: 'border border-kien-black text-kien-black hover:bg-kien-black hover:text-white',
     white: 'bg-white text-kien-black hover:bg-kien-light-grey',
     ghost: 'text-kien-black hover:text-kien-grey',
+    royal: 'bg-kien-royal text-white hover:bg-kien-royal-dark',
   };
 
   const sizeStyles = {
