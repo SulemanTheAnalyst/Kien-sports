@@ -19,7 +19,7 @@ function WorldPanel({ to, title, tagline, cta, product }: WorldPanelProps) {
   return (
     <Link
       to={to}
-      className="group relative block aspect-[4/5] sm:aspect-[16/10] lg:aspect-auto lg:min-h-[440px] overflow-hidden bg-kien-graphite border border-white/10"
+      className="group relative block aspect-[4/5] sm:aspect-[16/10] lg:aspect-auto lg:min-h-[440px] overflow-hidden bg-kien-panel border border-white/10"
     >
       {product?.images[0] ? (
         <ProductImage
@@ -30,7 +30,7 @@ function WorldPanel({ to, title, tagline, cta, product }: WorldPanelProps) {
       ) : (
         <div aria-hidden className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,rgba(32,66,255,0.15),transparent_65%)]" />
       )}
-      <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-kien-black via-kien-black/30 to-transparent" />
+      <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-kien-night via-kien-night/30 to-transparent" />
       <div className="absolute inset-x-0 bottom-0 p-6 lg:p-8">
         <h2 className="font-display text-3xl lg:text-4xl font-bold uppercase text-white tracking-tight">
           {title}
@@ -48,7 +48,7 @@ function WorldPanel({ to, title, tagline, cta, product }: WorldPanelProps) {
 /** Side-by-side KIEN SPORT / KIEN LIFESTYLE panels (stacked on mobile). */
 export function WorldsSection({ sportProduct, lifestyleProduct }: WorldsSectionProps) {
   return (
-    <section className="bg-kien-black py-10 lg:py-14">
+    <section className="bg-kien-night py-10 lg:py-14">
       <div className="kien-container grid grid-cols-1 md:grid-cols-2 gap-4 lg:gap-6">
         <WorldPanel
           to="/sport"

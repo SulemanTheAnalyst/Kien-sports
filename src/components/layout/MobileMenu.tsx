@@ -23,7 +23,7 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
   return (
     <div className="fixed inset-0 z-[60]">
       <div className="absolute inset-0 bg-black/60" onClick={onClose} />
-      <div className="absolute inset-y-0 left-0 w-full max-w-sm bg-kien-black text-white overflow-y-auto kien-safe-bottom">
+      <div className="absolute inset-y-0 left-0 w-full max-w-sm bg-kien-night text-white overflow-y-auto kien-safe-bottom">
         <div className={`flex items-center justify-between p-4 ${border}`}>
           <Logo variant="light" size="sm" />
           <button onClick={onClose} className="p-2" aria-label="Close menu">

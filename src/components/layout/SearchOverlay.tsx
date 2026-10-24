@@ -101,7 +101,7 @@ export function SearchOverlay({ isOpen, onClose }: SearchOverlayProps) {
         className="absolute inset-0 w-full h-full bg-black/50 cursor-default"
       />
 
-      <div className="absolute left-3 right-3 top-0 sm:left-1/2 sm:right-auto sm:-translate-x-1/2 sm:w-full sm:max-w-2xl bg-kien-graphite text-white shadow-2xl border-b border-white/10 max-h-[min(75vh,640px)] flex flex-col">
+      <div className="absolute left-3 right-3 top-0 sm:left-1/2 sm:right-auto sm:-translate-x-1/2 sm:w-full sm:max-w-2xl bg-kien-panel text-white shadow-2xl border-b border-white/10 max-h-[min(75vh,640px)] flex flex-col">
         <div className="flex items-center gap-3 flex-shrink-0 border-b border-white/10 px-4 sm:px-5 h-14">
           <SearchIcon className="w-5 h-5 text-white/50 flex-shrink-0" />
           <input

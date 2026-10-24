@@ -11,7 +11,7 @@ export function MegaMenu({ type }: MegaMenuProps) {
   const relevantCategories = data ?? [];
 
   return (
-    <div className="absolute left-0 right-0 bg-kien-graphite border-t border-white/10 animate-slide-down shadow-2xl">
+    <div className="absolute left-0 right-0 bg-kien-panel border-t border-white/10 animate-slide-down shadow-2xl">
       <div className="kien-container py-10">
         <div className="grid grid-cols-4 gap-12">
           <div>

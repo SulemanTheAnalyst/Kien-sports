@@ -27,7 +27,7 @@ export function EditorialSection({ sport = [], lifestyle = [] }: EditorialSectio
   if (images.length === 0) return null;
 
   return (
-    <section className="bg-kien-black py-14 lg:py-20">
+    <section className="bg-kien-night py-14 lg:py-20">
       <div className="kien-container">
         <p className="text-[11px] font-bold uppercase tracking-[0.25em] text-white/40">KIEN Ethos</p>
         <h2 className="mt-2 font-display text-3xl md:text-4xl font-bold uppercase tracking-tight text-white">
@@ -36,13 +36,13 @@ export function EditorialSection({ sport = [], lifestyle = [] }: EditorialSectio
 
         <div className="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-4">
           {CARDS.slice(0, images.length).map((card, i) => (
-            <div key={card.kicker} className="group relative aspect-[4/5] overflow-hidden bg-kien-graphite border border-white/10">
+            <div key={card.kicker} className="group relative aspect-[4/5] overflow-hidden bg-kien-panel border border-white/10">
               <ProductImage
                 src={images[i]}
                 alt={card.kicker}
                 className="absolute inset-0 w-full h-full object-cover transition-transform duration-600 group-hover:scale-105"
               />
-              <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-kien-black via-kien-black/25 to-transparent" />
+              <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-kien-night via-kien-night/25 to-transparent" />
               <div className="absolute inset-x-0 bottom-0 p-5">
                 <p className="text-[10px] font-bold uppercase tracking-widest text-kien-royal">{card.kicker}</p>
                 <h3 className="mt-1 font-display text-xl font-bold uppercase text-white">{card.title}</h3>

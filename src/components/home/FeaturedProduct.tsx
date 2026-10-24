@@ -23,14 +23,14 @@ export function FeaturedProduct({ product, loading }: FeaturedProductProps) {
 
   if (loading) {
     return (
-      <section className="bg-kien-black py-14 lg:py-20" aria-label="Loading featured product">
+      <section className="bg-kien-night py-14 lg:py-20" aria-label="Loading featured product">
         <div className="kien-container grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16">
-          <div className="aspect-[4/5] bg-kien-graphite animate-pulse" />
+          <div className="aspect-[4/5] bg-kien-panel animate-pulse" />
           <div className="space-y-4 pt-4">
-            <div className="h-3 w-24 bg-kien-graphite animate-pulse" />
-            <div className="h-10 w-3/4 bg-kien-graphite animate-pulse" />
-            <div className="h-6 w-32 bg-kien-graphite animate-pulse" />
-            <div className="h-20 w-full bg-kien-graphite animate-pulse" />
+            <div className="h-3 w-24 bg-kien-panel animate-pulse" />
+            <div className="h-10 w-3/4 bg-kien-panel animate-pulse" />
+            <div className="h-6 w-32 bg-kien-panel animate-pulse" />
+            <div className="h-20 w-full bg-kien-panel animate-pulse" />
           </div>
         </div>
       </section>
@@ -63,12 +63,12 @@ export function FeaturedProduct({ product, loading }: FeaturedProductProps) {
   };
 
   return (
-    <section className="bg-kien-black py-14 lg:py-20">
+    <section className="bg-kien-night py-14 lg:py-20">
       <div className="kien-container">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16 items-start">
           {/* Gallery */}
           <div>
-            <div className="relative aspect-[4/5] bg-kien-graphite overflow-hidden border border-white/10">
+            <div className="relative aspect-[4/5] bg-kien-panel overflow-hidden border border-white/10">
               {activeSrc ? (
                 <ProductImage src={activeSrc} alt={product.name} className="w-full h-full object-cover" />
               ) : (
@@ -89,7 +89,7 @@ export function FeaturedProduct({ product, loading }: FeaturedProductProps) {
                     key={img + i}
                     onClick={() => setActiveImage(i)}
                     aria-label={`View image ${i + 1} of ${product.name}`}
-                    className={`aspect-square bg-kien-graphite overflow-hidden border transition-colors ${
+                    className={`aspect-square bg-kien-panel overflow-hidden border transition-colors ${
                       i === activeImage ? 'border-kien-royal' : 'border-white/10 hover:border-white/30'
                     }`}
                   >

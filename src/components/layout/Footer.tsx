@@ -4,7 +4,7 @@ import { Logo } from '../ui/Logo';
 
 export function Footer() {
   return (
-    <footer className="bg-kien-black text-white border-t border-white/10">
+    <footer className="bg-kien-night text-white border-t border-white/10">
       <div className="kien-container py-14 lg:py-16">
         <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-8 lg:gap-12">
           <div className="col-span-2 md:col-span-4 lg:col-span-1 mb-4 lg:mb-0">
