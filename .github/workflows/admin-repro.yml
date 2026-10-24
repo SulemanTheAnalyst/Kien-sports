@@ -1,0 +1,40 @@
+name: admin-login-repro
+on:
+  pull_request:
+    branches: [main]
+
+jobs:
+  repro:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - run: npm i --no-save playwright
+      - run: npx playwright install --with-deps chromium
+      - name: Start Vite dev server (unminified React for full error text)
+        run: nohup npx vite --port 5199 --strictPort > vite-dev.log 2>&1 &
+        env:
+          VITE_API_BASE_URL: 'https://api.kiensports.com/api/v1'
+      - name: Run /studio/login reproduction
+        id: repro
+        run: node scripts/repro-admin-login.mjs
+        continue-on-error: true
+      - name: Publish repro log to the PR
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.number }}
+        run: |
+          gh pr comment "$PR_NUMBER" --body-file repro-log.md || true
+      - name: Fail if the crash reproduced or the form did not render
+        if: steps.repro.outcome != 'success'
+        run: |
+          echo "Repro crashed or login form not visible; see the PR comment with the log."
+          exit 1
