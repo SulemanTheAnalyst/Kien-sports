@@ -17,7 +17,7 @@ export function PromoCoupons() {
     const controller = new AbortController();
     kienApi.coupons
       .list({ limit: 6 }, controller.signal)
-      .then((r) => setCoupons(r.data))
+      .then((r) => setCoupons(Array.isArray(r) ? r : []))
       .catch(() => undefined);
     return () => controller.abort();
   }, []);
