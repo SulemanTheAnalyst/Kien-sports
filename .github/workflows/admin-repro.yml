@@ -42,6 +42,9 @@ jobs:
           REPRO_BASE_URL: 'http://localhost:4173'
           REPRO_TAG: 'production-build'
         continue-on-error: true
+      - name: Record the production build manifest (asset hashes)
+        run: |
+          { echo "# Production build asset manifest (main@HEAD + this branch)"; echo; echo '~~~'; ls -la dist/assets | sed 's/  */ /g'; echo '~~~'; } > repro-log-manifest.md
       - name: Repro authenticated sessions (mocked API)
         id: repro_sessions
         run: node scripts/repro-admin-session.mjs
