@@ -1,23 +1,47 @@
+import { useProducts } from '../hooks/useApi';
 import { Hero } from '../components/home/Hero';
-import { SportSection } from '../components/home/SportSection';
-import { LifestyleSection } from '../components/home/LifestyleSection';
-import { PhilosophySection } from '../components/home/PhilosophySection';
+import { WorldsSection } from '../components/home/WorldsSection';
+import { FeaturedProduct } from '../components/home/FeaturedProduct';
+import { FeatureCards } from '../components/home/FeatureCards';
 import { EditorialSection } from '../components/home/EditorialSection';
-import { BrandStory } from '../components/home/BrandStory';
-import { SocialSection } from '../components/home/SocialSection';
+import { CollectionSection } from '../components/home/CollectionSection';
+import { BrandTrust } from '../components/home/BrandTrust';
 import { PromoCoupons } from '../components/home/PromoCoupons';
 
+/**
+ * Redesigned dark storefront homepage. Every product, price, colour and
+ * image comes from the live API — no mock data anywhere. Catalog requests
+ * are made once here and passed down so sections share a single fetch.
+ */
 export function HomePage() {
+  const featured = useProducts({ featured: true, limit: 1 });
+  const sport = useProducts({ category: 'sport', limit: 4 });
+  const lifestyle = useProducts({ category: 'lifestyle', limit: 4 });
+  const collection = useProducts({ limit: 8 });
+
+  const featuredProduct = featured.data?.data?.[0] ?? null;
+  const sportProducts = sport.data?.data ?? [];
+  const lifestyleProducts = lifestyle.data?.data ?? [];
+  const heroProduct = featuredProduct ?? sportProducts[0] ?? null;
+  const heroLoading = featured.loading || sport.loading;
+
   return (
-    <main>
-      <Hero />
+    <main className="bg-kien-black">
+      <Hero product={heroProduct} loading={heroLoading} />
+      <WorldsSection
+        sportProduct={sportProducts[0] ?? null}
+        lifestyleProduct={lifestyleProducts[0] ?? null}
+      />
+      <FeaturedProduct product={heroProduct} loading={heroLoading} />
+      <FeatureCards product={heroProduct} />
+      <EditorialSection sport={sportProducts} lifestyle={lifestyleProducts} />
+      <CollectionSection
+        data={collection.data}
+        loading={collection.loading}
+        error={collection.error}
+      />
       <PromoCoupons />
-      <SportSection />
-      <LifestyleSection />
-      <EditorialSection />
-      <PhilosophySection />
-      <BrandStory />
-      <SocialSection />
+      <BrandTrust />
     </main>
   );
 }

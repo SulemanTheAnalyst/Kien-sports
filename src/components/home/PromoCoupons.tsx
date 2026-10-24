@@ -5,9 +5,10 @@ import { kienApi } from '../../services/api';
 import type { PublicCoupon } from '../../types';
 
 /**
- * Public offers section. Only ACTIVE, public, currently-valid and
- * non-exhausted coupons are ever returned by the backend — this component
- * trusts that filter and never receives internal notes or private campaigns.
+ * Public offers section (dark storefront styling). Only ACTIVE, public,
+ * currently-valid and non-exhausted coupons are ever returned by the
+ * backend — this component trusts that filter and never receives
+ * internal notes or private campaigns.
  */
 export function PromoCoupons() {
   const [coupons, setCoupons] = useState<PublicCoupon[]>([]);
@@ -39,17 +40,17 @@ export function PromoCoupons() {
     <section className="kien-container py-14 md:py-20">
       <div className="flex items-end justify-between mb-8">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.3em] text-kien-grey mb-2 flex items-center gap-2">
+          <p className="text-xs font-semibold uppercase tracking-[0.3em] text-white/40 mb-2 flex items-center gap-2">
             <Tag className="h-3.5 w-3.5" /> Offers
           </p>
-          <h2 className="text-2xl md:text-3xl font-bold tracking-tight">SAVE MORE WITH KIEN</h2>
+          <h2 className="text-2xl md:text-3xl font-bold tracking-tight text-white">SAVE MORE WITH KIEN</h2>
         </div>
       </div>
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {coupons.map((c) => (
-          <div key={c.code} className="border border-kien-light-grey bg-white p-6 flex flex-col">
-            <p className="text-lg font-bold tracking-tight">{c.promoHeadline ?? c.description}</p>
-            <p className="mt-1 text-sm text-kien-grey flex-1">
+          <div key={c.code} className="border border-white/10 bg-kien-graphite p-6 flex flex-col">
+            <p className="text-lg font-bold tracking-tight text-white">{c.promoHeadline ?? c.description}</p>
+            <p className="mt-1 text-sm text-white/50 flex-1">
               {c.publicDescription ?? 'Save on eligible orders.'}
               {c.minimumOrderRupees ? ` Minimum order ₹${c.minimumOrderRupees.toLocaleString('en-IN')}.` : ''}
               {c.maximumDiscountRupees ? ` Up to ₹${c.maximumDiscountRupees.toLocaleString('en-IN')} off.` : ''}
@@ -58,12 +59,12 @@ export function PromoCoupons() {
                 : ''}
               {(c.productIds ?? []).length > 0 ? ' Applies to selected products only.' : ''}
             </p>
-            <div className="mt-4 flex items-center justify-between border border-dashed border-kien-black/30 px-3 py-2">
-              <span className="font-mono text-sm font-bold tracking-widest">{c.code}</span>
+            <div className="mt-4 flex items-center justify-between border border-dashed border-white/25 px-3 py-2">
+              <span className="font-mono text-sm font-bold tracking-widest text-white">{c.code}</span>
               <button
                 type="button"
                 onClick={() => void copyCode(c.code)}
-                className="flex items-center gap-1 text-xs font-medium underline hover:no-underline"
+                className="flex items-center gap-1 text-xs font-medium underline hover:no-underline text-white/70"
                 aria-label={`Copy coupon code ${c.code}`}
               >
                 {copied === c.code ? <><Check className="h-3.5 w-3.5" /> Copied</> : <><Copy className="h-3.5 w-3.5" /> Copy</>}
@@ -71,7 +72,7 @@ export function PromoCoupons() {
             </div>
             <Link
               to="/sport"
-              className="mt-4 text-center text-sm font-semibold bg-kien-black text-white py-2.5 hover:bg-kien-black/85 transition-colors"
+              className="mt-4 text-center text-sm font-semibold bg-kien-royal text-white py-2.5 hover:bg-kien-royal-dark transition-colors"
             >
               Shop Now
             </Link>
