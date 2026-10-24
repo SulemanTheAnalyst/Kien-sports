@@ -42,6 +42,12 @@ jobs:
           REPRO_BASE_URL: 'http://localhost:4173'
           REPRO_TAG: 'production-build'
         continue-on-error: true
+      - name: Repro authenticated sessions (mocked API)
+        id: repro_sessions
+        run: node scripts/repro-admin-session.mjs
+        env:
+          REPRO_BASE_URL: 'http://localhost:4173'
+        continue-on-error: true
       - name: Publish repro logs to the PR
         if: always()
         env:
@@ -50,8 +56,9 @@ jobs:
         run: |
           gh pr comment "$PR_NUMBER" --body-file repro-log-dev-build.md || true
           gh pr comment "$PR_NUMBER" --body-file repro-log-production-build.md || true
+          gh pr comment "$PR_NUMBER" --body-file repro-log-sessions.md || true
       - name: Fail if either build crashed or the form did not render
-        if: steps.repro_dev.outcome != 'success' || steps.repro_prod.outcome != 'success'
+        if: steps.repro_dev.outcome != 'success' || steps.repro_prod.outcome != 'success' || steps.repro_sessions.outcome != 'success'
         run: |
           echo "Repro crashed or login form not visible; see the PR comment with the log."
           exit 1
