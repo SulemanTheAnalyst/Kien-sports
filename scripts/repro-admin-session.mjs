@@ -55,7 +55,7 @@ const runScenario = async (label, user) => {
   const crashed = logs.some((l) => l.includes('failed to render') || l.startsWith('[pageerror]'));
   let ok;
   if (user.roles.includes('ADMIN')) {
-    ok = !crashed && url.replace(/\/$/, '').endsWith('/studio') && /Dashboard/.test(text) && /Total Orders/.test(text);
+    ok = !crashed && url.replace(/\/$/, '').endsWith('/studio') && /Dashboard/.test(text) && /Total Orders/i.test(text);
   } else {
     ok = !crashed && url.replace(/\/$/, '').endsWith('/studio/login') && /Admin Panel/i.test(text) && /Sign in/i.test(text);
   }
