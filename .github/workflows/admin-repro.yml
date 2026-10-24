@@ -18,23 +18,39 @@ jobs:
       - run: npm ci
       - run: npm i --no-save playwright
       - run: npx playwright install --with-deps chromium
-      - name: Start Vite dev server (unminified React for full error text)
+      - name: Start Vite dev server (unminified React)
         run: nohup npx vite --port 5199 --strictPort > vite-dev.log 2>&1 &
         env:
           VITE_API_BASE_URL: 'https://api.kiensports.com/api/v1'
-      - name: Run /studio/login reproduction
-        id: repro
+      - name: Build the exact production artifact (with source maps for diagnosis)
+        run: npx vite build --sourcemap
+        env:
+          VITE_API_BASE_URL: 'https://api.kiensports.com/api/v1'
+      - name: Start vite preview (serves the production build)
+        run: nohup npx vite preview --port 4173 --strictPort > vite-preview.log 2>&1 &
+      - name: Repro against the DEV build
+        id: repro_dev
         run: node scripts/repro-admin-login.mjs
+        env:
+          REPRO_BASE_URL: 'http://localhost:5199'
+          REPRO_TAG: 'dev-build'
         continue-on-error: true
-      - name: Publish repro log to the PR
+      - name: Repro against the PRODUCTION build
+        id: repro_prod
+        run: node scripts/repro-admin-login.mjs
+        env:
+          REPRO_BASE_URL: 'http://localhost:4173'
+          REPRO_TAG: 'production-build'
+        continue-on-error: true
+      - name: Publish repro logs to the PR
         if: always()
         env:
           GH_TOKEN: ${{ github.token }}
           PR_NUMBER: ${{ github.event.number }}
         run: |
           gh pr comment "$PR_NUMBER" --body-file repro-log.md || true
-      - name: Fail if the crash reproduced or the form did not render
-        if: steps.repro.outcome != 'success'
+      - name: Fail if either build crashed or the form did not render
+        if: steps.repro_dev.outcome != 'success' || steps.repro_prod.outcome != 'success'
         run: |
           echo "Repro crashed or login form not visible; see the PR comment with the log."
           exit 1
