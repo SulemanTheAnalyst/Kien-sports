@@ -19,10 +19,13 @@ module.exports = {
           'off-white': '#fafaf8',
           white: '#ffffff',
           accent: '#c8ff00',
+          royal: '#2042ff',
+          'royal-dark': '#1633cc',
         }
       },
       fontFamily: {
         sans: ['Inter', ...defaultTheme.fontFamily.sans],
+        display: ['"Barlow Condensed"', 'Inter', ...defaultTheme.fontFamily.sans],
       },
       fontSize: {
         'display': ['clamp(3rem, 8vw, 7rem)', { lineHeight: '0.9', letterSpacing: '-0.02em' }],
@@ -42,6 +45,7 @@ module.exports = {
         'fade-in': 'fadeIn 0.6s ease-out forwards',
         'slide-up': 'slideUp 0.6s ease-out forwards',
         'slide-down': 'slideDown 0.3s ease-out forwards',
+        'float-slow': 'float 7s ease-in-out infinite',
       },
       keyframes: {
         fadeIn: {
@@ -55,6 +59,10 @@ module.exports = {
         slideDown: {
           '0%': { opacity: '0', transform: 'translateY(-10px)' },
           '100%': { opacity: '1', transform: 'translateY(0)' },
+        },
+        float: {
+          '0%, 100%': { transform: 'translateY(0)' },
+          '50%': { transform: 'translateY(-12px)' },
         },
       },
     },

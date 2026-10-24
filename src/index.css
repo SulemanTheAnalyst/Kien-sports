@@ -45,10 +45,35 @@
   .kien-btn-white {
     @apply inline-flex items-center justify-center px-8 py-3.5 bg-white text-kien-black text-sm font-semibold uppercase tracking-wider hover:bg-kien-light-grey transition-colors duration-300;
   }
+
+  .kien-btn-royal {
+    @apply inline-flex items-center justify-center px-8 py-3.5 bg-kien-royal text-white text-sm font-semibold uppercase tracking-wider hover:bg-kien-royal-dark transition-colors duration-300;
+  }
+
+  .kien-btn-outline-light {
+    @apply inline-flex items-center justify-center px-8 py-3.5 border border-white/40 text-white text-sm font-semibold uppercase tracking-wider hover:bg-white hover:text-kien-black transition-colors duration-300;
+  }
 }
 
 @layer utilities {
   .text-balance {
     text-wrap: balance;
+  }
+
+  .kien-safe-bottom {
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }
