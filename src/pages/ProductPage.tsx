@@ -301,7 +301,7 @@ function ProductOffers({ productId }: { productId: string }) {
     signal => kienApi.coupons.list({ productId, limit: 3 }, signal),
     [productId]
   );
-  const offers = data?.data ?? [];
+  const offers = Array.isArray(data) ? data : [];
   if (offers.length === 0) return null;
   return (
     <div className="mt-5 space-y-2">
