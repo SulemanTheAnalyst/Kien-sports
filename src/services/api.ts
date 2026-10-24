@@ -407,7 +407,7 @@ export const kienApi = {
     /** Public, active, valid offers for the storefront promo sections.
      *  Only safe fields; private campaigns are never listed. */
     list: (params: { productId?: string; limit?: number } = {}, signal?: AbortSignal) =>
-      apiRequest<Paginated<PublicCoupon>>('/coupons', { params, signal }),
+      apiRequest<PublicCoupon[]>('/coupons', { params, signal }),
     /** Validate a code against the caller's real cart. Returns the
      *  backend-computed discount and authoritative totals. */
     validate: (code: string) =>
