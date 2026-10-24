@@ -48,7 +48,7 @@ export function Header() {
     <>
       <header
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-          scrolled ? 'bg-kien-black/95 backdrop-blur-md border-b border-white/10' : 'bg-kien-black'
+          scrolled ? 'bg-kien-night/95 backdrop-blur-md border-b border-white/10' : 'bg-kien-night'
         }`}
       >
         <div className="kien-container">

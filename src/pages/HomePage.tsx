@@ -1,5 +1,6 @@
 import { useProducts } from '../hooks/useApi';
 import { Hero } from '../components/home/Hero';
+import { BenefitStrip } from '../components/home/BenefitStrip';
 import { WorldsSection } from '../components/home/WorldsSection';
 import { FeaturedProduct } from '../components/home/FeaturedProduct';
 import { FeatureCards } from '../components/home/FeatureCards';
@@ -26,8 +27,9 @@ export function HomePage() {
   const heroLoading = featured.loading || sport.loading;
 
   return (
-    <main className="bg-kien-black">
+    <main className="bg-kien-night">
       <Hero product={heroProduct} loading={heroLoading} />
+      <BenefitStrip />
       <WorldsSection
         sportProduct={sportProducts[0] ?? null}
         lifestyleProduct={lifestyleProducts[0] ?? null}

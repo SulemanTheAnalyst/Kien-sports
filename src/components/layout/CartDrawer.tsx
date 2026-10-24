@@ -51,7 +51,7 @@ export function CartDrawer() {
   return (
     <div className="fixed inset-0 z-[60]">
       <div className="absolute inset-0 bg-black/60" onClick={closeCart} />
-      <div className={`absolute inset-y-0 right-0 w-full max-w-md bg-kien-graphite text-white flex flex-col`}>
+      <div className={`absolute inset-y-0 right-0 w-full max-w-md bg-kien-panel text-white flex flex-col`}>
         <div className={`flex items-center justify-between px-6 py-5 border-b ${border}`}>
           <h2 className="text-sm font-bold uppercase tracking-widest">
             Your Bag ({loading ? '—' : items.length})

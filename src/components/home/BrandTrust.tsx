@@ -36,7 +36,7 @@ const INDICATORS = [
 
 export function BrandTrust() {
   return (
-    <section className="bg-kien-black py-16 lg:py-24 border-t border-white/10">
+    <section className="bg-kien-night py-16 lg:py-24 border-t border-white/10">
       <div className="kien-container text-center">
         <h2 className="font-display text-3xl md:text-5xl font-bold uppercase tracking-tight text-white leading-[0.95]">
           Built for <span className="text-kien-royal">Performance.</span>
@@ -52,7 +52,7 @@ export function BrandTrust() {
             <Link
               key={i.title}
               to={i.to}
-              className="bg-kien-graphite border border-white/10 p-5 hover:border-kien-royal/60 transition-colors"
+              className="bg-kien-panel border border-white/10 p-5 hover:border-kien-royal/60 transition-colors"
             >
               <i.icon className="w-5 h-5 text-kien-royal" strokeWidth={1.5} aria-hidden />
               <h3 className="mt-3 text-xs font-bold uppercase tracking-wider text-white">{i.title}</h3>

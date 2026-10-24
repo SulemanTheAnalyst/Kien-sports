@@ -19,8 +19,12 @@ module.exports = {
           'off-white': '#fafaf8',
           white: '#ffffff',
           accent: '#c8ff00',
-          royal: '#2042ff',
-          'royal-dark': '#1633cc',
+          // Refined premium palette (Option 3 direction).
+          night: '#08090C',
+          panel: '#111318',
+          mist: '#A5A7AE',
+          royal: '#145CFF',
+          'royal-dark': '#0F47C7',
         }
       },
       fontFamily: {

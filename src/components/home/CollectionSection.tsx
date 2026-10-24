@@ -13,7 +13,7 @@ export function CollectionSection({ data, loading, error }: CollectionSectionPro
   const products = data?.data ?? [];
 
   return (
-    <section className="bg-kien-black py-14 lg:py-20">
+    <section className="bg-kien-night py-14 lg:py-20">
       <div className="kien-container">
         <div className="flex items-end justify-between gap-4 mb-8">
           <div>
@@ -33,7 +33,7 @@ export function CollectionSection({ data, loading, error }: CollectionSectionPro
         {loading ? (
           <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-4 lg:gap-6">
             {Array.from({ length: 4 }).map((_, i) => (
-              <div key={i} className="aspect-[4/5] bg-kien-graphite animate-pulse" aria-hidden />
+              <div key={i} className="aspect-[4/5] bg-kien-panel animate-pulse" aria-hidden />
             ))}
           </div>
         ) : error ? (

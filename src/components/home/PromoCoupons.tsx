@@ -48,7 +48,7 @@ export function PromoCoupons() {
       </div>
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {coupons.map((c) => (
-          <div key={c.code} className="border border-white/10 bg-kien-graphite p-6 flex flex-col">
+          <div key={c.code} className="border border-white/10 bg-kien-panel p-6 flex flex-col">
             <p className="text-lg font-bold tracking-tight text-white">{c.promoHeadline ?? c.description}</p>
             <p className="mt-1 text-sm text-white/50 flex-1">
               {c.publicDescription ?? 'Save on eligible orders.'}

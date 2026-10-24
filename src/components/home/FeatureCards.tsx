@@ -17,7 +17,7 @@ export function FeatureCards({ product }: FeatureCardsProps) {
   const features = product.features.slice(0, 4);
 
   return (
-    <section className="bg-kien-black py-14 lg:py-20">
+    <section className="bg-kien-night py-14 lg:py-20">
       <div className="kien-container">
         <p className="text-[11px] font-bold uppercase tracking-[0.25em] text-white/40">
           Why {product.name}
@@ -29,7 +29,7 @@ export function FeatureCards({ product }: FeatureCardsProps) {
           {features.map((f, i) => {
             const Icon = ICONS[i % ICONS.length];
             return (
-              <div key={f.title} className="bg-kien-graphite border border-white/10 p-6">
+              <div key={f.title} className="bg-kien-panel border border-white/10 p-6">
                 <Icon className="w-5 h-5 text-kien-royal" strokeWidth={1.5} aria-hidden />
                 <h3 className="mt-4 text-sm font-bold uppercase tracking-wider text-white">{f.title}</h3>
                 {f.description && (
