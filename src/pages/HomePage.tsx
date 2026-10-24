@@ -1,6 +1,5 @@
 import { useProducts } from '../hooks/useApi';
 import { Hero } from '../components/home/Hero';
-import { BenefitStrip } from '../components/home/BenefitStrip';
 import { WorldsSection } from '../components/home/WorldsSection';
 import { FeaturedProduct } from '../components/home/FeaturedProduct';
 import { FeatureCards } from '../components/home/FeatureCards';
@@ -13,6 +12,8 @@ import { PromoCoupons } from '../components/home/PromoCoupons';
  * Redesigned dark storefront homepage. Every product, price, colour and
  * image comes from the live API — no mock data anywhere. Catalog requests
  * are made once here and passed down so sections share a single fetch.
+ * The hero renders the full-width cinematic campaign (text, athlete scene,
+ * backpack and benefits strip) as one composition.
  */
 export function HomePage() {
   const featured = useProducts({ featured: true, limit: 1 });
@@ -29,7 +30,6 @@ export function HomePage() {
   return (
     <main className="bg-kien-night">
       <Hero product={heroProduct} loading={heroLoading} />
-      <BenefitStrip />
       <WorldsSection
         sportProduct={sportProducts[0] ?? null}
         lifestyleProduct={lifestyleProducts[0] ?? null}
