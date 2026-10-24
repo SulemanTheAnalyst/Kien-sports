@@ -48,7 +48,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           PR_NUMBER: ${{ github.event.number }}
         run: |
-          gh pr comment "$PR_NUMBER" --body-file repro-log.md || true
+          gh pr comment "$PR_NUMBER" --body-file repro-log-dev-build.md || true
+          gh pr comment "$PR_NUMBER" --body-file repro-log-production-build.md || true
       - name: Fail if either build crashed or the form did not render
         if: steps.repro_dev.outcome != 'success' || steps.repro_prod.outcome != 'success'
         run: |
