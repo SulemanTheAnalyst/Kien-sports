@@ -30,7 +30,7 @@ export function HomePage() {
     <main className="bg-kien-night">
       <Hero />
       <WorldsSection />
-      <FeaturedProduct product={heroProduct} loading={heroLoading} />
+      <FeaturedProduct product={heroProduct} loading={heroLoading} error={featured.error} />
       <FeatureCards product={heroProduct} />
       <EditorialSection sport={sportProducts} lifestyle={lifestyleProducts} />
       <CollectionSection
