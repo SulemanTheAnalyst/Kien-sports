@@ -50,11 +50,6 @@ function EditorialCard({ img, alt, label, title, meta }: EditorialCardData) {
         loading="lazy"
         className="absolute inset-0 h-full w-full object-cover"
       />
-      {/* Subtle dark gradient concentrated near the bottom */}
-      <div
-        aria-hidden
-        className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"
-      />
       {/* Single text overlay — bottom left, never duplicated */}
       <div className="absolute inset-x-0 bottom-0 flex flex-col p-5 lg:p-6">
         <p className="text-[10px] font-bold uppercase tracking-[0.25em] text-kien-royal">
