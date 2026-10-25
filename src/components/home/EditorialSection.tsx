@@ -39,7 +39,9 @@ const TRANSIT_CARD = {
 };
 
 /** One card. Text is rendered exactly once, inside a single overlay. */
-function EditorialCard({ img, alt, label, title, meta }: typeof GYM_CARD) {
+type EditorialCardData = { img: string; alt: string; label: string; title: string; meta?: string };
+
+function EditorialCard({ img, alt, label, title, meta }: EditorialCardData) {
   return (
     <article className="relative h-[420px] md:h-[480px] lg:h-[540px] xl:h-[580px] w-full overflow-hidden rounded-2xl bg-kien-panel">
       <img
