@@ -32,7 +32,7 @@ export function HomePage() {
       <WorldsSection />
       <FeaturedProduct product={heroProduct} loading={heroLoading} error={featured.error} />
       <FeatureCards product={heroProduct} />
-      <EditorialSection sport={sportProducts} lifestyle={lifestyleProducts} />
+      <EditorialSection />
       <CollectionSection
         data={collection.data}
         loading={collection.loading}

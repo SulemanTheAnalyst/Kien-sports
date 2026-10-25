@@ -60,14 +60,24 @@ export function FeaturedProduct({ product, loading, error }: FeaturedProductProp
 
   const gallery = useMemo(() => {
     if (!product) return [];
-    const byColor = selectedColorName
-      ? product.colors.find(c => c.name === selectedColorName)?.images
-      : undefined;
-    const images = byColor && byColor.length > 0 ? byColor : product.images;
+
+    const selectedColor = product.colors.find(
+      color => color.name === selectedColorName
+    );
+
+    const images =
+      selectedColor?.images?.length
+        ? selectedColor.images
+        : product.images;
+
     return images.slice(0, 6);
   }, [product, selectedColorName]);
 
-  const safeIndex = Math.min(activeImage, Math.max(gallery.length - 1, 0));
+  const safeIndex = Math.min(
+    activeImage,
+    Math.max(gallery.length - 1, 0)
+  );
+
   const activeSrc = gallery[safeIndex] ?? product?.images[0];
 
   const variant = selectedColorName && product ? purchasableVariant(product, selectedColorName) : undefined;

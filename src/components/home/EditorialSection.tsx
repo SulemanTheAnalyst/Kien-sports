@@ -1,97 +1,82 @@
-import gymImg from '../../assets/athelete-traveler.png';
-import trackImg from '../../assets/athelete-velocity-girl.png';
-import transitImg from '../../assets/athelete-velocity.png';
-import type { Product } from '../../types';
+import gymImage from '../../assets/athelete-velocity.png';
+import trackImage from '../../assets/athelete-velocity-girl.png';
+import transitImage from '../../assets/athelete-traveler.png';
 
-interface EditorialSectionProps {
-  /**
-   * Kept for HomePage compatibility only. This section is intentionally
-   * static: the three campaign photographs are bundled from src/assets,
-   * never fetched from the catalog API, so it renders identically even
-   * when the product API is empty or unavailable.
-   */
-  sport?: Product[];
-  lifestyle?: Product[];
-}
+const CARDS = [
+  {
+    image: gymImage,
+    alt: 'Athlete lifting a barbell in a dark gym',
+    kicker: 'MOMENTUM // GYM',
+    title: 'CALIBRATED STRENGTH',
+    detail: 'BLR // 06:00 HRS',
+  },
+  {
+    image: trackImage,
+    alt: 'Female athlete sprinting on a running track',
+    kicker: 'MOMENTUM // TRACK',
+    title: 'EXPLOSIVE STRIDE',
+    detail: 'DEL // 05:30 HRS',
+  },
+  {
+    image: transitImage,
+    alt: 'Woman carrying a backpack through an airport',
+    kicker: 'MOMENTUM // TRANSIT',
+    title: 'URBAN VELOCITY',
+    detail: '',
+  },
+];
 
-/** Explicit image-to-card mapping — never inferred from array indices. */
-const GYM_CARD = {
-  img: gymImg, // male athlete lifting a barbell in a dark gym
-  alt: 'Male athlete lifting a barbell in a dark gym',
-  label: 'MOMENTUM // GYM',
-  title: 'CALIBRATED STRENGTH',
-  meta: 'BLR // 06:00 HRS',
-};
-
-const TRACK_CARD = {
-  img: trackImg, // female sprinter running on a track
-  alt: 'Female sprinter running on a track',
-  label: 'MOMENTUM // TRACK',
-  title: 'EXPLOSIVE STRIDE',
-  meta: 'DEL // 05:30 HRS',
-};
-
-const TRANSIT_CARD = {
-  img: transitImg, // woman carrying a backpack through an airport
-  alt: 'Woman carrying a backpack through an airport terminal',
-  label: 'MOMENTUM // TRANSIT',
-  title: 'URBAN VELOCITY',
-};
-
-/** One card. Text is rendered exactly once, inside a single overlay. */
-type EditorialCardData = { img: string; alt: string; label: string; title: string; meta?: string };
-
-function EditorialCard({ img, alt, label, title, meta }: EditorialCardData) {
+export function EditorialSection() {
   return (
-    <article className="relative h-[420px] md:h-[480px] lg:h-[540px] xl:h-[580px] w-full overflow-hidden rounded-2xl bg-kien-panel">
-      <img
-        src={img}
-        alt={alt}
-        loading="lazy"
-        className="absolute inset-0 h-full w-full object-cover"
-      />
-      {/* Single text overlay — bottom left, never duplicated */}
-      <div className="absolute inset-x-0 bottom-0 flex flex-col p-5 lg:p-6">
-        <p className="text-[10px] font-bold uppercase tracking-[0.25em] text-kien-royal">
-          {label}
-        </p>
-        <div className="mt-2 flex items-end justify-between gap-3">
-          <h3 className="font-display text-lg lg:text-xl xl:text-2xl font-bold uppercase tracking-tight leading-tight text-white">
-            {title}
-          </h3>
-          {meta && (
-            <span className="shrink-0 text-[10px] font-semibold uppercase tracking-[0.2em] text-white/60">
-              {meta}
-            </span>
-          )}
-        </div>
-      </div>
-    </article>
-  );
-}
-
-export function EditorialSection(_props: EditorialSectionProps) {
-  return (
-    <section className="bg-kien-night py-14 lg:py-20" aria-label="KIEN athlete editorial">
-      <div className="kien-container">
-        {/* Centered heading group — full width, not narrowed */}
-        <div className="flex flex-col items-center text-center">
-          <span className="inline-block rounded-full border border-kien-royal/40 bg-kien-royal/10 px-4 py-1 text-[10px] font-bold uppercase tracking-[0.3em] text-kien-royal">
-            REAL ATHLETE VELOCITY
+    <section className="bg-[#121212] px-5 py-16 md:px-8 lg:px-9 lg:py-20">
+      <div className="mx-auto max-w-[1600px]">
+        <header className="mb-10 text-center md:mb-12">
+          <span className="inline-flex rounded-full bg-[#292932] px-3 py-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-[#b9c1ff]">
+            Real Athlete Velocity
           </span>
-          <h2 className="mt-5 font-display text-4xl md:text-5xl lg:text-6xl font-bold uppercase leading-[1.02] tracking-tight text-white">
-            ENGINEERED WITHOUT COMPROMISE FOR
-            <br />
-            INDIAN ATHLETES
-          </h2>
-        </div>
 
-        {/* Single row, equal heights: 1.25fr / 1fr / 0.72fr with a shared
-            fixed desktop row height — cards stretch to fill it identically. */}
-        <div className="mt-10 lg:mt-12 grid grid-cols-1 md:grid-cols-3 lg:grid-cols-[1.25fr_1fr_0.72fr] gap-4 items-stretch">
-          <EditorialCard {...GYM_CARD} />
-          <EditorialCard {...TRACK_CARD} />
-          <EditorialCard {...TRANSIT_CARD} />
+          <h2 className="mx-auto mt-3 max-w-[1000px] font-display text-3xl font-bold uppercase leading-[1.04] tracking-tight text-[#f2f0f1] sm:text-4xl lg:text-[clamp(2.6rem,4vw,4rem)]">
+            <span className="block">Engineered Without Compromise For</span>
+            <span className="block">Indian Athletes</span>
+          </h2>
+        </header>
+
+        <div className="grid grid-cols-1 items-stretch gap-4 sm:grid-cols-3">
+          {CARDS.map((card) => (
+            <article
+              key={card.kicker}
+              className="group relative isolate h-[440px] min-w-0 overflow-hidden rounded-lg border border-white/10 bg-[#1b1b1b] sm:h-[480px] lg:h-[600px]"
+            >
+              <img
+                src={card.image}
+                alt={card.alt}
+                className="absolute inset-0 -z-20 h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+              />
+
+              <div
+                aria-hidden="true"
+                className="absolute inset-0 -z-10 bg-gradient-to-t from-black/95 via-black/15 to-transparent"
+              />
+
+              <div className="absolute inset-x-0 bottom-0 p-4 sm:p-4 lg:p-7">
+                <p className="text-[10px] font-bold uppercase tracking-[0.12em] text-[#bdc5ff] sm:text-[11px]">
+                  {card.kicker}
+                </p>
+
+                <div className="mt-1 flex items-end justify-between gap-3">
+                  <h3 className="min-w-0 font-display text-lg font-bold uppercase leading-tight text-white sm:text-base lg:text-[clamp(1rem,1.5vw,1.5rem)]">
+                    {card.title}
+                  </h3>
+
+                  {card.detail && (
+                    <span className="shrink-0 pb-0.5 text-[9px] font-semibold uppercase tracking-wider text-white/65 sm:text-[10px]">
+                      {card.detail}
+                    </span>
+                  )}
+                </div>
+              </div>
+            </article>
+          ))}
         </div>
       </div>
     </section>
