@@ -56,7 +56,7 @@ export function FeaturedProduct({ product, loading, error }: FeaturedProductProp
         return v && v.availableQty > 0;
       })?.name ?? colors[0].name
     );
-  }, [colors, colorChoicce, product]);
+  }, [colors, colorChoice, product]);
 
   const gallery = useMemo(() => {
     if (!product) return [];
@@ -71,7 +71,7 @@ export function FeaturedProduct({ product, loading, error }: FeaturedProductProp
   const activeSrc = gallery[safeIndex] ?? product?.images[0];
 
   const variant = selectedColorName && product ? purchasableVariant(product, selectedColorName) : undefined;
-  const purchasable = hasVariants ? Bolean(variant && variant.availableQty > 0) : Boolean(product?.inStock);
+  const purchasable = hasVariants ? Boolean(variant && variant.availableQty > 0) : Boolean(product?.inStock);
 
   if (loading) {
     return (
@@ -178,27 +178,27 @@ export function FeaturedProduct({ product, loading, error }: FeaturedProductProp
                 {gallery.map((img, i) => (
                   <button
                     key={img + i}
-                      type="button"
-                      onClick={() => setActiveImage(i)}
+                    type="button"
+                    onClick={() => setActiveImage(i)}
                     aria-pressed={i === safeIndex}
                     aria-label={`View image ${i + 1} of ${product.name}`}
                     className={`shrink-0 w-20 h-20 sm:w-24 sm:h-24 bg-kien-panel overflow-hidden border transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-kien-royal ${
-                        i === safeIndex ? 'border-kien-royal' : 'border-white/10 hover:border-white/30'
+                      i === safeIndex ? 'border-kien-royal' : 'border-white/10 hover:border-white/30'
                     }`}
-                      >
-                      <ProductImage src={img} alt="" className="w-full h-full object-cover" />
-                    </button>
-                  ))}
-                </div>
-              )}
-            </div>
+                  >
+                    <ProductImage src={img} alt="" className="w-full h-full object-cover" />
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
 
           {/* ---- Product information (42%) ---- */}
           <div className="min-w-0 lg:pt-2">
-            <p className="text-[10px] font-bold uppercase tracking-[0.25em] text-kien-royal">
+            <p className="text-[11px] font-bold uppercase tracking-[0.25em] text-kien-royal">
               {product.collection || (product.category === 'sport' ? 'KIEN Sport' : 'KIEN Lifestyle')}
             </p>
-            <h2 className="mt-2 font-display text-3xl md:text-4xl lg:text5xl font-bold uppercase tracking-tight text-white leading-[0.95">
+            <h2 className="mt-2 font-display text-3xl md:text-4xl lg:text-5xl font-bold uppercase tracking-tight text-white leading-[0.95]">
               {product.name}
             </h2>
 
@@ -213,7 +213,7 @@ export function FeaturedProduct({ product, loading, error }: FeaturedProductProp
                     Save {discountPct}%
                   </span>
                 </>
-                ) : null}
+              ) : null}
             </div>
 
             <p className="mt-4 text-sm text-white/60 leading-relaxed">{product.shortDescription}</p>
@@ -227,15 +227,15 @@ export function FeaturedProduct({ product, loading, error }: FeaturedProductProp
                   {colors.map(c => {
                     const isSelected = c.name === selectedColorName;
                     const cVariant = purchasableVariant(product, c.name);
-                    const cAvailable = hasVariants ? Bolean(cVariant && cVariant.availableQty > 0) : product.inStock;
+                    const cAvailable = hasVariants ? Boolean(cVariant && cVariant.availableQty > 0) : product.inStock;
                     return (
                       <button
                         key={c.name}
                         type="button"
-                       onClick={() => {
+                        onClick={() => {
                           setColorChoice(c.name);
                           setActiveImage(0);
-                      }}
+                        }}
                         aria-pressed={isSelected}
                         aria-label={`${c.name}${cAvailable ? '' : ' (out of stock)'}`}
                         title={`${c.name}${cAvailable ? '' : ' (out of stock)'}`}
@@ -287,9 +287,9 @@ export function FeaturedProduct({ product, loading, error }: FeaturedProductProp
                 onClick={() => handleAdd('buy')}
                 disabled={!purchasable || adding !== null}
                 className="kien-btn-outline-light flex-1 disabled:opacity-50 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-kien-royal focus-visible:ring-offset-2 focus-visible:ring-offset-kien-night"
-                >
+              >
                 Quick Buy
-                 <ArrowRight className="w-4 h-4 ml-2" aria-hidden />
+                <ArrowRight className="w-4 h-4 ml-2" aria-hidden />
               </button>
             </div>
 
