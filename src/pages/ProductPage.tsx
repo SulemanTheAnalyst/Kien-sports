@@ -583,7 +583,9 @@ export function ProductPage() {
             <div className="mt-8 grid grid-cols-3 gap-4">
               <div className="text-center p-3 border border-kien-light-grey">
                 <Truck className="w-4 h-4 mx-auto mb-1.5" strokeWidth={1.5} />
-                <p className="text-[10px] font-medium uppercase tracking-wider">Free Shipping</p>
+                <p className="text-[10px] font-medium uppercase tracking-wider">
+                  Free Shipping ₹1,999+
+                </p>
               </div>
               <div className="text-center p-3 border border-kien-light-grey">
                 <RotateCcw className="w-4 h-4 mx-auto mb-1.5" strokeWidth={1.5} />
@@ -683,8 +685,8 @@ export function ProductPage() {
                 </button>
                 {expandedSection === 'shipping' && (
                   <div className="pb-5 space-y-3 text-sm text-kien-grey">
-                    <p>Free standard shipping on all orders across India.</p>
-                    <p>Express delivery available for select cities (2-3 business days).</p>
+                    <p>Free standard shipping on orders of ₹1,999 or more.</p>
+                    <p>A flat shipping charge of ₹129 applies to orders below ₹1,999.</p>
                     <p>Easy 7-day returns for unused products in original packaging.</p>
                   </div>
                 )}

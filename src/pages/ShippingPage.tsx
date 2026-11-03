@@ -5,21 +5,15 @@ export function ShippingPage() {
   const shippingMethods = [
     {
       name: 'Standard Shipping',
-      price: 'Free',
-      duration: '5-7 business days',
-      description: 'Available across India',
+      price: '₹129',
+      duration: 'Delivery timelines depend on destination',
+      description: 'Flat shipping charge on orders below ₹1,999.',
     },
     {
-      name: 'Express Shipping',
-      price: '₹99',
-      duration: '2-3 business days',
-      description: 'Available in select cities',
-    },
-    {
-      name: 'Same Day Delivery',
-      price: '₹199',
-      duration: 'Same day',
-      description: 'Mumbai & Delhi only (order before 12 PM)',
+      name: 'Free Standard Shipping',
+      price: 'FREE',
+      duration: 'Delivery timelines depend on destination',
+      description: 'Available on orders of ₹1,999 or more.',
     },
   ];
 

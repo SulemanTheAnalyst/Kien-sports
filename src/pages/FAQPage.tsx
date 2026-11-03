@@ -15,7 +15,7 @@ const faqData: Record<string, FAQItem[]> = {
     },
     {
       question: 'Do you offer free shipping?',
-      answer: 'Yes, we offer free standard shipping on all orders across India with no minimum purchase required.',
+      answer: 'We offer free standard shipping on orders of ₹1,999 or more. Orders below ₹1,999 have a flat shipping charge of ₹129.',
     },
     {
       question: 'Can I track my order?',
