@@ -583,14 +583,42 @@ export interface AdminSettings {
 }
 
 export interface AdminSystemHealth {
-  api: { status: string; environment: string };
-  database: { status: string };
-  email: { status: string; sendingConfigured: boolean; inboundConfigured: boolean; issues: string[] };
-  payments: { provider: string; status: string };
-  productMediaStorage: { status: string };
-  shippingProvider: { status: string; note: string };
-  backups: { status: string; note: string };
-  businessNotificationEmail: { status: string; source: string };
+  api: {
+    status: string;
+    environment: string;
+  };
+  database: {
+    status: string;
+  };
+  email: {
+    status: string;
+    sendingConfigured: boolean;
+    inboundConfigured: boolean;
+    issues: string[];
+    note?: string;
+    lastSuccessfulSendAt: string | null;
+  };
+  payments: {
+    provider: string;
+    status: string;
+    note?: string;
+  };
+  productMediaStorage: {
+    status: string;
+    note?: string;
+  };
+  shippingProvider: {
+    status: string;
+    note: string;
+  };
+  backups: {
+    status: string;
+    note: string;
+  };
+  businessNotificationEmail: {
+    status: string;
+    source: string;
+  };
 }
 
 export interface AdminNotificationHistoryEvent {
@@ -601,7 +629,6 @@ export interface AdminNotificationHistoryEvent {
   lastError: string | null;
   createdAt: string;
   sentAt: string | null;
-  payload: Record<string, unknown>;
 }
 
 export interface AdminNotificationHistory {

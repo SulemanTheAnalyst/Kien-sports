@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import { adminApi } from '../../services/adminApi';
@@ -56,7 +56,12 @@ export function AdminSettingsPage() {
   const [saveState, setSaveState] = useState<'idle' | 'saving' | 'ok' | 'error'>('idle');
   const [saveMessage, setSaveMessage] = useState<string | null>(null);
   const [health, setHealth] = useState<AdminSystemHealth | null>(null);
+  const [healthLoading, setHealthLoading] = useState(false);
+  const [healthError, setHealthError] = useState<string | null>(null);
+  const healthRequestId = useRef(0);
+
   const [history, setHistory] = useState<AdminNotificationHistory | null>(null);
+  const [historyError, setHistoryError] = useState<string | null>(null);
   const [testEmailTo, setTestEmailTo] = useState('');
   const [testEmailMsg, setTestEmailMsg] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
@@ -74,13 +79,54 @@ export function AdminSettingsPage() {
     return () => controller.abort();
   }, []);
 
-  useEffect(() => {
-    if (tab !== 'system') return;
-    const controller = new AbortController();
-    adminApi.settings.systemHealth(controller.signal).then(setHealth).catch(() => undefined);
-    adminApi.settings.notificationHistory({ limit: 25 }, controller.signal).then(setHistory).catch(() => undefined);
-    return () => controller.abort();
-  }, [tab]);
+  const refreshSystemHealth = useCallback(async (signal?: AbortSignal) => {
+  const requestId = ++healthRequestId.current;
+
+  setHealthLoading(true);
+  setHealthError(null);
+
+  try {
+    const result = await adminApi.settings.systemHealth(signal);
+
+    if (!signal?.aborted && requestId === healthRequestId.current) {
+      setHealth(result);
+    }
+  } catch (err) {
+    if (!signal?.aborted && requestId === healthRequestId.current) {
+      setHealthError(errorMessage(err));
+    }
+  } finally {
+    if (!signal?.aborted && requestId === healthRequestId.current) {
+      setHealthLoading(false);
+    }
+  }
+}, []);
+
+useEffect(() => {
+  if (tab !== 'system') return;
+
+  const controller = new AbortController();
+
+  void refreshSystemHealth(controller.signal);
+
+  setHistoryError(null);
+
+  adminApi.settings
+    .notificationHistory({ limit: 25 }, controller.signal)
+    .then((result) => {
+      if (!controller.signal.aborted) setHistory(result);
+    })
+    .catch((err) => {
+      if (!controller.signal.aborted) {
+        setHistoryError(errorMessage(err));
+      }
+    });
+
+  return () => {
+    controller.abort();
+    healthRequestId.current += 1;
+  };
+}, [tab, refreshSystemHealth]);
 
   const dirty = !!saved && !!draft && JSON.stringify(saved) !== JSON.stringify(draft);
 
@@ -401,7 +447,13 @@ export function AdminSettingsPage() {
               </Card>
               <Card>
                 <CardHeader title="Notification Event History" />
-                {history ? (
+                {historyError ? (
+                  <div className="p-5">
+                    <p className="text-sm text-red-600">
+                      Unable to load notification history: {historyError}
+                    </p>
+                  </div>
+                ) : history ? (
                   <div className="p-5">
                     <div className="mb-4 flex flex-wrap gap-4 text-xs text-neutral-500">
                       <span>Last successful send: <strong className="text-neutral-700">{history.summary.lastSuccessfulSendAt ? formatDateTime(history.summary.lastSuccessfulSendAt) : 'never'}</strong></span>
@@ -466,21 +518,112 @@ export function AdminSettingsPage() {
             <>
               <Card>
                 <CardHeader title="Integrations & System Health" />
+
                 <div className="space-y-3 p-5 text-sm">
-                  {!health ? (
-                    <LoadingBlock />
-                  ) : (
+                  <div className="flex items-center justify-between gap-3">
+                    <p className="text-xs text-neutral-500">
+                      Configuration and health checks reported by the backend.
+                    </p>
+
+                    <button
+                      type="button"
+                      onClick={() => void refreshSystemHealth()}
+                      disabled={healthLoading}
+                      className="rounded-md border border-neutral-300 px-3 py-1.5 text-xs font-medium hover:bg-neutral-50 disabled:opacity-50"
+                    >
+                      {healthLoading ? 'Refreshing…' : 'Refresh'}
+                    </button>
+                  </div>
+
+                  {healthError && (
+                    <div className="rounded-lg border border-red-200 bg-red-50 p-4">
+                      <p className="font-medium text-red-700">
+                        Unable to load system health
+                      </p>
+                      <p className="mt-1 text-xs text-red-600">{healthError}</p>
+                      <button
+                        type="button"
+                        onClick={() => void refreshSystemHealth()}
+                        className="mt-3 rounded-md bg-red-700 px-3 py-1.5 text-xs font-medium text-white hover:bg-red-800"
+                      >
+                        Retry
+                      </button>
+                    </div>
+                  )}
+
+                  {healthLoading && !health && <LoadingBlock />}
+
+                  {health && (
                     <>
-                      <HealthRow name="Backend API" status={health.api.status} ok={health.api.status === 'CONNECTED'} />
-                      <HealthRow name="Database (Neon PostgreSQL)" status={health.database.status} ok={health.database.status === 'CONNECTED'} />
-                      <HealthRow name="Resend transactional email" status={health.email.status} ok={health.email.status === 'CONNECTED'} />
-                      <HealthRow name={`Payments (${health.payments.provider})`} status={health.payments.status} ok={health.payments.status === 'CONNECTED'} />
-                      <HealthRow name="Product media storage" status={health.productMediaStorage.status} ok={health.productMediaStorage.status === 'CONNECTED'} />
-                      <HealthRow name="Shipping provider" status={health.shippingProvider.status} ok={false} />
-                      <HealthRow name="Backups" status={health.backups.status} ok={false} note={health.backups.note} />
-                      <p className="pt-2 text-xs text-neutral-400">
-                        Status indicators only. No credentials, keys or connection strings are ever returned to the browser.
-                        {health.backups.status === 'UNKNOWN' && ' Nothing about backups is claimed without monitoring evidence.'}
+                      <HealthRow
+                        name="Backend API"
+                        status={health.api.status}
+                        note={`Environment: ${health.api.environment}`}
+                      />
+
+                      <HealthRow
+                        name="Database"
+                        status={health.database.status}
+                      />
+
+                      <HealthRow
+                        name="Resend transactional email"
+                        status={health.email.status}
+                        note={health.email.note}
+                      />
+
+                      {health.email.issues.length > 0 && (
+                        <div className="rounded-lg bg-amber-50 p-3 text-xs text-amber-800">
+                          <p className="font-medium">Email configuration issues</p>
+                          <ul className="mt-1 list-inside list-disc">
+                            {health.email.issues.map((issue) => (
+                              <li key={issue}>{issue}</li>
+                            ))}
+                          </ul>
+                        </div>
+                      )}
+
+                      {health.email.lastSuccessfulSendAt && (
+                        <p className="text-xs text-neutral-500">
+                          Last successful email:{' '}
+                          {formatDateTime(health.email.lastSuccessfulSendAt)}
+                        </p>
+                      )}
+
+                      <HealthRow
+                        name={`Payments (${health.payments.provider})`}
+                        status={health.payments.status}
+                        note={health.payments.note}
+                      />
+
+                      <HealthRow
+                        name="Product media storage"
+                        status={health.productMediaStorage.status}
+                        note={health.productMediaStorage.note}
+                      />
+
+                      <HealthRow
+                        name="Shipping provider (Shiprocket)"
+                        status={health.shippingProvider.status}
+                        note={health.shippingProvider.note}
+                      />
+
+                      <HealthRow
+                        name="Backups"
+                        status={health.backups.status}
+                        note={health.backups.note}
+                      />
+
+                      <HealthRow
+                        name="Business notification email"
+                        status={health.businessNotificationEmail.status}
+                        note={`Configuration source: ${health.businessNotificationEmail.source}`}
+                      />
+
+                      <p className="border-t border-neutral-100 pt-3 text-xs text-neutral-400">
+                        CONFIGURED means credentials or settings are present. It does not
+                        confirm live connectivity. No credentials or secrets are returned
+                        to the browser.
                       </p>
                     </>
                   )}
@@ -515,16 +658,45 @@ function Toggle({ label, checked, onChange, hint }: { label: string; checked: bo
   );
 }
 
-function HealthRow({ name, status, ok, note }: { name: string; status: string; ok: boolean; note?: string }) {
+function HealthRow({
+  name,
+  status,
+  note,
+}: {
+  name: string;
+  status: string;
+  note?: string;
+}) {
+  const tones: Record<string, string> = {
+    CONNECTED: 'bg-emerald-500',
+    CONFIGURED: 'bg-blue-500',
+    HISTORICAL_SUCCESS: 'bg-blue-500',
+    DISABLED: 'bg-neutral-400',
+    NOT_CONFIGURED: 'bg-amber-500',
+    CONFIGURATION_REQUIRED: 'bg-amber-500',
+    UNKNOWN: 'bg-neutral-400',
+    ERROR: 'bg-red-500',
+  };
+
+  const tone = tones[status] ?? 'bg-neutral-400';
+
   return (
-    <div className="flex items-center justify-between rounded-lg border border-neutral-200 px-4 py-3">
-      <span className="font-medium text-neutral-700">
-        {name}
-        {note && <span className="block text-xs font-normal text-neutral-400">{note}</span>}
-      </span>
-      <span className="flex items-center gap-2">
-        <span className={cn('h-2 w-2 rounded-full', ok ? 'bg-emerald-500' : 'bg-amber-500')} />
-        <span className="text-xs text-neutral-500">{status.replace(/_/g, ' ').toLowerCase()}</span>
+    <div className="flex items-center justify-between gap-4 rounded-lg border border-neutral-200 px-4 py-3">
+      <div className="min-w-0">
+        <span className="font-medium text-neutral-700">{name}</span>
+
+        {note && (
+          <span className="mt-1 block text-xs text-neutral-500">
+            {note}
+          </span>
+        )}
+      </div>
+
+      <span className="flex shrink-0 items-center gap-2">
+        <span className={cn('h-2 w-2 rounded-full', tone)} />
+        <span className="text-xs font-medium text-neutral-600">
+          {status.replace(/_/g, ' ').toLowerCase()}
+        </span>
       </span>
     </div>
   );
