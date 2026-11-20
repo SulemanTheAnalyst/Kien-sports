@@ -297,7 +297,7 @@ export function AdminOrderDetailPage() {
       </div>
 
       {/* Packing slip (print only) */}
-      <div className="hidden print:block">
+      <div className="packing-slip-print hidden">
         <div className="mb-6 flex items-center justify-between border-b border-neutral-300 pb-4">
           <span className="text-2xl font-bold tracking-[0.3em]">KIEN</span>
           <span className="text-sm">Packing slip · {order.orderNumber}</span>
