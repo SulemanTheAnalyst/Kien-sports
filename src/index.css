@@ -77,3 +77,69 @@
     transition-duration: 0.01ms !important;
   }
 }
+/* =========================================
+   KIEN ADMIN PRINT LAYOUT
+========================================= */
+
+@page {
+  size: A4;
+  margin: 12mm;
+}
+
+@media print {
+  html,
+  body,
+  #root {
+    width: 100% !important;
+    min-height: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #fff !important;
+    color: #000 !important;
+  }
+
+  body {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* Hide the complete admin application by default */
+  body * {
+    visibility: hidden !important;
+  }
+
+  /* Show only the packing slip */
+  .packing-slip-print,
+  .packing-slip-print * {
+    visibility: visible !important;
+  }
+
+  .packing-slip-print {
+    display: block !important;
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    background: #fff !important;
+    color: #000 !important;
+    font-size: 11pt !important;
+  }
+
+  .packing-slip-print table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  .packing-slip-print th,
+  .packing-slip-print td {
+    padding: 8px;
+    border-bottom: 1px solid #ddd;
+    text-align: left;
+  }
+
+  .packing-slip-print tr {
+    break-inside: avoid;
+  }
+}
