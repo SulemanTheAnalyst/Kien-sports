@@ -99,8 +99,8 @@ export function ContactPage() {
                     <p className="text-sm text-kien-grey">
                       Kien Sports Private Limited<br />
                       Ground Floor, Baitul Amaan,<br />
-                      House number: 4,Iqra Global School Campus Gali, Sharif Colony,<br />
-                      Beside Madarsa Noorul Quran and Al- Hira School, Patna, Bihar - 800006 , India
+                      House number: 4, Iqra Global School Campus Gali, <br /> 
+                      Sharif Colony, Patna, Bihar - 800006 , India
                     </p>
                   </div>
                 </div>
