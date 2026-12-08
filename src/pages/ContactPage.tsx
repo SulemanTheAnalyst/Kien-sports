@@ -98,8 +98,9 @@ export function ContactPage() {
                     <h3 className="font-semibold text-sm">Address</h3>
                     <p className="text-sm text-kien-grey">
                       Kien Sports Private Limited<br />
-                      Sector-D, Near Al-Shifa Hospital<br />
-                      New Azimabad Colony, Patna, Bihar 800006, India
+                      Ground Floor, Baitul Amaan,<br />
+                      House number: 4,Iqra Global School Campus Gali, Sharif Colony,<br />
+                      Beside Madarsa Noorul Quran and Al- Hira School, Patna, Bihar - 800006 , India
                     </p>
                   </div>
                 </div>
