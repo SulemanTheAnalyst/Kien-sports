@@ -438,7 +438,7 @@ export function ProductPage() {
   };
 
   return (
-    <main>
+    <main className="product-detail-page">
       <div className="kien-container py-4">
         <nav className="flex items-center gap-2 text-xs text-kien-grey">
           <Link to="/" className="hover:text-kien-black transition-colors">Home</Link>
