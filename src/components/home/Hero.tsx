@@ -15,14 +15,14 @@ export function Hero() {
   };
 
   return (
-    <section className="relative overflow-hidden bg-kien-aqua-soft">
+    <section className="relative overflow-hidden bg-kien-light-grey-soft">
       <div className="kien-container grid min-h-[600px] grid-cols-1 items-center gap-8 py-12 md:min-h-[620px] md:grid-cols-[0.9fr_1.1fr] lg:gap-12 lg:py-16">
         <motion.div {...reveal(0.05)} className="relative z-10 max-w-xl py-5">
-          <p className="inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.24em] text-kien-royal">
-            <span className="h-[2px] w-7 bg-kien-royal" /> KIEN Sports
+          <p className="inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.24em] text-kien-black">
+            <span className="h-[2px] w-7 bg-kien-black" /> KIEN Sports
           </p>
           <h1 className="mt-6 font-display text-[clamp(3.6rem,7vw,6.8rem)] font-black uppercase leading-[0.86] tracking-[-0.045em] text-kien-black">
-            Built for<br /><span className="text-kien-royal">Performance.</span>
+            Built for<br /><span className="text-kien-black">Performance.</span>
           </h1>
           <p className="mt-6 max-w-md text-base leading-relaxed text-kien-dark md:text-lg">
             Functional, durable and versatile gear for training, travel and everyday life.
@@ -36,19 +36,19 @@ export function Hero() {
           </div>
         </motion.div>
         <motion.div {...reveal(0.18)} className="relative mx-auto w-full max-w-[680px]">
-          <div className="absolute -inset-5 rounded-[2rem] bg-kien-aqua/70 blur-2xl" aria-hidden />
-          <div className="relative aspect-[5/4] overflow-hidden rounded-[1.4rem] bg-kien-aqua">
+          <div className="absolute -inset-5 rounded-[2rem] bg-kien-light-grey/70 blur-2xl" aria-hidden />
+          <div className="relative aspect-[5/4] overflow-hidden rounded-[1.4rem] bg-kien-light-grey">
             <SceneImage sources={HERO_SCENE_SOURCES} alt="KIEN sports campaign featuring performance gear" loading="eager" className="h-full w-full object-cover object-center" />
             <div className="absolute inset-0 bg-gradient-to-t from-kien-black/25 via-transparent to-transparent" />
             <span className="absolute bottom-5 left-5 rounded-full border border-white/50 bg-white/85 px-4 py-2 text-[10px] font-bold uppercase tracking-[0.18em] text-kien-black">Built for Performance</span>
           </div>
           <div className="absolute -bottom-5 -left-5 hidden rounded-xl bg-white px-5 py-4 shadow-lg sm:block">
-            <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-kien-royal">KIEN / 01</p>
+            <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-kien-black">KIEN / 01</p>
             <p className="mt-1 text-sm font-semibold text-kien-black">Train. Travel. Repeat.</p>
           </div>
         </motion.div>
       </div>
-      <div className="h-2 bg-gradient-to-r from-kien-aqua via-kien-royal to-kien-aqua" />
+      <div className="h-2 bg-gradient-to-r from-kien-aqua via-kien-black to-kien-aqua" />
     </section>
   );
 }
