@@ -21,7 +21,7 @@ function WorldPanel({ to, title, tagline, cta, sources }: WorldPanelProps) {
         <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-white">The Collection</p>
         <h2 className="mt-2 font-display text-3xl font-black uppercase tracking-tight text-white sm:text-4xl">{title}</h2>
         <p className="mt-2 max-w-xs text-sm text-white/80">{tagline}</p>
-        <span className="mt-5 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-white group-hover:text-white transition-colors">{cta} <span aria-hidden>→</span></span>
+        <span className="kien-home-cta-link mt-5 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest transition-colors">{cta} <span aria-hidden>→</span></span>
       </div>
     </Link>
   );
