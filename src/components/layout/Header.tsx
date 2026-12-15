@@ -54,9 +54,9 @@ export function Header() {
 
         {/* Desktop navigation row, arranged like the reference */}
         <div className="hidden h-[54px] items-center border-b border-white/10 lg:flex">
-          <div className="mx-auto flex w-full max-w-[1600px] items-center gap-7 px-8 xl:gap-9">
+          <div className="kien-container flex w-full items-center gap-5 xl:gap-8">
             <button onClick={() => setSearchOpen(true)} className={iconBtn} aria-label="Search"><Search className="h-[21px] w-[21px]" /></button>
-            <nav className="flex min-w-0 flex-1 items-center justify-center gap-7 overflow-x-auto [scrollbar-width:none] xl:gap-9">
+            <nav className="flex min-w-0 flex-1 items-center justify-center gap-6 overflow-x-auto [scrollbar-width:none] xl:gap-8">
               <div className="relative" onMouseEnter={() => setActiveMenu('sport')} onMouseLeave={() => setActiveMenu(null)}>
                 <Link to="/sport" className={navLinkClass('/sport')}>Sports <ChevronDown className="ml-1 inline h-3 w-3" /></Link>
               </div>
