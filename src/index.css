@@ -142,11 +142,11 @@
 }
 
 
-/* KIEN premium accent: deep petrol teal against the black storefront. */
+/* KIEN premium accent: champagne gold against the black storefront. */
 :root {
-  --kien-accent: #0b6863;
-  --kien-accent-hover: #0e7b74;
-  --kien-accent-border: #2b817a;
+  --kien-accent: #c6ae7a;
+  --kien-accent-hover: #d7c394;
+  --kien-accent-border: #c6ae7a;
 }
 .kien-button-primary,
 .kien-button-secondary {
@@ -176,13 +176,13 @@
   border: 1px solid var(--kien-accent-border) !important;
 }
 .kien-button-secondary:hover:not(:disabled) {
-  background: rgba(11,104,99,.18) !important;
+  background: rgba(198,174,122,.14) !important;
   border-color: var(--kien-accent) !important;
   color: #ffffff !important;
 }
 .kien-button-primary:focus-visible,
 .kien-button-secondary:focus-visible {
-  outline: 2px solid #65c5bd;
+  outline: 2px solid #e2d2a8;
   outline-offset: 3px;
 }
 .kien-button-primary:disabled,
@@ -327,7 +327,7 @@
 }
 .checkout-page .space-y-3 > label:has(input:checked) {
   border-color: var(--kien-accent) !important;
-  background: rgba(11,104,99,.10);
+  background: rgba(198,174,122,.10);
 }
 .checkout-page .space-y-3 > label:has(input:checked) > div:first-of-type {
   border-color: var(--kien-accent) !important;
@@ -433,4 +433,70 @@
 }
 .kien-home-cta-link:hover {
   color: #ffffff !important;
+}
+
+
+/* Site-wide button system: champagne gold primary actions and gold outlined secondary actions. */
+:root {
+  --kien-accent: #c6ae7a;
+  --kien-accent-hover: #d7c394;
+  --kien-accent-border: #c6ae7a;
+}
+.kien-button-primary,
+.kien-btn-primary,
+.kien-btn-royal,
+.kien-btn-white,
+.kien-btn-aqua,
+button.bg-kien-black,
+button[class*="bg-kien-black"],
+button.bg-kien-royal,
+button.bg-white.text-kien-black,
+button[class*="bg-kien-royal"] {
+  background: #c6ae7a !important;
+  border: 1px solid #c6ae7a !important;
+  color: #101010 !important;
+}
+.kien-button-primary:hover:not(:disabled),
+.kien-btn-primary:hover,
+.kien-btn-royal:hover,
+.kien-btn-white:hover,
+.kien-btn-aqua:hover,
+button.bg-kien-black:hover:not(:disabled),
+button[class*="bg-kien-black"]:hover:not(:disabled),
+button.bg-kien-royal:hover:not(:disabled),
+button.bg-white.text-kien-black:hover:not(:disabled) {
+  background: #d7c394 !important;
+  border-color: #d7c394 !important;
+  color: #101010 !important;
+}
+.kien-button-secondary,
+.kien-btn-secondary,
+.kien-btn-outline-light {
+  background: transparent !important;
+  border: 1px solid #c6ae7a !important;
+  color: #c6ae7a !important;
+}
+.kien-button-secondary:hover:not(:disabled),
+.kien-btn-secondary:hover,
+.kien-btn-outline-light:hover {
+  background: rgba(198,174,122,.14) !important;
+  border-color: #d7c394 !important;
+  color: #f5f5f5 !important;
+}
+.kien-home-cta-link {
+  color: #c6ae7a !important;
+}
+.kien-home-cta-link:hover {
+  color: #f5f5f5 !important;
+}
+.kien-button-primary:focus-visible,
+.kien-button-secondary:focus-visible,
+.kien-btn-primary:focus-visible,
+.kien-btn-secondary:focus-visible,
+.kien-btn-royal:focus-visible,
+.kien-btn-white:focus-visible,
+.kien-btn-aqua:focus-visible,
+.kien-btn-outline-light:focus-visible {
+  outline: 2px solid #e2d2a8 !important;
+  outline-offset: 3px;
 }
