@@ -1,5 +1,4 @@
 import { Link } from 'react-router-dom';
-import { motion, useReducedMotion } from 'framer-motion';
 import { SceneImage } from '../ui/SceneImage';
 
 const HERO_SCENE_SOURCES = [
@@ -8,47 +7,35 @@ const HERO_SCENE_SOURCES = [
 ];
 
 export function Hero() {
-  const reduceMotion = useReducedMotion();
-  const reveal = (delay: number) => reduceMotion ? {} : {
-    initial: { opacity: 0, y: 18 }, animate: { opacity: 1, y: 0 },
-    transition: { duration: 0.55, delay },
-  };
-
   return (
-    <section className="relative overflow-hidden bg-kien-light-grey-soft">
-      <div className="kien-container grid min-h-[600px] grid-cols-1 items-center gap-8 py-12 md:min-h-[620px] md:grid-cols-[0.9fr_1.1fr] lg:gap-12 lg:py-16">
-        <motion.div {...reveal(0.05)} className="relative z-10 max-w-xl py-5">
-          <p className="inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[0.24em] text-kien-black">
-            <span className="h-[2px] w-7 bg-kien-black" /> KIEN Sports
-          </p>
-          <h1 className="mt-6 font-display text-[clamp(3.6rem,7vw,6.8rem)] font-black uppercase leading-[0.86] tracking-[-0.045em] text-kien-black">
-            Built for<br /><span className="text-kien-black">Performance.</span>
+    <section className="kien-home-hero relative isolate min-h-[500px] overflow-hidden bg-[#080808] text-white md:min-h-[540px]">
+      <div className="absolute inset-y-0 right-0 w-full md:w-[72%]">
+        <SceneImage sources={HERO_SCENE_SOURCES} alt="KIEN athlete campaign" loading="eager" className="h-full w-full object-cover object-center" />
+      </div>
+      <div aria-hidden className="absolute inset-0 bg-gradient-to-r from-black via-black/90 to-black/10 md:via-black/70" />
+      <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent" />
+      <div className="kien-container relative z-10 flex min-h-[500px] items-center py-16 md:min-h-[540px]">
+        <div className="max-w-[620px]">
+          <p className="mb-5 text-[11px] font-semibold uppercase tracking-[0.28em] text-[#d8c49a]">KIEN Sports</p>
+          <h1 className="max-w-[620px] font-display text-[clamp(3.5rem,7vw,6.7rem)] font-black uppercase leading-[.88] tracking-[-.045em] text-white">
+            Built for<br />Performance.
           </h1>
-          <p className="mt-6 max-w-md text-base leading-relaxed text-kien-dark md:text-lg">
-            Functional, durable and versatile gear for training, travel and everyday life.
+          <p className="mt-6 max-w-md text-sm leading-relaxed text-white/75 md:text-base">
+            High-performance gear for training, travel and everyday life.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <Link to="/sport" className="kien-button-primary px-7 py-3.5 text-sm">Shop Sports <span className="ml-2">→</span></Link>
-            <Link to="/lifestyle" className="kien-button-secondary px-7 py-3.5 text-sm">Shop Lifestyle <span className="ml-2">→</span></Link>
+            <Link to="/sport" className="kien-button-primary min-w-[174px] px-7 py-3.5 text-xs">Shop Sports <span className="ml-3">→</span></Link>
+            <Link to="/lifestyle" className="kien-button-secondary min-w-[174px] px-7 py-3.5 text-xs">Shop Lifestyle <span className="ml-3">→</span></Link>
           </div>
-          <div className="mt-10 flex flex-wrap gap-x-7 gap-y-3 text-[10px] font-bold uppercase tracking-[0.14em] text-kien-dark">
+          <div className="mt-12 flex flex-wrap gap-x-7 gap-y-2 text-[9px] font-semibold uppercase tracking-[.2em] text-white/65">
             <span>Purposeful Design</span><span>Everyday Utility</span><span>Made to Move</span>
           </div>
-        </motion.div>
-        <motion.div {...reveal(0.18)} className="relative mx-auto w-full max-w-[680px]">
-          <div className="absolute -inset-5 rounded-[2rem] bg-kien-light-grey/70 blur-2xl" aria-hidden />
-          <div className="relative aspect-[5/4] overflow-hidden rounded-[1.4rem] bg-kien-light-grey">
-            <SceneImage sources={HERO_SCENE_SOURCES} alt="KIEN sports campaign featuring performance gear" loading="eager" className="h-full w-full object-cover object-center" />
-            <div className="absolute inset-0 bg-gradient-to-t from-kien-black/25 via-transparent to-transparent" />
-            <span className="absolute bottom-5 left-5 rounded-full border border-white/50 bg-white/85 px-4 py-2 text-[10px] font-bold uppercase tracking-[0.18em] text-kien-black">Built for Performance</span>
-          </div>
-          <div className="absolute -bottom-5 -left-5 hidden rounded-xl bg-white px-5 py-4 shadow-lg sm:block">
-            <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-kien-black">KIEN / 01</p>
-            <p className="mt-1 text-sm font-semibold text-kien-black">Train. Travel. Repeat.</p>
-          </div>
-        </motion.div>
+        </div>
       </div>
-      <div className="h-2 bg-gradient-to-r from-kien-aqua via-kien-black to-kien-aqua" />
+      <div className="absolute bottom-6 right-8 hidden items-center gap-3 text-xs text-white/70 md:flex">
+        <span className="text-[#d8c49a]">01</span><span>/</span><span>03</span>
+        <span className="ml-3 h-px w-16 bg-white/40" />
+      </div>
     </section>
   );
 }
