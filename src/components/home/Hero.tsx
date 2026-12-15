@@ -28,8 +28,8 @@ export function Hero() {
             Functional, durable and versatile gear for training, travel and everyday life.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <Link to="/sport" className="kien-btn-royal">Shop Sports <span className="ml-2">→</span></Link>
-            <Link to="/lifestyle" className="kien-btn-secondary">Shop Lifestyle <span className="ml-2">→</span></Link>
+            <Link to="/sport" className="kien-button-primary px-7 py-3.5 text-sm">Shop Sports <span className="ml-2">→</span></Link>
+            <Link to="/lifestyle" className="kien-button-secondary px-7 py-3.5 text-sm">Shop Lifestyle <span className="ml-2">→</span></Link>
           </div>
           <div className="mt-10 flex flex-wrap gap-x-7 gap-y-3 text-[10px] font-bold uppercase tracking-[0.14em] text-kien-dark">
             <span>Purposeful Design</span><span>Everyday Utility</span><span>Made to Move</span>
