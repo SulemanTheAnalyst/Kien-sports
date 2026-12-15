@@ -25,8 +25,8 @@ export function Button({
   const baseStyles = 'inline-flex items-center justify-center font-semibold uppercase tracking-wider transition-all duration-300 select-none';
 
   const variantStyles = {
-    primary: 'bg-kien-black text-white hover:bg-kien-charcoal active:bg-kien-graphite',
-    secondary: 'border border-kien-black text-kien-black hover:bg-kien-black hover:text-white',
+    primary: 'kien-button-primary',
+    secondary: 'kien-button-secondary',
     white: 'bg-white text-kien-black hover:bg-kien-light-grey',
     ghost: 'text-kien-black hover:text-kien-grey',
     royal: 'bg-kien-royal text-white hover:bg-kien-royal-dark',

@@ -17,12 +17,10 @@ import { PromoCoupons } from '../components/home/PromoCoupons';
 export function HomePage() {
   const featured = useProducts({ featured: true, limit: 1 });
   const sport = useProducts({ category: 'sport', limit: 4 });
-  const lifestyle = useProducts({ category: 'lifestyle', limit: 4 });
   const collection = useProducts({ limit: 8 });
 
   const featuredProduct = featured.data?.data?.[0] ?? null;
   const sportProducts = sport.data?.data ?? [];
-  const lifestyleProducts = lifestyle.data?.data ?? [];
   const heroProduct = featuredProduct ?? sportProducts[0] ?? null;
   const heroLoading = featured.loading || sport.loading;
 
