@@ -12,11 +12,11 @@ export function LifestylePage() {
 
   return (
     <main className="bg-white">
-      <section className="bg-[#f1f0e9] py-16 md:py-24">
+      <section className="bg-kien-stone py-16 md:py-24">
         <div className="kien-container">
           <motion.div initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>
-            <p className="mb-3 text-[10px] font-bold uppercase tracking-[0.24em] text-kien-royal">KIEN / The Collection</p>
-            <h1 className="font-display text-display font-black uppercase tracking-tight text-kien-black">Lifestyle<span className="text-kien-royal">.</span></h1>
+            <p className="mb-3 text-[10px] font-bold uppercase tracking-[0.24em] text-kien-black">KIEN / The Collection</p>
+            <h1 className="font-display text-display font-black uppercase tracking-tight text-kien-black">Lifestyle<span className="text-kien-black">.</span></h1>
             <p className="mt-4 max-w-xl text-sm leading-relaxed text-kien-dark md:text-base">Versatile, functional and considered essentials for everyday life.</p>
           </motion.div>
         </div>
