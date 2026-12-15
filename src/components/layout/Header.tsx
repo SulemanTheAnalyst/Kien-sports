@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { Search, User, ShoppingBag, Menu, Heart, ChevronDown, ChevronLeft, ChevronRight, X } from 'lucide-react';
+import { Search, User, ShoppingBag, Menu, Heart, ChevronDown, ChevronLeft, ChevronRight } from 'lucide-react';
 import { Logo } from '../ui/Logo';
 import { MegaMenu } from './MegaMenu';
 import { MobileMenu } from './MobileMenu';
