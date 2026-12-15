@@ -140,3 +140,303 @@
   .checkout-page .sticky { position: static; }
   .checkout-page .kien-container { padding-left: 16px; padding-right: 16px; }
 }
+
+
+/* KIEN premium accent: deep petrol teal against the black storefront. */
+:root {
+  --kien-accent: #0b6863;
+  --kien-accent-hover: #0e7b74;
+  --kien-accent-border: #2b817a;
+}
+.kien-button-primary,
+.kien-button-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  min-height: 48px;
+  border-radius: 2px;
+  font-weight: 650;
+  letter-spacing: .075em;
+  text-transform: uppercase;
+  transition: background-color .2s ease, border-color .2s ease, color .2s ease, transform .2s ease;
+}
+.kien-button-primary {
+  background: var(--kien-accent) !important;
+  color: #ffffff !important;
+  border: 1px solid var(--kien-accent) !important;
+}
+.kien-button-primary:hover:not(:disabled) {
+  background: var(--kien-accent-hover) !important;
+  border-color: var(--kien-accent-hover) !important;
+}
+.kien-button-secondary {
+  background: transparent !important;
+  color: #f5f5f5 !important;
+  border: 1px solid var(--kien-accent-border) !important;
+}
+.kien-button-secondary:hover:not(:disabled) {
+  background: rgba(11,104,99,.18) !important;
+  border-color: var(--kien-accent) !important;
+  color: #ffffff !important;
+}
+.kien-button-primary:focus-visible,
+.kien-button-secondary:focus-visible {
+  outline: 2px solid #65c5bd;
+  outline-offset: 3px;
+}
+.kien-button-primary:disabled,
+.kien-button-secondary:disabled {
+  opacity: .48;
+  cursor: not-allowed;
+}
+
+/* Product detail: consistent two-column baseline and aligned purchase controls. */
+.product-detail-page > .kien-container:first-child {
+  padding-top: 1.1rem;
+  padding-bottom: 1.1rem;
+}
+.product-detail-page section > .grid {
+  align-items: start;
+  grid-template-columns: minmax(0, 1.04fr) minmax(0, .96fr);
+  column-gap: clamp(2rem, 4vw, 4.5rem);
+}
+.product-detail-page section > .grid > div:first-child,
+.product-detail-page section > .grid > div:last-child {
+  min-width: 0;
+}
+.product-detail-page section > .grid > div:first-child .sticky {
+  top: 6.5rem;
+}
+.product-detail-page section > .grid > div:last-child {
+  width: 100%;
+  max-width: 620px;
+}
+.product-detail-page h1 {
+  line-height: 1.12;
+  text-wrap: balance;
+}
+.product-detail-page .mt-4.flex.items-center.gap-3 {
+  align-items: baseline;
+  flex-wrap: wrap;
+  row-gap: .25rem;
+}
+.product-detail-page .mt-8.grid.grid-cols-3 {
+  align-items: stretch;
+}
+.product-detail-page .mt-8.grid.grid-cols-3 > div {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: .15rem;
+}
+.product-detail-page .mt-8.grid.grid-cols-3 p {
+  line-height: 1.4;
+  text-align: center;
+}
+.product-detail-page .mt-8.space-y-3 > button {
+  min-height: 52px;
+}
+.product-detail-page .grid.grid-cols-5 {
+  align-items: stretch;
+}
+.product-detail-page .grid.grid-cols-5 > button {
+  min-width: 0;
+}
+.product-detail-page .mt-5.space-y-2 > div {
+  align-items: center;
+}
+.product-detail-page .mt-5.space-y-2 > div > div {
+  min-width: 0;
+}
+.product-detail-page .mt-10.divide-y > div > button {
+  min-height: 60px;
+}
+.product-detail-page .product-detail-page button.border-kien-black {
+  border-color: var(--kien-accent) !important;
+}
+
+/* Checkout: balanced form/summary columns, matching card edges and stable rows. */
+.checkout-page > .kien-container > .grid {
+  align-items: start;
+  grid-template-columns: minmax(0, 1.12fr) minmax(340px, .88fr);
+  column-gap: clamp(1.5rem, 3vw, 3rem);
+}
+.checkout-page > .kien-container > .grid > div {
+  min-width: 0;
+}
+.checkout-page > .kien-container > .grid > div:first-child > .bg-white,
+.checkout-page > .kien-container > .grid > div:last-child > .bg-white {
+  height: fit-content;
+  border: 1px solid #2d2d2d;
+  border-radius: 2px;
+}
+.checkout-page > .kien-container > .grid > div:last-child > .bg-white {
+  position: sticky;
+  top: 6.5rem;
+}
+.checkout-page .flex.items-center.gap-4.mb-8 {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  gap: .5rem;
+}
+.checkout-page .flex.items-center.gap-4.mb-8 > div {
+  display: flex;
+  align-items: center;
+  flex: 1 1 0;
+  min-width: 0;
+}
+.checkout-page .flex.items-center.gap-4.mb-8 > div:last-child {
+  flex: 0 0 auto;
+}
+.checkout-page .flex.items-center.gap-4.mb-8 > div > div:last-child {
+  flex: 1 1 auto;
+}
+.checkout-page .flex.items-center.gap-4.mb-8 > div:last-child > div:last-child {
+  display: none;
+}
+.checkout-page .flex.items-center.gap-4.mb-8 > div > div:first-child {
+  flex: 0 0 2rem;
+}
+.checkout-page .flex.items-center.gap-4.mb-8 > div:not(:last-child)::after {
+  content: "";
+  height: 2px;
+  flex: 1 1 auto;
+  margin: 0 .65rem;
+  background: #383838;
+}
+.checkout-page .flex.items-center.gap-4.mb-8 > div:has(.bg-kien-black)::after {
+  background: var(--kien-accent);
+}
+.checkout-page input:not([type="radio"]),
+.checkout-page textarea,
+.checkout-page select {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+}
+.checkout-page .grid.grid-cols-2,
+.checkout-page .grid.grid-cols-1.sm\\:grid-cols-2 {
+  align-items: start;
+}
+.checkout-page .space-y-4 > div {
+  min-width: 0;
+}
+.checkout-page .flex.gap-4.mt-6 > button {
+  min-height: 48px;
+}
+.checkout-page .flex.gap-4.mt-6 > button:first-child:not(:only-child) {
+  min-width: 108px;
+}
+.checkout-page .flex.gap-4.mt-6 > button:last-child {
+  flex: 1 1 auto;
+}
+.checkout-page .space-y-3 > label {
+  min-height: 60px;
+  display: flex;
+  align-items: center;
+  border-radius: 2px;
+}
+.checkout-page .space-y-3 > label:has(input:checked) {
+  border-color: var(--kien-accent) !important;
+  background: rgba(11,104,99,.10);
+}
+.checkout-page .space-y-3 > label:has(input:checked) > div:first-of-type {
+  border-color: var(--kien-accent) !important;
+  background: var(--kien-accent) !important;
+}
+.checkout-page .space-y-3 > label > span {
+  flex: 1;
+}
+.checkout-page .flex.gap-4:has(> div.w-16) {
+  align-items: flex-start;
+}
+.checkout-page .flex.gap-4:has(> div.w-16) > p:last-child {
+  flex: 0 0 auto;
+  white-space: nowrap;
+  text-align: right;
+}
+.checkout-page .mt-1\\.5.flex.gap-2 {
+  align-items: stretch;
+}
+.checkout-page .mt-1\\.5.flex.gap-2 input {
+  min-width: 0;
+}
+.checkout-page .mt-1\\.5.flex.gap-2 button {
+  flex: 0 0 auto;
+  min-width: 88px;
+}
+.checkout-page .flex.justify-between {
+  align-items: baseline;
+  gap: 1rem;
+}
+.checkout-page .flex.justify-between > :last-child {
+  text-align: right;
+  white-space: nowrap;
+}
+.checkout-page .bg-white .text-kien-grey {
+  line-height: 1.5;
+}
+.checkout-page [role="alert"] {
+  color: #fca5a5 !important;
+  background: rgba(127,29,29,.18) !important;
+  border-left: 2px solid #ef4444;
+}
+.checkout-page input[aria-invalid="true"] {
+  border-color: #ef4444 !important;
+}
+.checkout-page .text-xs.text-kien-black.bg-kien-stone {
+  color: #fca5a5 !important;
+  border-left: 2px solid #ef4444;
+}
+
+/* Tablet and mobile: stack columns and prevent narrow controls/overflow. */
+@media (max-width: 1023px) {
+  .product-detail-page section > .grid,
+  .checkout-page > .kien-container > .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .product-detail-page section > .grid > div:last-child {
+    max-width: none;
+  }
+  .checkout-page > .kien-container > .grid > div:last-child > .bg-white {
+    position: static;
+  }
+}
+@media (max-width: 639px) {
+  .product-detail-page .mt-8.grid.grid-cols-3 {
+    grid-template-columns: 1fr;
+    gap: .65rem;
+  }
+  .product-detail-page .mt-8.grid.grid-cols-3 > div {
+    flex-direction: row;
+    justify-content: flex-start;
+    text-align: left;
+    padding: .8rem 1rem;
+  }
+  .product-detail-page .mt-8.grid.grid-cols-3 p {
+    text-align: left;
+  }
+  .checkout-page .kien-container {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+  .checkout-page .bg-white.p-6 {
+    padding: 1.1rem;
+  }
+  .checkout-page .flex.gap-4.mt-6 {
+    gap: .65rem;
+  }
+  .checkout-page .flex.gap-4.mt-6 > button:first-child:not(:only-child) {
+    min-width: 84px;
+  }
+  .checkout-page .flex.gap-4:has(> div.w-16) {
+    gap: .65rem;
+  }
+  .checkout-page .flex.gap-4:has(> div.w-16) > p:last-child {
+    font-size: .8rem;
+  }
+}
