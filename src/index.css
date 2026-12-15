@@ -37,7 +37,6 @@
   .bg-kien-graphite { background-color: #171717 !important; }
   .text-kien-royal { color: #ffffff !important; }
   .bg-kien-royal, .bg-kien-aqua-dark { background-color: #ffffff !important; color: #080808 !important; }
-  .hover\\:text-kien-royal:hover { color: #ffffff !important; }
 }
 
 :focus-visible { outline: 2px solid #ffffff; outline-offset: 3px; }
