@@ -14,14 +14,14 @@ interface WorldPanelProps { to: string; title: string; tagline: string; cta: str
 
 function WorldPanel({ to, title, tagline, cta, sources }: WorldPanelProps) {
   return (
-    <Link to={to} className="group relative block aspect-[16/11] overflow-hidden rounded-2xl bg-kien-light-grey-soft sm:aspect-[16/10]">
+    <Link to={to} className="kien-world-panel group relative block aspect-[16/8] min-h-[230px] overflow-hidden bg-[#171717] sm:aspect-[16/7]">
       <SceneImage sources={sources} alt={title} loading="lazy" className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]" />
-      <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent" />
-      <div className="absolute inset-x-0 bottom-0 p-6 sm:p-8">
-        <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-white">The Collection</p>
-        <h2 className="mt-2 font-display text-3xl font-black uppercase tracking-tight text-white sm:text-4xl">{title}</h2>
-        <p className="mt-2 max-w-xs text-sm text-white/80">{tagline}</p>
-        <span className="kien-home-cta-link mt-5 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-widest transition-colors">{cta} <span aria-hidden>→</span></span>
+      <div aria-hidden className="absolute inset-0 bg-gradient-to-r from-black/90 via-black/50 to-transparent" />
+      <div className="absolute inset-y-0 left-0 flex max-w-[75%] flex-col justify-center p-6 sm:p-8 lg:p-10">
+        <p className="text-[10px] font-semibold uppercase tracking-[.24em] text-[#d8c49a]">The Collection</p>
+        <h2 className="mt-3 font-display text-3xl font-black uppercase tracking-tight text-white sm:text-4xl lg:text-5xl">{title}</h2>
+        <p className="mt-2 max-w-xs text-sm leading-relaxed text-white/75">{tagline}</p>
+        <span className="mt-6 inline-flex items-center gap-3 text-[11px] font-bold uppercase tracking-[.18em] text-[#d8c49a] transition-colors group-hover:text-white">{cta} <span aria-hidden>→</span></span>
       </div>
     </Link>
   );
@@ -29,10 +29,10 @@ function WorldPanel({ to, title, tagline, cta, sources }: WorldPanelProps) {
 
 export function WorldsSection() {
   return (
-    <section className="bg-white py-10 lg:py-14">
-      <div className="kien-container grid grid-cols-1 gap-5 md:grid-cols-2 lg:gap-7">
-        <WorldPanel to="/sport" title="KIEN Sports" tagline="Performance gear for training, gym and active living." cta="Shop Sports" sources={SPORT_SOURCES} />
-        <WorldPanel to="/lifestyle" title="KIEN Lifestyle" tagline="Versatile, functional and stylish essentials for everyday life." cta="Shop Lifestyle" sources={LIFESTYLE_SOURCES} />
+    <section className="bg-[#080808] py-8 md:py-10">
+      <div className="kien-container grid grid-cols-1 gap-4 lg:grid-cols-2 lg:gap-5">
+        <WorldPanel to="/sport" title="KIEN Sports" tagline="Performance gear for training, gym and active living." cta="Explore Collection" sources={SPORT_SOURCES} />
+        <WorldPanel to="/lifestyle" title="KIEN Lifestyle" tagline="Versatile, functional and stylish essentials for everyday life." cta="Explore Collection" sources={LIFESTYLE_SOURCES} />
       </div>
     </section>
   );
