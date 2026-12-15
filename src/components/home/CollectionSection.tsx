@@ -2,52 +2,28 @@ import { Link } from 'react-router-dom';
 import type { Paginated, Product } from '../../types';
 import { ProductCard } from '../ui/ProductCard';
 
-interface CollectionSectionProps {
-  data: Paginated<Product> | null;
-  loading: boolean;
-  error: string | null;
-}
+interface CollectionSectionProps { data: Paginated<Product> | null; loading: boolean; error: string | null; }
 
-/** Compact product grid: 2 cols on mobile, 3 on tablet, 4 on large desktop. */
 export function CollectionSection({ data, loading, error }: CollectionSectionProps) {
   const products = data?.data ?? [];
-
   return (
-    <section className="bg-kien-night py-14 lg:py-20">
+    <section className="bg-white py-14 lg:py-20">
       <div className="kien-container">
-        <div className="flex items-end justify-between gap-4 mb-8">
+        <div className="mb-8 flex items-end justify-between gap-4">
           <div>
-            <p className="text-[11px] font-bold uppercase tracking-[0.25em] text-white/40">The Collection</p>
-            <h2 className="mt-2 font-display text-2xl md:text-3xl font-bold uppercase tracking-tight text-white">
-              Shop KIEN
-            </h2>
+            <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-kien-royal">KIEN / Product Edit</p>
+            <h2 className="mt-2 font-display text-3xl font-black uppercase tracking-tight text-kien-black md:text-4xl">Start with the essentials</h2>
           </div>
-          <Link
-            to="/new"
-            className="text-xs font-bold uppercase tracking-widest text-kien-royal hover:text-white transition-colors"
-          >
-            View All
-          </Link>
+          <Link to="/new" className="text-xs font-bold uppercase tracking-widest text-kien-black hover:text-kien-royal transition-colors">View all <span aria-hidden>→</span></Link>
         </div>
-
         {loading ? (
-          <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-4 lg:gap-6">
-            {Array.from({ length: 4 }).map((_, i) => (
-              <div key={i} className="aspect-[4/5] bg-kien-panel animate-pulse" aria-hidden />
-            ))}
-          </div>
+          <div className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:gap-6">{Array.from({ length: 3 }).map((_, i) => <div key={i} className="aspect-[4/5] animate-pulse rounded-xl bg-kien-aqua-soft" />)}</div>
         ) : error ? (
-          <p className="text-sm text-white/50">
-            Products are unavailable right now. Please try again shortly.
-          </p>
+          <p className="text-sm text-kien-grey">Products are unavailable right now. Please try again shortly.</p>
         ) : products.length === 0 ? (
-          <p className="text-sm text-white/50">New KIEN products are on the way.</p>
+          <p className="text-sm text-kien-grey">New KIEN products are on the way.</p>
         ) : (
-          <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-4 lg:gap-6">
-            {products.map(p => (
-              <ProductCard key={p.id} product={p} theme="dark" />
-            ))}
-          </div>
+          <div className="grid grid-cols-2 gap-4 md:grid-cols-3 lg:gap-6">{products.slice(0, 3).map(p => <ProductCard key={p.id} product={p} />)}</div>
         )}
       </div>
     </section>
