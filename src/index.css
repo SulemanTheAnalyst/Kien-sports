@@ -425,3 +425,12 @@
     font-size: .8rem;
   }
 }
+
+
+/* Homepage calls to action: make the premium accent visible on the dark theme. */
+.kien-home-cta-link {
+  color: #65c5bd !important;
+}
+.kien-home-cta-link:hover {
+  color: #ffffff !important;
+}
