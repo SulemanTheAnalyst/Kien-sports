@@ -576,7 +576,7 @@ export function CheckoutPage() {
                       />
                       <FieldError id="checkout-email-error" message={fieldErrors.email} />
                     </div>
-                    <div className="grid grid-cols-2 gap-4">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div>
                         <label htmlFor="checkout-firstName" className="text-xs font-semibold uppercase tracking-wider text-kien-grey block mb-2">First Name</label>
                         <input
@@ -641,7 +641,7 @@ export function CheckoutPage() {
                       />
                       <FieldError id="checkout-apartment-error" message={fieldErrors.apartment} />
                     </div>
-                    <div className="grid grid-cols-2 gap-4">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div>
                         <label htmlFor="checkout-city" className="text-xs font-semibold uppercase tracking-wider text-kien-grey block mb-2">City</label>
                         <input
@@ -669,7 +669,7 @@ export function CheckoutPage() {
                         <FieldError id="checkout-state-error" message={fieldErrors.state} />
                       </div>
                     </div>
-                    <div className="grid grid-cols-2 gap-4">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div>
                         <label htmlFor="checkout-pincode" className="text-xs font-semibold uppercase tracking-wider text-kien-grey block mb-2">PIN Code</label>
                         <input
@@ -808,7 +808,7 @@ export function CheckoutPage() {
                       type="button"
                       onClick={() => void applyCoupon()}
                       disabled={couponBusy || !couponInput.trim()}
-                      className="px-4 py-2 text-sm font-medium bg-kien-black text-white disabled:opacity-40"
+                      className="kien-button-primary px-4 py-2 text-sm font-semibold disabled:opacity-40"
                     >
                       {couponBusy ? '…' : 'Apply'}
                     </button>
