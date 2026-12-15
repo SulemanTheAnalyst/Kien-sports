@@ -17,13 +17,13 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
 
   if (!isOpen) return null;
 
-  const border = 'border-b border-white/10';
-  const link = 'flex items-center gap-3 text-sm font-medium text-white/85 hover:text-kien-royal transition-colors';
+  const border = 'border-b border-kien-light-grey';
+  const link = 'flex items-center gap-3 text-sm font-medium text-kien-black hover:text-kien-royal transition-colors';
 
   return (
     <div className="fixed inset-0 z-[60]">
-      <div className="absolute inset-0 bg-black/60" onClick={onClose} />
-      <div className="absolute inset-y-0 left-0 w-full max-w-sm bg-kien-night text-white overflow-y-auto kien-safe-bottom">
+      <div className="absolute inset-0 bg-kien-black/40" onClick={onClose} />
+      <div className="absolute inset-y-0 left-0 w-full max-w-sm bg-white text-kien-black overflow-y-auto kien-safe-bottom">
         <div className={`flex items-center justify-between p-4 ${border}`}>
           <Logo variant="light" size="sm" />
           <button onClick={onClose} className="p-2" aria-label="Close menu">
@@ -36,16 +36,16 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
             <div className={border}>
               <button
                 onClick={() => setExpanded(expanded === 'sport' ? null : 'sport')}
-                className="flex items-center justify-between w-full py-4 text-sm font-bold uppercase tracking-wider text-white"
+                className="flex items-center justify-between w-full py-4 text-sm font-bold uppercase tracking-wider text-kien-black"
               >
                 Sport
                 <ChevronRight className={`w-4 h-4 transition-transform ${expanded === 'sport' ? 'rotate-90' : ''}`} />
               </button>
               {expanded === 'sport' && (
                 <div className="pb-4 pl-4 space-y-3">
-                  <Link to="/sport" onClick={onClose} className="block text-sm font-medium text-white/85">All Sport</Link>
+                  <Link to="/sport" onClick={onClose} className="block text-sm font-medium text-kien-black/85">All Sport</Link>
                   {(sportCategories ?? []).filter(c => c.hasProducts).map(cat => (
-                    <Link key={cat.slug} to={`/sport/${cat.slug}`} onClick={onClose} className="block text-sm text-white/70">
+                    <Link key={cat.slug} to={`/sport/${cat.slug}`} onClick={onClose} className="block text-sm text-kien-black/70">
                       {cat.name}
                     </Link>
                   ))}
@@ -56,16 +56,16 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
             <div className={border}>
               <button
                 onClick={() => setExpanded(expanded === 'lifestyle' ? null : 'lifestyle')}
-                className="flex items-center justify-between w-full py-4 text-sm font-bold uppercase tracking-wider text-white"
+                className="flex items-center justify-between w-full py-4 text-sm font-bold uppercase tracking-wider text-kien-black"
               >
                 Lifestyle
                 <ChevronRight className={`w-4 h-4 transition-transform ${expanded === 'lifestyle' ? 'rotate-90' : ''}`} />
               </button>
               {expanded === 'lifestyle' && (
                 <div className="pb-4 pl-4 space-y-3">
-                  <Link to="/lifestyle" onClick={onClose} className="block text-sm font-medium text-white/85">All Lifestyle</Link>
+                  <Link to="/lifestyle" onClick={onClose} className="block text-sm font-medium text-kien-black/85">All Lifestyle</Link>
                   {(lifestyleCategories ?? []).filter(c => c.hasProducts).map(cat => (
-                    <Link key={cat.slug} to={`/lifestyle/${cat.slug}`} onClick={onClose} className="block text-sm text-white/70">
+                    <Link key={cat.slug} to={`/lifestyle/${cat.slug}`} onClick={onClose} className="block text-sm text-kien-black/70">
                       {cat.name}
                     </Link>
                   ))}
@@ -73,15 +73,15 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
               )}
             </div>
 
-            <Link to="/new" onClick={onClose} className={`block py-4 text-sm font-bold uppercase tracking-wider text-white ${border}`}>
+            <Link to="/new" onClick={onClose} className={`block py-4 text-sm font-bold uppercase tracking-wider text-kien-black ${border}`}>
               New &amp; Featured
             </Link>
-            <Link to="/about" onClick={onClose} className={`block py-4 text-sm font-bold uppercase tracking-wider text-white ${border}`}>
+            <Link to="/about" onClick={onClose} className={`block py-4 text-sm font-bold uppercase tracking-wider text-kien-black ${border}`}>
               About
             </Link>
           </div>
 
-          <div className={`mt-8 pt-6 border-t border-white/10 space-y-4`}>
+          <div className={`mt-8 pt-6 border-t border-kien-light-grey space-y-4`}>
             <Link to="/wishlist" onClick={onClose} className={link}>
               <Heart className="w-4 h-4" />
               Wishlist
