@@ -4,29 +4,43 @@
 
 @layer base {
   * { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
-  html { scroll-behavior: smooth; }
-  body { @apply font-sans text-kien-black bg-kien-white; }
-  ::selection { background: #d4d4d4; color: #111111; }
+  html { scroll-behavior: smooth; background: #080808; }
+  body { @apply font-sans; background: #080808; color: #f5f5f5; }
+  ::selection { background: #ffffff; color: #080808; }
 }
 
 @layer components {
   .kien-container { @apply max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12; }
   .kien-section { @apply py-16 md:py-24 lg:py-28; }
   .kien-heading { @apply font-bold uppercase tracking-tight; }
-  .kien-btn-primary { @apply inline-flex items-center justify-center px-7 py-3.5 bg-kien-black text-white text-sm font-semibold uppercase tracking-wider hover:bg-kien-graphite transition-colors duration-300; }
-  .kien-btn-secondary { @apply inline-flex items-center justify-center px-7 py-3.5 border border-kien-black text-kien-black text-sm font-semibold uppercase tracking-wider hover:bg-kien-black hover:text-white transition-colors duration-300; }
-  .kien-btn-white { @apply inline-flex items-center justify-center px-7 py-3.5 bg-white text-kien-black text-sm font-semibold uppercase tracking-wider hover:bg-kien-light-grey transition-colors duration-300; }
-  .kien-btn-royal { @apply inline-flex items-center justify-center px-7 py-3.5 bg-kien-black text-white text-sm font-semibold uppercase tracking-wider hover:bg-kien-graphite transition-colors duration-300; }
-  .kien-btn-outline-light { @apply inline-flex items-center justify-center px-7 py-3.5 border border-white/50 text-white text-sm font-semibold uppercase tracking-wider hover:bg-white hover:text-kien-black transition-colors duration-300; }
-  .kien-btn-aqua { @apply inline-flex items-center justify-center px-7 py-3.5 bg-kien-light-grey text-kien-black text-sm font-semibold uppercase tracking-wider hover:bg-kien-black hover:text-white transition-colors duration-300; }
+  .kien-btn-primary { @apply inline-flex items-center justify-center px-7 py-3.5 bg-white text-black text-sm font-semibold uppercase tracking-wider hover:bg-neutral-200 transition-colors duration-300; }
+  .kien-btn-secondary { @apply inline-flex items-center justify-center px-7 py-3.5 border border-white text-white text-sm font-semibold uppercase tracking-wider hover:bg-white hover:text-black transition-colors duration-300; }
+  .kien-btn-white { @apply inline-flex items-center justify-center px-7 py-3.5 bg-white text-black text-sm font-semibold uppercase tracking-wider hover:bg-neutral-200 transition-colors duration-300; }
+  .kien-btn-royal { @apply inline-flex items-center justify-center px-7 py-3.5 bg-white text-black text-sm font-semibold uppercase tracking-wider hover:bg-neutral-200 transition-colors duration-300; }
+  .kien-btn-outline-light { @apply inline-flex items-center justify-center px-7 py-3.5 border border-white/50 text-white text-sm font-semibold uppercase tracking-wider hover:bg-white hover:text-black transition-colors duration-300; }
+  .kien-btn-aqua { @apply inline-flex items-center justify-center px-7 py-3.5 bg-neutral-800 text-white text-sm font-semibold uppercase tracking-wider hover:bg-white hover:text-black transition-colors duration-300; }
 }
 
+/* Monochrome dark storefront surfaces and readable foregrounds. */
 @layer utilities {
   .text-balance { text-wrap: balance; }
   .kien-safe-bottom { padding-bottom: env(safe-area-inset-bottom, 0px); }
+  .bg-white, .bg-white\/95, .bg-kien-white, .bg-kien-off-white { background-color: #080808 !important; }
+  .bg-kien-stone, .bg-kien-aqua-soft, .bg-kien-light-grey { background-color: #151515 !important; }
+  .bg-kien-night, .bg-kien-panel { background-color: #080808 !important; }
+  .text-kien-black { color: #f5f5f5 !important; }
+  .text-kien-dark { color: #d4d4d4 !important; }
+  .text-kien-grey, .text-kien-mist { color: #a3a3a3 !important; }
+  .border-kien-light-grey { border-color: #333333 !important; }
+  .border-kien-black { border-color: #f5f5f5 !important; }
+  .bg-kien-black { background-color: #080808 !important; }
+  .bg-kien-graphite { background-color: #171717 !important; }
+  .text-kien-royal { color: #ffffff !important; }
+  .bg-kien-royal, .bg-kien-aqua-dark { background-color: #ffffff !important; color: #080808 !important; }
+  .hover\\:text-kien-royal:hover { color: #ffffff !important; }
 }
 
-:focus-visible { outline: 2px solid #111111; outline-offset: 3px; }
+:focus-visible { outline: 2px solid #ffffff; outline-offset: 3px; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
