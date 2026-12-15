@@ -31,11 +31,11 @@ export function Header() {
 
   return (
     <>
-      <header className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${scrolled ? 'bg-white/95 backdrop-blur-md border-b border-kien-light-grey shadow-sm' : 'bg-white border-b border-kien-light-grey/70'}`}>
+      <header className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${scrolled ? 'bg-kien-black/95 backdrop-blur-md border-b border-kien-light-grey shadow-sm' : 'bg-kien-black border-b border-kien-light-grey/70'}`}>
         <div className="kien-container">
           <div className="flex items-center justify-between h-[68px] lg:h-[76px]">
             <div className="flex items-center gap-8 lg:gap-12">
-              <Link to="/" className="flex-shrink-0" aria-label="KIEN home"><Logo variant="dark" size="md" /></Link>
+              <Link to="/" className="flex-shrink-0" aria-label="KIEN home"><Logo variant="light" size="md" /></Link>
               <nav className="hidden lg:flex items-center gap-8">
                 <div onMouseEnter={() => setActiveMenu('sport')} onMouseLeave={() => setActiveMenu(null)}><Link to="/sport" className={navLinkClass('/sport')}>Sports</Link></div>
                 <div onMouseEnter={() => setActiveMenu('lifestyle')} onMouseLeave={() => setActiveMenu(null)}><Link to="/lifestyle" className={navLinkClass('/lifestyle')}>Lifestyle</Link></div>
