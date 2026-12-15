@@ -23,7 +23,7 @@ export function CollectionSection({ data, loading, error }: CollectionSectionPro
         ) : products.length === 0 ? (
           <p className="text-sm text-white/55">New KIEN products are on the way.</p>
         ) : (
-          <div className="grid grid-cols-2 gap-x-3 gap-y-8 sm:gap-x-4 md:grid-cols-3 xl:grid-cols-4 xl:gap-x-5">
+          <div className="kien-home-products grid grid-cols-2 gap-x-3 gap-y-8 sm:gap-x-4 md:grid-cols-3 xl:grid-cols-4 xl:gap-x-5">
             {products.slice(0, 4).map(p => <ProductCard key={p.id} product={p} theme="dark" />)}
           </div>
         )}
