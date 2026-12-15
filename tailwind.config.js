@@ -7,13 +7,13 @@ module.exports = {
     extend: {
       colors: {
         kien: {
-          black: '#101615', graphite: '#202927', charcoal: '#e8efed', dark: '#52615e',
-          grey: '#6d7b78', 'light-grey': '#e4ebe9', stone: '#f4f8f7',
-          'off-white': '#fbfdfc', white: '#ffffff', accent: '#a9e8e2',
-          night: '#f7faf9', panel: '#ffffff', mist: '#74827f',
-          royal: '#168f87', 'royal-dark': '#11766f',
-          aqua: '#b9eee9', 'aqua-dark': '#168f87', 'aqua-deep': '#116f69',
-          'aqua-soft': '#e6f7f4',
+          black: '#111111', graphite: '#242424', charcoal: '#e5e5e5', dark: '#525252',
+          grey: '#737373', 'light-grey': '#e5e5e5', stone: '#f5f5f5',
+          'off-white': '#fafafa', white: '#ffffff', accent: '#111111',
+          night: '#fafafa', panel: '#ffffff', mist: '#737373',
+          royal: '#111111', 'royal-dark': '#333333',
+          aqua: '#d4d4d4', 'aqua-dark': '#111111', 'aqua-deep': '#333333',
+          'aqua-soft': '#f5f5f5',
         }
       },
       fontFamily: {
