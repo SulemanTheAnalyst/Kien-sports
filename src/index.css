@@ -851,3 +851,79 @@ input, select, textarea {
     max-height: 100dvh;
   }
 }
+
+
+/* Hero carousel: preserve both campaign slides in the same responsive frame. */
+.kien-hero-slide {
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+.kien-hero-slide.is-active {
+  visibility: visible;
+  opacity: 1;
+  pointer-events: auto;
+  z-index: 1;
+}
+.kien-hero-slide.is-inactive {
+  z-index: 0;
+}
+.kien-hero-control {
+  display: inline-flex;
+  width: 36px;
+  height: 36px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(255,255,255,.38);
+  border-radius: 9999px;
+  color: #fff;
+  background: rgba(0,0,0,.28);
+  transition: background .2s ease, border-color .2s ease, color .2s ease;
+}
+.kien-hero-control:hover,
+.kien-hero-control:focus-visible {
+  border-color: #c6ae7a;
+  background: #c6ae7a;
+  color: #101010;
+  outline: none;
+}
+.kien-hero-carousel > div:first-child {
+  min-height: 500px;
+}
+.kien-backpack-hero img {
+  object-position: center;
+}
+@media (max-width: 767px) {
+  .kien-backpack-hero img {
+    object-position: 64% center;
+  }
+  .kien-backpack-hero > .kien-container {
+    align-items: flex-end;
+    min-height: 540px;
+    padding-top: 8rem;
+    padding-bottom: 4.25rem;
+  }
+  .kien-backpack-hero > div:nth-child(2) {
+    background: linear-gradient(0deg, rgba(0,0,0,.98) 0%, rgba(0,0,0,.88) 54%, rgba(0,0,0,.25) 100%);
+  }
+  .kien-backpack-hero ul {
+    grid-template-columns: minmax(0,1fr);
+    gap: .55rem;
+  }
+  .kien-backpack-hero ul li {
+    padding-left: .6rem;
+  }
+  .kien-backpack-hero ul li p:last-child {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .kien-hero-slide,
+  .kien-hero-control,
+  .kien-hero-slide * {
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}
