@@ -927,3 +927,19 @@ input, select, textarea {
     scroll-behavior: auto !important;
   }
 }
+
+
+/* Third hero campaign: preserve the complete tracksuit creative without cropping its text or CTA. */
+.kien-tracksuit-hero {
+  background: #101216;
+}
+.kien-tracksuit-hero img {
+  object-fit: contain;
+  object-position: center;
+}
+@media (max-width: 767px) {
+  .kien-tracksuit-hero img {
+    object-fit: contain;
+    object-position: center;
+  }
+}
