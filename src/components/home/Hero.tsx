@@ -72,7 +72,7 @@ export function Hero() {
 
         {/* Slide 2: Essential Sports Backpack campaign. Add the generated banner asset at this public path. */}
         <div className={`kien-hero-slide kien-backpack-hero absolute inset-0 transition-opacity duration-700 ${activeSlide === 1 ? 'is-active' : 'is-inactive'}`} aria-hidden={activeSlide !== 1}>
-          <img src="/images/kien-essential-sports-backpack-hero.png" alt="KIEN Essential Sports Backpack campaign with an athlete wearing the backpack" className="absolute inset-0 h-full w-full object-cover object-center" loading="lazy" />
+          <img src="/images/kien-essential-sports-backpack-hero.webp" alt="KIEN Essential Sports Backpack campaign with an athlete wearing the backpack" className="absolute bottom-0 right-0 h-full w-full object-contain object-right-bottom md:w-[62%]" loading="lazy" />
           <div aria-hidden className="absolute inset-0 bg-gradient-to-r from-black/95 via-black/85 to-black/10" />
           <div className="kien-container relative z-10 flex min-h-[500px] items-center py-10 md:min-h-[540px]">
             <div className="max-w-[590px]">
