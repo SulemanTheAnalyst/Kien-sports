@@ -23,13 +23,13 @@ export function Hero() {
   const [paused, setPaused] = useState(false);
 
   const goTo = useCallback((index: number) => {
-    setActiveSlide((index + 2) % 2);
+    setActiveSlide((index + 3) % 3);
   }, []);
 
   useEffect(() => {
     if (paused || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const timer = window.setInterval(() => {
-      setActiveSlide(current => (current + 1) % 2);
+      setActiveSlide(current => (current + 1) % 3);
     }, SLIDE_INTERVAL);
     return () => window.clearInterval(timer);
   }, [paused]);
@@ -92,14 +92,21 @@ export function Hero() {
         </div>
       </div>
 
+        {/* Slide 3: KIEN Athletic tracksuit campaign banner. */}
+        <div className={`kien-hero-slide kien-tracksuit-hero absolute inset-0 transition-opacity duration-700 ${activeSlide === 2 ? 'is-active' : 'is-inactive'}`} aria-hidden={activeSlide !== 2}>
+          <Link to="/sport" tabIndex={activeSlide === 2 ? 0 : -1} aria-label="Shop KIEN tracksuits" className="absolute inset-0 block">
+            <img src="/images/kien-athletic-tracksuit-hero.jpg" alt="KIEN Athletic tracksuit campaign" className="h-full w-full object-cover object-center" loading="lazy" />
+          </Link>
+        </div>
+
       <div className="absolute bottom-5 right-5 z-20 flex items-center gap-2 sm:bottom-7 sm:right-8">
-        <span className="mr-2 text-[10px] font-semibold tracking-[.15em] text-white/75" aria-live="polite">0{activeSlide + 1} <span className="text-white/40">/ 02</span></span>
+        <span className="mr-2 text-[10px] font-semibold tracking-[.15em] text-white/75" aria-live="polite">0{activeSlide + 1} <span className="text-white/40">/ 03</span></span>
         <button type="button" onClick={() => goTo(activeSlide - 1)} className="kien-hero-control" aria-label="Previous banner"><ChevronLeft className="h-4 w-4" /></button>
         <button type="button" onClick={() => goTo(activeSlide + 1)} className="kien-hero-control" aria-label="Next banner"><ChevronRight className="h-4 w-4" /></button>
         <button type="button" onClick={() => setPaused(value => !value)} className="kien-hero-control ml-1" aria-label={paused ? 'Resume automatic banner rotation' : 'Pause automatic banner rotation'}>{paused ? <Play className="h-3.5 w-3.5" /> : <Pause className="h-3.5 w-3.5" />}</button>
       </div>
       <div className="absolute bottom-0 left-0 right-0 z-20 flex gap-1 px-5 sm:px-8" aria-label="Choose banner">
-        {[0, 1].map(index => <button key={index} type="button" onClick={() => goTo(index)} aria-label={`Show banner ${index + 1}`} aria-current={activeSlide === index ? 'true' : undefined} className="h-1 flex-1 bg-white/25"><span className={`block h-full bg-[#c6ae7a] transition-all duration-300 ${activeSlide === index ? 'w-full' : 'w-0'}`} /></button>)}
+        {[0, 1, 2].map(index => <button key={index} type="button" onClick={() => goTo(index)} aria-label={`Show banner ${index + 1}`} aria-current={activeSlide === index ? 'true' : undefined} className="h-1 flex-1 bg-white/25"><span className={`block h-full bg-[#c6ae7a] transition-all duration-300 ${activeSlide === index ? 'w-full' : 'w-0'}`} /></button>)}
       </div>
     </section>
   );
