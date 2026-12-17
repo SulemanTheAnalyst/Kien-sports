@@ -503,34 +503,12 @@ button.bg-white.text-kien-black:hover:not(:disabled) {
 
 
 /* Homepage composition matching the approved KIEN black-and-champagne storefront concept. */
-.kien-home-hero {
-  background-color: #080808;
-}
-.kien-home-hero h1 {
-  text-wrap: balance;
-}
 .kien-world-panel {
   border: 1px solid rgba(255,255,255,.09);
 }
 .kien-world-panel:focus-visible {
   outline: 2px solid #c6ae7a;
   outline-offset: 4px;
-}
-.kien-home-hero .kien-button-primary,
-.kien-home-hero .kien-button-secondary {
-  min-height: 46px;
-}
-.kien-home-hero .kien-button-primary {
-  color: #101010 !important;
-}
-.kien-home-hero .kien-button-secondary {
-  color: #f5f5f5 !important;
-}
-.kien-home-hero .kien-button-secondary:hover {
-  color: #f5f5f5 !important;
-}
-.kien-home-hero .kien-button-primary:hover {
-  color: #101010 !important;
 }
 
 /* Product tiles in the homepage New Arrivals edit. */
@@ -564,12 +542,6 @@ button.bg-white.text-kien-black:hover:not(:disabled) {
   color: #f5f5f5;
 }
 @media (max-width: 639px) {
-  .kien-home-hero {
-    min-height: 470px;
-  }
-  .kien-home-hero > div.kien-container {
-    min-height: 470px;
-  }
   .kien-world-panel {
     min-height: 230px;
   }
@@ -602,20 +574,15 @@ button, a {
   width: 100%;
   margin-inline: auto;
 }
-.kien-home-hero img,
 .kien-world-panel img,
 .product-detail-page img {
   display: block;
   max-width: 100%;
 }
-.kien-home-hero,
 .kien-world-panel,
 .product-detail-page,
 .checkout-page {
   min-width: 0;
-}
-.kien-home-hero h1 {
-  max-width: 12ch;
 }
 .kien-home-products,
 .product-detail-page .grid,
@@ -638,12 +605,6 @@ input, select, textarea {
     padding-left: 2rem;
     padding-right: 2rem;
   }
-  .kien-home-hero > .kien-container {
-    min-height: 500px;
-  }
-  .kien-home-hero h1 {
-    font-size: clamp(3.4rem, 6vw, 5.2rem);
-  }
   .kien-world-panel h2 {
     font-size: clamp(2rem, 3.2vw, 3rem);
   }
@@ -654,18 +615,6 @@ input, select, textarea {
   .kien-container {
     padding-left: clamp(1rem, 4vw, 2rem);
     padding-right: clamp(1rem, 4vw, 2rem);
-  }
-  .kien-home-hero {
-    min-height: 490px;
-  }
-  .kien-home-hero > .kien-container {
-    min-height: 490px;
-  }
-  .kien-home-hero > div:first-child {
-    width: 100%;
-  }
-  .kien-home-hero > div:nth-child(2) {
-    background: linear-gradient(90deg, rgba(0,0,0,.94) 0%, rgba(0,0,0,.72) 48%, rgba(0,0,0,.25) 100%);
   }
   .kien-world-panel {
     aspect-ratio: 16 / 7;
@@ -688,50 +637,6 @@ input, select, textarea {
   .kien-section {
     padding-top: 3.5rem;
     padding-bottom: 3.5rem;
-  }
-  .kien-home-hero {
-    min-height: 540px;
-  }
-  .kien-home-hero > .kien-container {
-    min-height: 540px;
-    align-items: flex-end;
-    padding-top: 12rem;
-    padding-bottom: 2.25rem;
-  }
-  .kien-home-hero > div:first-child {
-    height: 100%;
-  }
-  .kien-home-hero > div:first-child img {
-    height: 100%;
-    object-position: 58% center;
-  }
-  .kien-home-hero > div:nth-child(2) {
-    background: linear-gradient(0deg, rgba(0,0,0,.98) 0%, rgba(0,0,0,.86) 42%, rgba(0,0,0,.25) 100%);
-  }
-  .kien-home-hero h1 {
-    max-width: 10ch;
-    font-size: clamp(3.2rem, 12vw, 5rem);
-    line-height: .9;
-  }
-  .kien-home-hero p {
-    max-width: 30rem;
-  }
-  .kien-home-hero .mt-8 {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: .65rem;
-  }
-  .kien-home-hero .mt-8 a {
-    min-width: 0;
-    padding-inline: .75rem;
-    font-size: .65rem;
-  }
-  .kien-home-hero .mt-12 {
-    margin-top: 1.5rem;
-    column-gap: 1rem;
-  }
-  .kien-home-hero .absolute.bottom-6 {
-    display: none;
   }
   .kien-world-panel {
     min-height: 260px;
@@ -808,22 +713,6 @@ input, select, textarea {
 
 /* Narrow phones: prevent hero CTAs, product cards and checkout controls clipping. */
 @media (max-width: 420px) {
-  .kien-home-hero {
-    min-height: 520px;
-  }
-  .kien-home-hero > .kien-container {
-    min-height: 520px;
-  }
-  .kien-home-hero h1 {
-    font-size: clamp(2.85rem, 11.5vw, 3.5rem);
-  }
-  .kien-home-hero .mt-8 a {
-    letter-spacing: .035em;
-  }
-  .kien-home-hero .mt-12 {
-    font-size: 8px;
-    letter-spacing: .12em;
-  }
   .kien-home-products {
     column-gap: .6rem;
   }
@@ -853,147 +742,57 @@ input, select, textarea {
 }
 
 
-/* Hero carousel: preserve both campaign slides in the same responsive frame. */
-.kien-hero-slide {
-  visibility: hidden;
-  opacity: 0;
-  pointer-events: none;
-}
-.kien-hero-slide.is-active {
-  visibility: visible;
-  opacity: 1;
-  pointer-events: auto;
-  z-index: 1;
-}
-.kien-hero-slide.is-inactive {
-  z-index: 0;
-}
-.kien-hero-control {
-  display: inline-flex;
-  width: 36px;
-  height: 36px;
-  align-items: center;
-  justify-content: center;
-  border: 1px solid rgba(255,255,255,.38);
-  border-radius: 9999px;
-  color: #fff;
-  background: rgba(0,0,0,.28);
-  transition: background .2s ease, border-color .2s ease, color .2s ease;
-}
-.kien-hero-control:hover,
-.kien-hero-control:focus-visible {
-  border-color: #c6ae7a;
-  background: #c6ae7a;
-  color: #101010;
-  outline: none;
-}
-.kien-hero-carousel > div:first-child {
-  min-height: 500px;
-}
-.kien-backpack-hero img {
-  object-position: center;
-}
-@media (max-width: 767px) {
-  .kien-backpack-hero img {
-    object-position: 64% center;
-  }
-  .kien-backpack-hero > .kien-container {
-    align-items: flex-end;
-    min-height: 540px;
-    padding-top: 8rem;
-    padding-bottom: 4.25rem;
-  }
-  .kien-backpack-hero > div:nth-child(2) {
-    background: linear-gradient(0deg, rgba(0,0,0,.98) 0%, rgba(0,0,0,.88) 54%, rgba(0,0,0,.25) 100%);
-  }
-  .kien-backpack-hero ul {
-    grid-template-columns: minmax(0,1fr);
-    gap: .55rem;
-  }
-  .kien-backpack-hero ul li {
-    padding-left: .6rem;
-  }
-  .kien-backpack-hero ul li p:last-child {
-    display: none;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .kien-hero-slide,
-  .kien-hero-control,
-  .kien-hero-slide * {
-    transition-duration: .01ms !important;
-    animation-duration: .01ms !important;
-    animation-iteration-count: 1 !important;
-    scroll-behavior: auto !important;
-  }
-}
-
-
-/* Tracksuit hero uses the same full-bleed image and live HTML copy as the backpack slide. */
-.kien-tracksuit-hero {
-  background: #101216;
-}
-.kien-tracksuit-hero img {
-  object-fit: cover;
-  object-position: 68% center;
-}
-@media (max-width: 767px) {
-  .kien-tracksuit-hero img {
-    object-position: 72% center;
-  }
-  .kien-tracksuit-hero > .kien-container {
-    align-items: flex-end;
-    min-height: 540px;
-    padding-top: 8rem;
-    padding-bottom: 4.25rem;
-  }
-  .kien-tracksuit-hero ul {
-    grid-template-columns: minmax(0, 1fr);
-    gap: .55rem;
-  }
-  .kien-tracksuit-hero ul li {
-    padding-left: .6rem;
-  }
-  .kien-tracksuit-hero ul li p:last-child {
-    display: none;
-  }
-}
-
-/* Responsive hero carousel layout. All three slides share one stage and one grid. */
+/* --------------------------------------------------------------------------
+   KIEN homepage hero carousel
+   One layout system for all three slides. Breakpoints are viewport-based.
+   -------------------------------------------------------------------------- */
 .kien-hero-carousel {
+  position: relative;
+  isolation: isolate;
   width: 100%;
   overflow: hidden;
-  isolation: isolate;
+  background: #080808;
+  color: #fff;
 }
+
+/* A deliberately generous stage prevents product copy from being clipped on
+   full-size desktop viewports. The header is outside this component. */
 .kien-hero-stage {
-  min-height: clamp(560px, 42vw, 680px);
+  position: relative;
   width: 100%;
+  min-height: clamp(680px, calc(100svh - 245px), 790px);
+  background: #080808;
 }
+
 .kien-hero-slide {
   position: absolute;
   inset: 0;
   display: flex;
-  min-height: inherit;
+  min-height: 100%;
+  overflow: hidden;
   visibility: hidden;
   opacity: 0;
   pointer-events: none;
-  transition: opacity .65s ease, visibility .65s ease;
-  overflow: hidden;
+  transition: opacity .55s ease, visibility .55s ease;
 }
+
 .kien-hero-slide.is-active {
-  position: absolute;
   z-index: 2;
   visibility: visible;
   opacity: 1;
   pointer-events: auto;
 }
+
 .kien-hero-slide.is-inactive { z-index: 1; }
+
 .kien-hero-media {
   position: absolute;
   inset: 0;
+  z-index: 0;
   overflow: hidden;
   background: #111318;
 }
+
 .kien-hero-media img,
 .kien-hero-media picture,
 .kien-hero-media picture img {
@@ -1003,6 +802,20 @@ input, select, textarea {
   object-fit: cover;
   object-position: center;
 }
+
+/* Campaign-specific crops. Keep the athlete/product on the right and the
+   left third dark enough for live HTML copy. */
+.kien-hero-slide--brand .kien-hero-media img,
+.kien-hero-slide--brand .kien-hero-media picture img {
+  object-position: center 52%;
+}
+.kien-hero-slide--backpack .kien-hero-media img {
+  object-position: 62% center;
+}
+.kien-hero-slide--tracksuit .kien-hero-media img {
+  object-position: 68% center;
+}
+
 .kien-hero-shade {
   position: absolute;
   inset: 0;
@@ -1010,23 +823,31 @@ input, select, textarea {
   pointer-events: none;
 }
 .kien-hero-shade--brand {
-  background: linear-gradient(90deg, rgba(0,0,0,.98) 0%, rgba(0,0,0,.87) 34%, rgba(0,0,0,.42) 62%, rgba(0,0,0,.06) 100%), linear-gradient(0deg, rgba(0,0,0,.45), transparent 45%);
+  background:
+    linear-gradient(90deg, rgba(0,0,0,.98) 0%, rgba(0,0,0,.88) 31%, rgba(0,0,0,.48) 56%, rgba(0,0,0,.08) 100%),
+    linear-gradient(0deg, rgba(0,0,0,.42), transparent 42%);
 }
 .kien-hero-shade--product {
-  background: linear-gradient(90deg, rgba(0,0,0,.96) 0%, rgba(0,0,0,.86) 36%, rgba(0,0,0,.48) 58%, rgba(0,0,0,.08) 100%), linear-gradient(0deg, rgba(0,0,0,.38), transparent 45%);
+  background:
+    linear-gradient(90deg, rgba(0,0,0,.98) 0%, rgba(0,0,0,.91) 34%, rgba(0,0,0,.62) 53%, rgba(0,0,0,.12) 100%),
+    linear-gradient(0deg, rgba(0,0,0,.42), transparent 42%);
 }
+
 .kien-hero-copy {
   position: relative;
   z-index: 3;
   display: flex;
   align-items: center;
   width: 100%;
-  min-height: inherit;
-  padding-top: 3.5rem;
-  padding-bottom: 5rem;
+  min-height: 100%;
+  padding-top: 4rem;
+  padding-bottom: 6.5rem;
 }
 .kien-hero-copy-inner {
-  width: min(52%, 650px);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: min(51%, 700px);
   min-width: 0;
 }
 .kien-hero-eyebrow {
@@ -1039,29 +860,29 @@ input, select, textarea {
   text-transform: uppercase;
 }
 .kien-hero-title {
+  max-width: 100%;
   margin: 0;
-  max-width: 12ch;
   color: #fff;
-  font-size: clamp(2.75rem, 5.2vw, 5.25rem);
+  font-size: clamp(2.8rem, 4.55vw, 5rem);
   font-weight: 900;
   letter-spacing: -.045em;
   line-height: .94;
   text-transform: uppercase;
   text-wrap: balance;
-  overflow-wrap: anywhere;
+  overflow-wrap: normal;
 }
 .kien-hero-description {
   max-width: 32rem;
-  margin: 1.35rem 0 0;
-  color: rgba(255,255,255,.76);
-  font-size: clamp(.9rem, 1.2vw, 1rem);
-  line-height: 1.65;
+  margin: 1.25rem 0 0;
+  color: rgba(255,255,255,.78);
+  font-size: clamp(.9rem, 1.1vw, 1rem);
+  line-height: 1.6;
 }
 .kien-hero-actions {
   display: flex;
   flex-wrap: wrap;
   gap: .75rem;
-  margin-top: 1.8rem;
+  margin-top: 1.65rem;
 }
 .kien-hero-actions a,
 .kien-hero-cta {
@@ -1071,28 +892,34 @@ input, select, textarea {
   justify-content: center;
   gap: .7rem;
   padding: .85rem 1.5rem;
+  color: #101010;
   font-size: .72rem;
-  font-weight: 700;
+  font-weight: 750;
   letter-spacing: .08em;
+  text-align: center;
   text-transform: uppercase;
+  white-space: nowrap;
 }
 .kien-hero-values {
   display: flex;
   flex-wrap: wrap;
   gap: .75rem 1.5rem;
-  margin-top: 2.4rem;
-  color: rgba(255,255,255,.68);
+  margin-top: 2rem;
+  color: rgba(255,255,255,.72);
   font-size: .58rem;
   font-weight: 700;
   letter-spacing: .16em;
   text-transform: uppercase;
 }
+
+/* The two product campaigns share the same feature grid and CTA rhythm. */
 .kien-hero-features {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: .9rem 1rem;
-  max-width: 610px;
-  margin: 1.5rem 0 0;
+  gap: .8rem 1.15rem;
+  width: 100%;
+  max-width: 660px;
+  margin: 1.35rem 0 0;
   padding: 0;
   list-style: none;
 }
@@ -1104,21 +931,22 @@ input, select, textarea {
 .kien-hero-feature-title {
   margin: 0;
   color: #fff;
-  font-size: clamp(.76rem, 1vw, .9rem);
+  font-size: clamp(.76rem, .92vw, .9rem);
   font-weight: 750;
   line-height: 1.35;
 }
 .kien-hero-feature-description {
-  margin: .3rem 0 0;
-  color: rgba(255,255,255,.7);
-  font-size: clamp(.68rem, .85vw, .78rem);
-  line-height: 1.45;
+  margin: .28rem 0 0;
+  color: rgba(255,255,255,.72);
+  font-size: clamp(.67rem, .78vw, .77rem);
+  line-height: 1.42;
 }
-.kien-hero-cta { margin-top: 1.55rem; }
+.kien-hero-cta { margin-top: 1.4rem; }
+
 .kien-hero-controls {
   position: absolute;
   right: clamp(1rem, 3vw, 2.5rem);
-  bottom: 1.6rem;
+  bottom: 1.45rem;
   z-index: 10;
   display: flex;
   align-items: center;
@@ -1132,7 +960,7 @@ input, select, textarea {
   letter-spacing: .14em;
   white-space: nowrap;
 }
-.kien-hero-count span { color: rgba(255,255,255,.45); }
+.kien-hero-count span { color: rgba(255,255,255,.48); }
 .kien-hero-control {
   display: inline-flex;
   width: 40px;
@@ -1140,10 +968,10 @@ input, select, textarea {
   flex: 0 0 40px;
   align-items: center;
   justify-content: center;
-  border: 1px solid rgba(255,255,255,.4);
+  border: 1px solid rgba(255,255,255,.42);
   border-radius: 50%;
   color: #fff;
-  background: rgba(0,0,0,.35);
+  background: rgba(0,0,0,.4);
   transition: background .2s ease, border-color .2s ease, color .2s ease;
 }
 .kien-hero-control:hover,
@@ -1177,62 +1005,87 @@ input, select, textarea {
 }
 .kien-hero-progress button span.is-current { width: 100%; }
 
-@media (min-width: 768px) and (max-width: 1100px) {
-  .kien-hero-stage { min-height: 620px; }
-  .kien-hero-copy-inner { width: min(60%, 590px); }
-  .kien-hero-title { font-size: clamp(2.8rem, 5.6vw, 4.3rem); }
-  .kien-hero-features { gap: .75rem; }
+/* Short desktop/laptop viewports: keep all copy inside the stage by reducing
+   type and spacing before reducing the stage height. */
+@media (min-width: 768px) and (max-height: 850px) {
+  .kien-hero-stage { min-height: 680px; }
+  .kien-hero-copy { padding-top: 2.5rem; padding-bottom: 6rem; }
+  .kien-hero-title { font-size: clamp(2.65rem, 4vw, 4.25rem); }
+  .kien-hero-features { gap: .6rem .9rem; margin-top: 1rem; }
+  .kien-hero-feature-description { line-height: 1.32; }
+  .kien-hero-cta { margin-top: 1.05rem; }
 }
 
+/* Tablet: slightly narrower copy column, maintain readable feature columns. */
+@media (min-width: 768px) and (max-width: 1100px) {
+  .kien-hero-stage { min-height: 700px; }
+  .kien-hero-copy-inner { width: min(58%, 590px); }
+  .kien-hero-title { font-size: clamp(2.55rem, 5vw, 3.8rem); }
+  .kien-hero-features { gap: .7rem .8rem; }
+  .kien-hero-feature-description { font-size: .68rem; }
+  .kien-hero-slide--backpack .kien-hero-media img { object-position: 67% center; }
+  .kien-hero-slide--tracksuit .kien-hero-media img { object-position: 72% center; }
+}
+
+/* Mobile: image occupies the upper portion, content sits in its own dark
+   lower panel. This avoids desktop copy being clipped beneath the fixed nav. */
 @media (max-width: 767px) {
-  .kien-hero-stage { min-height: 760px; }
-  .kien-hero-slide { min-height: 760px; }
-  .kien-hero-media { height: 54%; bottom: auto; }
+  .kien-hero-stage { min-height: 900px; }
+  .kien-hero-slide { display: block; min-height: 900px; }
+  .kien-hero-media { height: 48%; inset: 0 0 auto; }
   .kien-hero-media img,
   .kien-hero-media picture,
-  .kien-hero-media picture img { object-position: center 34%; }
+  .kien-hero-media picture img { object-position: center 30%; }
+  .kien-hero-slide--brand .kien-hero-media img { object-position: 58% center; }
+  .kien-hero-slide--backpack .kien-hero-media img { object-position: 66% 28%; }
+  .kien-hero-slide--tracksuit .kien-hero-media img { object-position: 70% 22%; }
   .kien-hero-shade--brand,
   .kien-hero-shade--product {
-    background: linear-gradient(180deg, rgba(0,0,0,.02) 0%, rgba(0,0,0,.12) 27%, rgba(8,8,8,.86) 47%, #080808 59%, #080808 100%);
+    background: linear-gradient(180deg, rgba(8,8,8,.02) 0%, rgba(8,8,8,.08) 25%, rgba(8,8,8,.72) 43%, #080808 51%, #080808 100%);
   }
   .kien-hero-copy {
+    position: absolute;
+    inset: 0;
     align-items: flex-end;
-    padding-top: 20rem;
-    padding-bottom: 5.4rem;
+    min-height: 0;
+    padding: 0 0 5.6rem;
   }
-  .kien-hero-copy-inner { width: 100%; }
+  .kien-hero-copy-inner {
+    width: 100%;
+    padding: 0 1.1rem;
+  }
   .kien-hero-eyebrow { margin-bottom: .65rem; font-size: .58rem; letter-spacing: .2em; }
   .kien-hero-title {
     max-width: 14ch;
-    font-size: clamp(2.15rem, 8.8vw, 3.65rem);
+    font-size: clamp(2.15rem, 8.5vw, 3.25rem);
     line-height: .96;
     letter-spacing: -.04em;
   }
-  .kien-hero-description { margin-top: .8rem; font-size: .82rem; line-height: 1.5; }
-  .kien-hero-actions { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: .55rem; margin-top: 1.1rem; }
-  .kien-hero-actions a { min-width: 0; min-height: 46px; padding: .7rem .45rem; font-size: .61rem; letter-spacing: .035em; }
-  .kien-hero-values { gap: .55rem .9rem; margin-top: 1.1rem; font-size: .48rem; letter-spacing: .1em; }
-  .kien-hero-features { grid-template-columns: repeat(2, minmax(0,1fr)); gap: .65rem .75rem; margin-top: .95rem; }
-  .kien-hero-features li { padding-left: .55rem; }
-  .kien-hero-feature-title { font-size: .7rem; line-height: 1.25; }
-  .kien-hero-feature-description { margin-top: .2rem; font-size: .62rem; line-height: 1.3; }
-  .kien-hero-cta { min-height: 44px; margin-top: 1rem; padding: .7rem 1.1rem; font-size: .65rem; }
-  .kien-hero-controls { right: 1rem; bottom: 1.25rem; gap: .35rem; }
+  .kien-hero-description { margin-top: .75rem; font-size: .82rem; line-height: 1.45; }
+  .kien-hero-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .55rem; margin-top: 1rem; }
+  .kien-hero-actions a { min-width: 0; min-height: 46px; padding: .7rem .4rem; font-size: .61rem; letter-spacing: .025em; }
+  .kien-hero-values { gap: .5rem .85rem; margin-top: 1rem; font-size: .48rem; letter-spacing: .09em; }
+  .kien-hero-features { grid-template-columns: minmax(0, 1fr); gap: .52rem; margin-top: .9rem; }
+  .kien-hero-features li { padding-left: .6rem; }
+  .kien-hero-feature-title { font-size: .72rem; line-height: 1.25; }
+  .kien-hero-feature-description { margin-top: .12rem; font-size: .63rem; line-height: 1.3; }
+  .kien-hero-cta { min-height: 46px; margin-top: .95rem; padding: .7rem 1.15rem; font-size: .65rem; }
+  .kien-hero-controls { right: .85rem; bottom: 1rem; gap: .32rem; }
   .kien-hero-control { width: 34px; height: 34px; flex-basis: 34px; }
   .kien-hero-count { font-size: .58rem; }
-  .kien-hero-progress { right: .75rem; left: .75rem; }
+  .kien-hero-progress { right: .65rem; left: .65rem; }
   .kien-hero-progress button { height: 4px; }
 }
 
 @media (max-width: 390px) {
   .kien-hero-stage,
-  .kien-hero-slide { min-height: 790px; }
-  .kien-hero-copy { padding-top: 19rem; padding-bottom: 5.25rem; }
-  .kien-hero-title { font-size: clamp(2rem, 8.5vw, 2.8rem); }
-  .kien-hero-features { gap: .55rem .6rem; }
-  .kien-hero-feature-title { font-size: .66rem; }
-  .kien-hero-feature-description { font-size: .58rem; }
-  .kien-hero-values { font-size: .44rem; }
+  .kien-hero-slide { min-height: 940px; }
+  .kien-hero-media { height: 43%; }
+  .kien-hero-copy-inner { padding-inline: 1rem; }
+  .kien-hero-title { font-size: clamp(2rem, 8.2vw, 2.65rem); }
+  .kien-hero-feature-title { font-size: .68rem; }
+  .kien-hero-feature-description { font-size: .6rem; }
+  .kien-hero-controls { bottom: .9rem; }
 }
 
 @media (prefers-reduced-motion: reduce) {
