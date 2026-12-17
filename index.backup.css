@@ -1,0 +1,945 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+  html { scroll-behavior: smooth; background: #080808; }
+  body { @apply font-sans; background: #080808; color: #f5f5f5; }
+  ::selection { background: #ffffff; color: #080808; }
+}
+
+@layer components {
+  .kien-container { @apply max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 xl:px-12; }
+  .kien-section { @apply py-16 md:py-24 lg:py-28; }
+  .kien-heading { @apply font-bold uppercase tracking-tight; }
+  .kien-btn-primary { @apply inline-flex items-center justify-center px-7 py-3.5 bg-white text-black text-sm font-semibold uppercase tracking-wider hover:bg-neutral-200 transition-colors duration-300; }
+  .kien-btn-secondary { @apply inline-flex items-center justify-center px-7 py-3.5 border border-white text-white text-sm font-semibold uppercase tracking-wider hover:bg-white hover:text-black transition-colors duration-300; }
+  .kien-btn-white { @apply inline-flex items-center justify-center px-7 py-3.5 bg-white text-black text-sm font-semibold uppercase tracking-wider hover:bg-neutral-200 transition-colors duration-300; }
+  .kien-btn-royal { @apply inline-flex items-center justify-center px-7 py-3.5 bg-white text-black text-sm font-semibold uppercase tracking-wider hover:bg-neutral-200 transition-colors duration-300; }
+  .kien-btn-outline-light { @apply inline-flex items-center justify-center px-7 py-3.5 border border-white/50 text-white text-sm font-semibold uppercase tracking-wider hover:bg-white hover:text-black transition-colors duration-300; }
+  .kien-btn-aqua { @apply inline-flex items-center justify-center px-7 py-3.5 bg-neutral-800 text-white text-sm font-semibold uppercase tracking-wider hover:bg-white hover:text-black transition-colors duration-300; }
+}
+
+/* Monochrome dark storefront surfaces and readable foregrounds. */
+@layer utilities {
+  .text-balance { text-wrap: balance; }
+  .kien-safe-bottom { padding-bottom: env(safe-area-inset-bottom, 0px); }
+  .bg-white, .bg-white\/95, .bg-kien-white, .bg-kien-off-white { background-color: #080808 !important; }
+  .bg-kien-stone, .bg-kien-aqua-soft, .bg-kien-light-grey { background-color: #151515 !important; }
+  .bg-kien-night, .bg-kien-panel { background-color: #080808 !important; }
+  .text-kien-black { color: #f5f5f5 !important; }
+  .text-kien-dark { color: #d4d4d4 !important; }
+  .text-kien-grey, .text-kien-mist { color: #a3a3a3 !important; }
+  .border-kien-light-grey { border-color: #333333 !important; }
+  .border-kien-black { border-color: #f5f5f5 !important; }
+  .bg-kien-black { background-color: #080808 !important; }
+  .bg-kien-graphite { background-color: #171717 !important; }
+  .text-kien-royal { color: #ffffff !important; }
+  .bg-kien-royal, .bg-kien-aqua-dark { background-color: #ffffff !important; color: #080808 !important; }
+}
+
+:focus-visible { outline: 2px solid #ffffff; outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
+@page { size: A4; margin: 12mm; }
+@media print {
+  html, body, #root { width: 100% !important; min-height: 0 !important; margin: 0 !important; padding: 0 !important; background: #fff !important; color: #000 !important; }
+  body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body * { visibility: hidden !important; }
+  .packing-slip-print, .packing-slip-print * { visibility: visible !important; }
+  .packing-slip-print { display: block !important; position: absolute !important; top: 0 !important; left: 0 !important; width: 100% !important; margin: 0 !important; padding: 0 !important; background: #fff !important; color: #000 !important; font-size: 11pt !important; }
+  .packing-slip-print table { width: 100%; border-collapse: collapse; }
+  .packing-slip-print th, .packing-slip-print td { padding: 8px; border-bottom: 1px solid #ddd; text-align: left; }
+  .packing-slip-print tr { break-inside: avoid; }
+}
+
+
+/* Product detail and checkout finishing pass */
+.product-detail-page {
+  background: #080808;
+  color: #f5f5f5;
+}
+.product-detail-page .text-kien-grey { color: #a3a3a3 !important; }
+.product-detail-page .bg-kien-stone { background: #141414 !important; }
+.product-detail-page .border-kien-light-grey { border-color: #303030 !important; }
+.product-detail-page .bg-white\/90,
+.product-detail-page .bg-white\/95 { background: rgba(20,20,20,.94) !important; color: #f5f5f5 !important; }
+.product-detail-page button.bg-kien-black,
+.product-detail-page .kien-btn-primary {
+  background: #f5f5f5 !important;
+  color: #080808 !important;
+}
+.product-detail-page button.bg-kien-black:hover,
+.product-detail-page .kien-btn-primary:hover { background: #d4d4d4 !important; }
+.product-detail-page button.border-kien-black {
+  border-color: #f5f5f5 !important;
+}
+.product-detail-page .border-t,
+.product-detail-page .divide-y > * { border-color: #303030 !important; }
+.product-detail-page input,
+.product-detail-page textarea {
+  background: #111111;
+  color: #f5f5f5;
+  border-color: #383838;
+}
+.product-detail-page input::placeholder,
+.product-detail-page textarea::placeholder { color: #777777; }
+.product-detail-page .bg-kien-black.text-white {
+  background: #f5f5f5 !important;
+  color: #080808 !important;
+}
+.checkout-page {
+  background: #080808 !important;
+  color: #f5f5f5;
+}
+.checkout-page .bg-white {
+  background: #111111 !important;
+  color: #f5f5f5 !important;
+  border: 1px solid #292929;
+}
+.checkout-page .bg-kien-stone { background: #151515 !important; }
+.checkout-page .text-kien-grey { color: #a3a3a3 !important; }
+.checkout-page .border-kien-light-grey { border-color: #333333 !important; }
+.checkout-page .border-kien-black { border-color: #f5f5f5 !important; }
+.checkout-page input:not([type="radio"]),
+.checkout-page textarea,
+.checkout-page select {
+  background: #0b0b0b !important;
+  color: #f5f5f5 !important;
+  border: 1px solid #383838 !important;
+  border-radius: 0;
+  min-height: 46px;
+}
+.checkout-page input:not([type="radio"]):focus,
+.checkout-page textarea:focus,
+.checkout-page select:focus {
+  border-color: #f5f5f5 !important;
+  outline: 2px solid rgba(255,255,255,.14);
+  outline-offset: 1px;
+}
+.checkout-page input::placeholder { color: #777777; }
+.checkout-page label { color: #d4d4d4; }
+.checkout-page button.bg-kien-black,
+.checkout-page button[class*="bg-kien-black"] {
+  background: #f5f5f5 !important;
+  color: #080808 !important;
+}
+.checkout-page button.bg-kien-black:hover { background: #d4d4d4 !important; }
+.checkout-page .bg-white .text-kien-black { color: #f5f5f5 !important; }
+.checkout-page .text-emerald-700 { color: #6ee7b7 !important; }
+.checkout-page .text-red-600 { color: #fca5a5 !important; }
+.checkout-page .bg-kien-stone\/60 { background: #191919 !important; }
+.checkout-page .rounded { border-radius: 2px; }
+.checkout-page .shadow,
+.checkout-page .shadow-lg { box-shadow: 0 18px 55px rgba(0,0,0,.28); }
+@media (max-width: 767px) {
+  .product-detail-page .sticky { position: static; }
+  .checkout-page .sticky { position: static; }
+  .checkout-page .kien-container { padding-left: 16px; padding-right: 16px; }
+}
+
+
+/* KIEN premium accent: champagne gold against the black storefront. */
+:root {
+  --kien-accent: #c6ae7a;
+  --kien-accent-hover: #d7c394;
+  --kien-accent-border: #c6ae7a;
+}
+.kien-button-primary,
+.kien-button-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  min-height: 48px;
+  border-radius: 2px;
+  font-weight: 650;
+  letter-spacing: .075em;
+  text-transform: uppercase;
+  transition: background-color .2s ease, border-color .2s ease, color .2s ease, transform .2s ease;
+}
+.kien-button-primary {
+  background: var(--kien-accent) !important;
+  color: #ffffff !important;
+  border: 1px solid var(--kien-accent) !important;
+}
+.kien-button-primary:hover:not(:disabled) {
+  background: var(--kien-accent-hover) !important;
+  border-color: var(--kien-accent-hover) !important;
+}
+.kien-button-secondary {
+  background: transparent !important;
+  color: #f5f5f5 !important;
+  border: 1px solid var(--kien-accent-border) !important;
+}
+.kien-button-secondary:hover:not(:disabled) {
+  background: rgba(198,174,122,.14) !important;
+  border-color: var(--kien-accent) !important;
+  color: #ffffff !important;
+}
+.kien-button-primary:focus-visible,
+.kien-button-secondary:focus-visible {
+  outline: 2px solid #e2d2a8;
+  outline-offset: 3px;
+}
+.kien-button-primary:disabled,
+.kien-button-secondary:disabled {
+  opacity: .48;
+  cursor: not-allowed;
+}
+
+/* Product detail: consistent two-column baseline and aligned purchase controls. */
+.product-detail-page > .kien-container:first-child {
+  padding-top: 1.1rem;
+  padding-bottom: 1.1rem;
+}
+.product-detail-page section > .grid {
+  align-items: start;
+  grid-template-columns: minmax(0, 1.04fr) minmax(0, .96fr);
+  column-gap: clamp(2rem, 4vw, 4.5rem);
+}
+.product-detail-page section > .grid > div:first-child,
+.product-detail-page section > .grid > div:last-child {
+  min-width: 0;
+}
+.product-detail-page section > .grid > div:first-child .sticky {
+  top: 6.5rem;
+}
+.product-detail-page section > .grid > div:last-child {
+  width: 100%;
+  max-width: 620px;
+}
+.product-detail-page h1 {
+  line-height: 1.12;
+  text-wrap: balance;
+}
+.product-detail-page .mt-4.flex.items-center.gap-3 {
+  align-items: baseline;
+  flex-wrap: wrap;
+  row-gap: .25rem;
+}
+.product-detail-page .mt-8.grid.grid-cols-3 {
+  align-items: stretch;
+}
+.product-detail-page .mt-8.grid.grid-cols-3 > div {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: .15rem;
+}
+.product-detail-page .mt-8.grid.grid-cols-3 p {
+  line-height: 1.4;
+  text-align: center;
+}
+.product-detail-page .mt-8.space-y-3 > button {
+  min-height: 52px;
+}
+.product-detail-page .grid.grid-cols-5 {
+  align-items: stretch;
+}
+.product-detail-page .grid.grid-cols-5 > button {
+  min-width: 0;
+}
+.product-detail-page .mt-5.space-y-2 > div {
+  align-items: center;
+}
+.product-detail-page .mt-5.space-y-2 > div > div {
+  min-width: 0;
+}
+.product-detail-page .mt-10.divide-y > div > button {
+  min-height: 60px;
+}
+.product-detail-page .product-detail-page button.border-kien-black {
+  border-color: var(--kien-accent) !important;
+}
+
+/* Checkout: balanced form/summary columns, matching card edges and stable rows. */
+.checkout-page > .kien-container > .grid {
+  align-items: start;
+  grid-template-columns: minmax(0, 1.12fr) minmax(340px, .88fr);
+  column-gap: clamp(1.5rem, 3vw, 3rem);
+}
+.checkout-page > .kien-container > .grid > div {
+  min-width: 0;
+}
+.checkout-page > .kien-container > .grid > div:first-child > .bg-white,
+.checkout-page > .kien-container > .grid > div:last-child > .bg-white {
+  height: fit-content;
+  border: 1px solid #2d2d2d;
+  border-radius: 2px;
+}
+.checkout-page > .kien-container > .grid > div:last-child > .bg-white {
+  position: sticky;
+  top: 6.5rem;
+}
+.checkout-page .flex.items-center.gap-4.mb-8 {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  width: 100%;
+  gap: .25rem;
+}
+.checkout-page .flex.items-center.gap-4.mb-8 > div {
+  display: flex;
+  align-items: center;
+  flex: 0 0 auto;
+  min-width: 0;
+}
+.checkout-page .flex.items-center.gap-4.mb-8 .bg-kien-black {
+  background: var(--kien-accent) !important;
+  color: #ffffff !important;
+}
+.checkout-page .flex.items-center.gap-4.mb-8 .bg-kien-light-grey {
+  background: #303030 !important;
+}
+.checkout-page input:not([type="radio"]),
+.checkout-page textarea,
+.checkout-page select {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+}
+.checkout-page .grid.grid-cols-1.sm\\:grid-cols-2 {
+  align-items: start;
+}
+.checkout-page .space-y-4 > div {
+  min-width: 0;
+}
+.checkout-page .flex.gap-4.mt-6 > button {
+  min-height: 48px;
+}
+.checkout-page .flex.gap-4.mt-6 > button:first-child:not(:only-child) {
+  min-width: 108px;
+}
+.checkout-page .flex.gap-4.mt-6 > button:last-child {
+  flex: 1 1 auto;
+}
+.checkout-page .space-y-3 > label {
+  min-height: 60px;
+  display: flex;
+  align-items: center;
+  border-radius: 2px;
+}
+.checkout-page .space-y-3 > label:has(input:checked) {
+  border-color: var(--kien-accent) !important;
+  background: rgba(198,174,122,.10);
+}
+.checkout-page .space-y-3 > label:has(input:checked) > div:first-of-type {
+  border-color: var(--kien-accent) !important;
+  background: var(--kien-accent) !important;
+}
+.checkout-page .space-y-3 > label > span {
+  flex: 1;
+}
+.checkout-page .flex.gap-4:has(> div.w-16) {
+  align-items: flex-start;
+}
+.checkout-page .flex.gap-4:has(> div.w-16) > p:last-child {
+  flex: 0 0 auto;
+  white-space: nowrap;
+  text-align: right;
+}
+.checkout-page .flex.gap-2:has(#coupon-code) {
+  align-items: stretch;
+}
+.checkout-page .flex.gap-2:has(#coupon-code) input {
+  min-width: 0;
+}
+.checkout-page .flex.gap-2:has(#coupon-code) button {
+  flex: 0 0 auto;
+  min-width: 88px;
+}
+.checkout-page .flex.justify-between {
+  align-items: baseline;
+  gap: 1rem;
+}
+.checkout-page .flex.justify-between > :last-child {
+  text-align: right;
+  white-space: nowrap;
+}
+.checkout-page .bg-white .text-kien-grey {
+  line-height: 1.5;
+}
+.checkout-page [role="alert"] {
+  color: #fca5a5 !important;
+  background: rgba(127,29,29,.18) !important;
+  border-left: 2px solid #ef4444;
+}
+.checkout-page input[aria-invalid="true"] {
+  border-color: #ef4444 !important;
+}
+.checkout-page .text-xs.text-kien-black.bg-kien-stone {
+  color: #fca5a5 !important;
+  border-left: 2px solid #ef4444;
+}
+
+/* Tablet and mobile: stack columns and prevent narrow controls/overflow. */
+@media (max-width: 1023px) {
+  .product-detail-page section > .grid,
+  .checkout-page > .kien-container > .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .product-detail-page section > .grid > div:last-child {
+    max-width: none;
+  }
+  .checkout-page > .kien-container > .grid > div:last-child > .bg-white {
+    position: static;
+  }
+}
+@media (max-width: 639px) {
+  .product-detail-page .mt-8.grid.grid-cols-3 {
+    grid-template-columns: 1fr;
+    gap: .65rem;
+  }
+  .product-detail-page .mt-8.grid.grid-cols-3 > div {
+    flex-direction: row;
+    justify-content: flex-start;
+    text-align: left;
+    padding: .8rem 1rem;
+  }
+  .product-detail-page .mt-8.grid.grid-cols-3 p {
+    text-align: left;
+  }
+  .checkout-page .kien-container {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+  .checkout-page .bg-white.p-6 {
+    padding: 1.1rem;
+  }
+  .checkout-page .flex.gap-4.mt-6 {
+    gap: .65rem;
+  }
+  .checkout-page .flex.gap-4.mt-6 > button:first-child:not(:only-child) {
+    min-width: 84px;
+  }
+  .checkout-page .flex.gap-4:has(> div.w-16) {
+    gap: .65rem;
+  }
+  .checkout-page .flex.gap-4:has(> div.w-16) > p:last-child {
+    font-size: .8rem;
+  }
+}
+
+
+/* Homepage calls to action: make the premium accent visible on the dark theme. */
+.kien-home-cta-link {
+  color: #65c5bd !important;
+}
+.kien-home-cta-link:hover {
+  color: #ffffff !important;
+}
+
+
+/* Site-wide button system: champagne gold primary actions and gold outlined secondary actions. */
+:root {
+  --kien-accent: #c6ae7a;
+  --kien-accent-hover: #d7c394;
+  --kien-accent-border: #c6ae7a;
+}
+.kien-button-primary,
+.kien-btn-primary,
+.kien-btn-royal,
+.kien-btn-white,
+.kien-btn-aqua,
+button.bg-kien-black,
+button[class*="bg-kien-black"],
+button.bg-kien-royal,
+button.bg-white.text-kien-black,
+button[class*="bg-kien-royal"] {
+  background: #c6ae7a !important;
+  border: 1px solid #c6ae7a !important;
+  color: #101010 !important;
+}
+.kien-button-primary:hover:not(:disabled),
+.kien-btn-primary:hover,
+.kien-btn-royal:hover,
+.kien-btn-white:hover,
+.kien-btn-aqua:hover,
+button.bg-kien-black:hover:not(:disabled),
+button[class*="bg-kien-black"]:hover:not(:disabled),
+button.bg-kien-royal:hover:not(:disabled),
+button.bg-white.text-kien-black:hover:not(:disabled) {
+  background: #d7c394 !important;
+  border-color: #d7c394 !important;
+  color: #101010 !important;
+}
+.kien-button-secondary,
+.kien-btn-secondary,
+.kien-btn-outline-light {
+  background: transparent !important;
+  border: 1px solid #c6ae7a !important;
+  color: #c6ae7a !important;
+}
+.kien-button-secondary:hover:not(:disabled),
+.kien-btn-secondary:hover,
+.kien-btn-outline-light:hover {
+  background: rgba(198,174,122,.14) !important;
+  border-color: #d7c394 !important;
+  color: #f5f5f5 !important;
+}
+.kien-home-cta-link {
+  color: #c6ae7a !important;
+}
+.kien-home-cta-link:hover {
+  color: #f5f5f5 !important;
+}
+.kien-button-primary:focus-visible,
+.kien-button-secondary:focus-visible,
+.kien-btn-primary:focus-visible,
+.kien-btn-secondary:focus-visible,
+.kien-btn-royal:focus-visible,
+.kien-btn-white:focus-visible,
+.kien-btn-aqua:focus-visible,
+.kien-btn-outline-light:focus-visible {
+  outline: 2px solid #e2d2a8 !important;
+  outline-offset: 3px;
+}
+
+
+/* Homepage composition matching the approved KIEN black-and-champagne storefront concept. */
+.kien-home-hero {
+  background-color: #080808;
+}
+.kien-home-hero h1 {
+  text-wrap: balance;
+}
+.kien-world-panel {
+  border: 1px solid rgba(255,255,255,.09);
+}
+.kien-world-panel:focus-visible {
+  outline: 2px solid #c6ae7a;
+  outline-offset: 4px;
+}
+.kien-home-hero .kien-button-primary,
+.kien-home-hero .kien-button-secondary {
+  min-height: 46px;
+}
+.kien-home-hero .kien-button-primary {
+  color: #101010 !important;
+}
+.kien-home-hero .kien-button-secondary {
+  color: #f5f5f5 !important;
+}
+.kien-home-hero .kien-button-secondary:hover {
+  color: #f5f5f5 !important;
+}
+.kien-home-hero .kien-button-primary:hover {
+  color: #101010 !important;
+}
+
+/* Product tiles in the homepage New Arrivals edit. */
+.kien-home-products a.group > div:first-child {
+  background: #171717;
+  border: 1px solid rgba(255,255,255,.07);
+}
+.kien-home-products a.group > div:first-child > span:first-of-type {
+  background: #c6ae7a !important;
+  color: #101010 !important;
+}
+.kien-home-products a.group > div:first-child button {
+  background: #c6ae7a !important;
+  color: #101010 !important;
+  opacity: 1;
+  transform: translateY(0);
+}
+.kien-home-products a.group > div:first-child button:hover {
+  background: #d7c394 !important;
+}
+.kien-home-products a.group > div:nth-child(2) {
+  color: #f5f5f5;
+}
+.kien-home-products a.group > div:nth-child(2) h3 {
+  color: #f5f5f5 !important;
+}
+.kien-home-products a.group > div:nth-child(2) p {
+  color: #a3a3a3;
+}
+.kien-home-products a.group > div:nth-child(2) p.font-bold {
+  color: #f5f5f5;
+}
+@media (max-width: 639px) {
+  .kien-home-hero {
+    min-height: 470px;
+  }
+  .kien-home-hero > div.kien-container {
+    min-height: 470px;
+  }
+  .kien-world-panel {
+    min-height: 230px;
+  }
+}
+
+
+/* Cross-device responsive pass: Windows, macOS and mobile browsers.
+   Layout is driven by viewport width and input capability, not operating system. */
+html, body, #root {
+  width: 100%;
+  min-width: 320px;
+  min-height: 100%;
+}
+html, body {
+  overflow-x: clip;
+}
+img, video, canvas, svg {
+  max-width: 100%;
+}
+button, a, input, select, textarea {
+  -webkit-tap-highlight-color: transparent;
+}
+button, input, select, textarea {
+  font: inherit;
+}
+button, a {
+  touch-action: manipulation;
+}
+.kien-container {
+  width: 100%;
+  margin-inline: auto;
+}
+.kien-home-hero img,
+.kien-world-panel img,
+.product-detail-page img {
+  display: block;
+  max-width: 100%;
+}
+.kien-home-hero,
+.kien-world-panel,
+.product-detail-page,
+.checkout-page {
+  min-width: 0;
+}
+.kien-home-hero h1 {
+  max-width: 12ch;
+}
+.kien-home-products,
+.product-detail-page .grid,
+.checkout-page .grid {
+  min-width: 0;
+}
+.product-detail-page button,
+.checkout-page button,
+.kien-button-primary,
+.kien-button-secondary {
+  min-height: 44px;
+}
+input, select, textarea {
+  max-width: 100%;
+}
+
+/* Standard laptop and smaller desktop widths, including common Windows scaling. */
+@media (min-width: 1024px) and (max-width: 1279px) {
+  .kien-container {
+    padding-left: 2rem;
+    padding-right: 2rem;
+  }
+  .kien-home-hero > .kien-container {
+    min-height: 500px;
+  }
+  .kien-home-hero h1 {
+    font-size: clamp(3.4rem, 6vw, 5.2rem);
+  }
+  .kien-world-panel h2 {
+    font-size: clamp(2rem, 3.2vw, 3rem);
+  }
+}
+
+/* Tablet landscape and portrait. */
+@media (max-width: 1023px) {
+  .kien-container {
+    padding-left: clamp(1rem, 4vw, 2rem);
+    padding-right: clamp(1rem, 4vw, 2rem);
+  }
+  .kien-home-hero {
+    min-height: 490px;
+  }
+  .kien-home-hero > .kien-container {
+    min-height: 490px;
+  }
+  .kien-home-hero > div:first-child {
+    width: 100%;
+  }
+  .kien-home-hero > div:nth-child(2) {
+    background: linear-gradient(90deg, rgba(0,0,0,.94) 0%, rgba(0,0,0,.72) 48%, rgba(0,0,0,.25) 100%);
+  }
+  .kien-world-panel {
+    aspect-ratio: 16 / 7;
+  }
+  .product-detail-page section > .grid,
+  .checkout-page > .kien-container > .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .checkout-page > .kien-container > .grid > div:last-child > .bg-white {
+    position: static;
+  }
+}
+
+/* Mobile and small tablets. */
+@media (max-width: 767px) {
+  .kien-container {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+  .kien-section {
+    padding-top: 3.5rem;
+    padding-bottom: 3.5rem;
+  }
+  .kien-home-hero {
+    min-height: 540px;
+  }
+  .kien-home-hero > .kien-container {
+    min-height: 540px;
+    align-items: flex-end;
+    padding-top: 12rem;
+    padding-bottom: 2.25rem;
+  }
+  .kien-home-hero > div:first-child {
+    height: 100%;
+  }
+  .kien-home-hero > div:first-child img {
+    height: 100%;
+    object-position: 58% center;
+  }
+  .kien-home-hero > div:nth-child(2) {
+    background: linear-gradient(0deg, rgba(0,0,0,.98) 0%, rgba(0,0,0,.86) 42%, rgba(0,0,0,.25) 100%);
+  }
+  .kien-home-hero h1 {
+    max-width: 10ch;
+    font-size: clamp(3.2rem, 12vw, 5rem);
+    line-height: .9;
+  }
+  .kien-home-hero p {
+    max-width: 30rem;
+  }
+  .kien-home-hero .mt-8 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: .65rem;
+  }
+  .kien-home-hero .mt-8 a {
+    min-width: 0;
+    padding-inline: .75rem;
+    font-size: .65rem;
+  }
+  .kien-home-hero .mt-12 {
+    margin-top: 1.5rem;
+    column-gap: 1rem;
+  }
+  .kien-home-hero .absolute.bottom-6 {
+    display: none;
+  }
+  .kien-world-panel {
+    min-height: 260px;
+    aspect-ratio: 4 / 3;
+  }
+  .kien-world-panel > div:last-child {
+    max-width: 90%;
+    padding: 1.25rem;
+  }
+  .kien-world-panel h2 {
+    font-size: clamp(1.75rem, 7vw, 2.5rem);
+  }
+  .kien-world-panel p {
+    font-size: .8rem;
+  }
+  .kien-home-products {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: .75rem;
+    row-gap: 1.75rem;
+  }
+  .kien-home-products a.group > div:first-child button {
+    opacity: 1;
+    transform: none;
+  }
+  .product-detail-page section > .grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+  }
+  .product-detail-page section > .grid > div:first-child .sticky {
+    position: static;
+  }
+  .product-detail-page section > .grid > div:last-child {
+    max-width: none;
+  }
+  .checkout-page > .kien-container > .grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+  }
+  .checkout-page > .kien-container > .grid > div:last-child > .bg-white {
+    position: static;
+  }
+  .checkout-page .grid.grid-cols-2 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .checkout-page input,
+  .checkout-page select,
+  .checkout-page textarea {
+    min-height: 46px;
+    font-size: 16px;
+  }
+  .checkout-page .flex.justify-between {
+    gap: .75rem;
+  }
+  .checkout-page .flex.justify-between > :last-child {
+    white-space: normal;
+  }
+  .checkout-page .flex.gap-2:has(#coupon-code) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .checkout-page .flex.gap-2:has(#coupon-code) button {
+    min-width: 76px;
+    padding-inline: .75rem;
+  }
+  .checkout-page .bg-white.p-6 {
+    padding: 1rem;
+  }
+  .checkout-page .flex.items-center.gap-4.mb-8 {
+    overflow-x: auto;
+    padding-bottom: .5rem;
+    scrollbar-width: thin;
+  }
+}
+
+/* Narrow phones: prevent hero CTAs, product cards and checkout controls clipping. */
+@media (max-width: 420px) {
+  .kien-home-hero {
+    min-height: 520px;
+  }
+  .kien-home-hero > .kien-container {
+    min-height: 520px;
+  }
+  .kien-home-hero h1 {
+    font-size: clamp(2.85rem, 11.5vw, 3.5rem);
+  }
+  .kien-home-hero .mt-8 a {
+    letter-spacing: .035em;
+  }
+  .kien-home-hero .mt-12 {
+    font-size: 8px;
+    letter-spacing: .12em;
+  }
+  .kien-home-products {
+    column-gap: .6rem;
+  }
+  .checkout-page .flex.gap-4.mt-6 {
+    flex-wrap: wrap;
+  }
+  .checkout-page .flex.gap-4.mt-6 > button {
+    flex: 1 1 100%;
+  }
+}
+
+/* Touch devices do not have hover, so quick actions stay reachable. */
+@media (hover: none) and (pointer: coarse) {
+  .kien-home-products a.group > div:first-child button,
+  .product-card button {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* macOS/iOS safe areas and dynamic browser viewport handling. */
+@supports (height: 100dvh) {
+  .mobile-menu-panel,
+  .search-overlay-panel {
+    max-height: 100dvh;
+  }
+}
+
+
+/* Hero carousel: preserve both campaign slides in the same responsive frame. */
+.kien-hero-slide {
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+.kien-hero-slide.is-active {
+  visibility: visible;
+  opacity: 1;
+  pointer-events: auto;
+  z-index: 1;
+}
+.kien-hero-slide.is-inactive {
+  z-index: 0;
+}
+.kien-hero-control {
+  display: inline-flex;
+  width: 36px;
+  height: 36px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(255,255,255,.38);
+  border-radius: 9999px;
+  color: #fff;
+  background: rgba(0,0,0,.28);
+  transition: background .2s ease, border-color .2s ease, color .2s ease;
+}
+.kien-hero-control:hover,
+.kien-hero-control:focus-visible {
+  border-color: #c6ae7a;
+  background: #c6ae7a;
+  color: #101010;
+  outline: none;
+}
+.kien-hero-carousel > div:first-child {
+  min-height: 500px;
+}
+.kien-backpack-hero img {
+  object-position: center;
+}
+@media (max-width: 767px) {
+  .kien-backpack-hero img {
+    object-position: 64% center;
+  }
+  .kien-backpack-hero > .kien-container {
+    align-items: flex-end;
+    min-height: 540px;
+    padding-top: 8rem;
+    padding-bottom: 4.25rem;
+  }
+  .kien-backpack-hero > div:nth-child(2) {
+    background: linear-gradient(0deg, rgba(0,0,0,.98) 0%, rgba(0,0,0,.88) 54%, rgba(0,0,0,.25) 100%);
+  }
+  .kien-backpack-hero ul {
+    grid-template-columns: minmax(0,1fr);
+    gap: .55rem;
+  }
+  .kien-backpack-hero ul li {
+    padding-left: .6rem;
+  }
+  .kien-backpack-hero ul li p:last-child {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .kien-hero-slide,
+  .kien-hero-control,
+  .kien-hero-slide * {
+    transition-duration: .01ms !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+
+/* Third hero campaign: preserve the complete tracksuit creative without cropping its text or CTA. */
+.kien-tracksuit-hero {
+  background: #101216;
+}
+.kien-tracksuit-hero img {
+  object-fit: contain;
+  object-position: center;
+}
+@media (max-width: 767px) {
+  .kien-tracksuit-hero img {
+    object-fit: contain;
+    object-position: center;
+  }
+}
