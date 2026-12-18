@@ -27,7 +27,7 @@ export function ForgotPasswordPage() {
   };
 
   return (
-    <main className="kien-section bg-white">
+    <main className="kien-auth-page kien-section bg-white">
       <div className="kien-container max-w-md">
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>
           <div className="border border-kien-light-grey p-8">
