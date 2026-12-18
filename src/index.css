@@ -2470,3 +2470,42 @@ input, select, textarea {
     transition-duration: .01ms !important;
   }
 }
+
+
+/* About page editorial refresh. Scoped to the page body; site footer remains untouched. */
+.kien-about-page { background: #080808; color: #f5f5f5; }
+.kien-about-page .kien-about-hero { background: #080808; }
+.kien-about-page .kien-about-hero > img { object-position: center 52%; }
+.kien-about-page .kien-about-story {
+  background: #e8e0d2 !important;
+  color: #25231f !important;
+}
+.kien-about-page .kien-about-story h2,
+.kien-about-page .kien-about-story p { color: #25231f; }
+.kien-about-page .kien-about-story .text-white { color: #25231f !important; }
+.kien-about-page .kien-about-story .text-white\/45,
+.kien-about-page .kien-about-story .text-white\/60 { color: #625b50 !important; }
+.kien-about-page .kien-about-philosophy { background: #080808 !important; color: #f5f5f5; }
+.kien-about-page .kien-about-values { background: #080808 !important; }
+.kien-about-page .kien-about-contact { background: #000000 !important; }
+.kien-about-page .kien-about-closing {
+  background: #e8e0d2 !important;
+  color: #25231f !important;
+}
+.kien-about-page .kien-about-closing h2,
+.kien-about-page .kien-about-closing p { color: #25231f; }
+.kien-about-page .kien-about-closing .text-white\/50 { color: #625b50 !important; }
+.kien-about-page .kien-about-closing .bg-\[radial-gradient\(ellipse_at_center\,rgba\(255\,255\,255\,0\.22\)\,transparent_65\%\)\] {
+  opacity: .45;
+}
+@media (max-width: 767px) {
+  .kien-about-page .kien-about-hero { min-height: 620px; height: 76svh; }
+  .kien-about-page .kien-about-hero > img { object-position: 58% center; }
+  .kien-about-page .kien-about-hero .kien-container { padding-bottom: 4.5rem; }
+  .kien-about-page .kien-about-story,
+  .kien-about-page .kien-about-philosophy,
+  .kien-about-page .kien-about-values,
+  .kien-about-page .kien-about-contact,
+  .kien-about-page .kien-about-closing { padding-top: 4.25rem; padding-bottom: 4.25rem; }
+  .kien-about-page .kien-about-contact a { overflow-wrap: anywhere; }
+}
