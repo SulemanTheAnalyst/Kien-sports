@@ -53,7 +53,7 @@ function AuthForms() {
   };
 
   return (
-    <main className="kien-section bg-white">
+    <main className="kien-account-page kien-section bg-white">
       <div className="kien-container max-w-md">
         <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>
           <div className="border border-kien-light-grey p-8">
@@ -496,7 +496,7 @@ export function AccountPage() {
   ];
 
   return (
-    <main className="kien-section bg-white">
+    <main className="kien-account-page kien-section bg-white">
       <div className="kien-container">
         <div className="grid grid-cols-1 lg:grid-cols-4 gap-8 lg:gap-12">
           <motion.div
