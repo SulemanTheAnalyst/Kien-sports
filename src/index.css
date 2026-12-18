@@ -2000,3 +2000,473 @@ input, select, textarea {
     margin: 0;
   }
 }
+
+/* ==========================================================
+   KIEN SPORTS COLLECTION PAGE
+   Black editorial header + Champagne Beige product section
+   Footer intentionally excluded.
+   ========================================================== */
+
+.kien-sports-page {
+  width: 100%;
+  overflow: hidden;
+  background: #080808;
+}
+
+
+/* ----------------------------------------------------------
+   SECTION 01: BLACK SPORTS HEADER
+   ---------------------------------------------------------- */
+
+.kien-sports-hero {
+  width: 100%;
+  min-height: 440px;
+  display: flex;
+  align-items: center;
+  background: #080808;
+  color: #f5f5f5;
+  border-bottom: 1px solid rgba(255,255,255,.08);
+}
+
+.kien-sports-hero-container {
+  width: 100%;
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 90px 5% 100px;
+}
+
+.kien-sports-hero-content {
+  max-width: 900px;
+}
+
+.kien-sports-eyebrow {
+  margin: 0 0 27px;
+  color: #f5f5f5;
+  font-size: 11px;
+  font-weight: 750;
+  letter-spacing: .24em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.kien-sports-hero h1 {
+  margin: 0;
+  color: #f5f5f5;
+  font-family: inherit;
+  font-size: clamp(76px, 9vw, 132px);
+  font-weight: 900;
+  letter-spacing: -.055em;
+  line-height: .88;
+  text-transform: uppercase;
+}
+
+.kien-sports-hero h1 span {
+  color: #c6ae7a;
+}
+
+.kien-sports-description {
+  margin: 25px 0 0;
+  color: #c5c5c5;
+  font-size: clamp(15px, 1.4vw, 20px);
+  font-weight: 400;
+  line-height: 1.6;
+}
+
+
+/* ----------------------------------------------------------
+   SECTION 02: CHAMPAGNE BEIGE COLLECTION
+   ---------------------------------------------------------- */
+
+.kien-sports-collection {
+  --sports-bg: #e8e0d2;
+  --sports-card: #f5f0e7;
+  --sports-text: #25231f;
+  --sports-muted: #777064;
+  --sports-accent: #a68b59;
+  --sports-border: rgba(64,55,42,.17);
+
+  width: 100%;
+  padding: 75px 0 100px;
+  background: var(--sports-bg);
+  color: var(--sports-text);
+}
+
+.kien-sports-collection-container {
+  width: 100%;
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 0 5%;
+}
+
+
+/* Product count row */
+
+.kien-sports-collection-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--sports-border);
+}
+
+.kien-sports-product-count {
+  margin: 0;
+  color: var(--sports-text);
+  font-size: 11px;
+  font-weight: 750;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+
+.kien-sports-collection-note {
+  margin: 0;
+  color: var(--sports-muted);
+  font-size: 12px;
+}
+
+
+/* Filters toolbar */
+
+.kien-sports-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  min-height: 68px;
+  margin-bottom: 30px;
+  border-bottom: 1px solid var(--sports-border);
+}
+
+.kien-sports-filters {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  min-width: 0;
+}
+
+.kien-sports-filters > svg {
+  flex-shrink: 0;
+  color: var(--sports-text);
+}
+
+.kien-sports-filter-list {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  min-width: 0;
+}
+
+.kien-sports-filter {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 67px;
+  padding: 0;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: transparent;
+  color: var(--sports-muted);
+  font-size: 12px;
+  font-weight: 550;
+  text-transform: capitalize;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color .2s ease, border-color .2s ease;
+}
+
+.kien-sports-filter:hover,
+.kien-sports-filter.active {
+  border-bottom-color: var(--sports-accent);
+  color: var(--sports-text);
+}
+
+.kien-sports-filter:focus-visible {
+  outline: 2px solid var(--sports-accent);
+  outline-offset: 4px;
+}
+
+
+/* Sorting dropdown */
+
+.kien-sports-sort {
+  position: relative;
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: 8px;
+  color: var(--sports-muted);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.kien-sports-sort select {
+  appearance: none;
+  min-height: 40px;
+  padding: 7px 25px 7px 2px;
+  border: 0 !important;
+  outline: 0;
+  background: transparent !important;
+  color: var(--sports-text) !important;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.kien-sports-sort select option {
+  background: var(--sports-card);
+  color: var(--sports-text);
+}
+
+.kien-sports-sort svg {
+  position: absolute;
+  right: 0;
+  pointer-events: none;
+}
+
+
+/* Product grid */
+
+.kien-sports-product-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 36px 24px;
+  align-items: start;
+}
+
+.kien-sports-product-grid > * {
+  min-width: 0;
+}
+
+
+/* Product image styling */
+
+.kien-sports-collection .kien-product-card-image {
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  border: 1px solid rgba(64,55,42,.09);
+  background: var(--sports-card);
+}
+
+.kien-sports-collection .kien-product-card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .55s cubic-bezier(.2,.7,.2,1);
+}
+
+.kien-sports-collection .kien-product-card-champagne:hover
+.kien-product-card-image img {
+  transform: scale(1.035);
+}
+
+
+/* Product labels */
+
+.kien-sports-collection .kien-product-badge {
+  background: #292720;
+  color: #f5f0e7;
+}
+
+.kien-sports-collection .kien-product-sold-out {
+  background: rgba(41,39,32,.9);
+  color: #f5f0e7;
+}
+
+.kien-sports-collection .kien-product-quick-add {
+  background: #e8e0d2;
+  color: #292720;
+  border: 1px solid rgba(64,55,42,.15);
+}
+
+.kien-sports-collection .kien-product-quick-add:hover {
+  background: #c6ae7a;
+}
+
+
+/* Loading skeleton */
+
+.kien-sports-product-skeleton {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  background: rgba(255,255,255,.42);
+  animation: kien-sports-pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes kien-sports-pulse {
+  50% {
+    opacity: .45;
+  }
+}
+
+
+/* Empty and error states */
+
+.kien-sports-state {
+  min-height: 220px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--sports-muted);
+  text-align: center;
+}
+
+.kien-sports-state > * {
+  color: inherit;
+}
+
+
+/* ----------------------------------------------------------
+   RESPONSIVE: TABLETS
+   ---------------------------------------------------------- */
+
+@media (max-width: 1100px) {
+  .kien-sports-product-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 30px 18px;
+  }
+
+  .kien-sports-hero {
+    min-height: 390px;
+  }
+}
+
+
+/* ----------------------------------------------------------
+   RESPONSIVE: MOBILE
+   ---------------------------------------------------------- */
+
+@media (max-width: 767px) {
+  .kien-sports-hero {
+    min-height: 330px;
+  }
+
+  .kien-sports-hero-container {
+    padding: 75px 20px 78px;
+  }
+
+  .kien-sports-eyebrow {
+    margin-bottom: 22px;
+    font-size: 9px;
+  }
+
+  .kien-sports-hero h1 {
+    font-size: clamp(65px, 16vw, 100px);
+  }
+
+  .kien-sports-description {
+    max-width: 330px;
+    margin-top: 20px;
+    font-size: 14px;
+  }
+
+  .kien-sports-collection {
+    padding: 48px 0 65px;
+  }
+
+  .kien-sports-collection-container {
+    padding: 0 16px;
+  }
+
+  .kien-sports-collection-top {
+    padding-bottom: 16px;
+  }
+
+  .kien-sports-product-count {
+    font-size: 10px;
+  }
+
+  .kien-sports-collection-note {
+    font-size: 10px;
+  }
+
+  .kien-sports-toolbar {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 0;
+    padding: 0;
+    margin-bottom: 24px;
+  }
+
+  .kien-sports-filters {
+    width: 100%;
+    gap: 14px;
+  }
+
+  .kien-sports-filter-list {
+    width: 100%;
+    gap: 20px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .kien-sports-filter-list::-webkit-scrollbar {
+    display: none;
+  }
+
+  .kien-sports-filter {
+    min-height: 55px;
+    flex-shrink: 0;
+    font-size: 11px;
+  }
+
+  .kien-sports-sort {
+    align-self: flex-end;
+    padding: 8px 0;
+  }
+
+  .kien-sports-product-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px 13px;
+  }
+
+  .kien-sports-collection .kien-product-quick-add {
+    width: 36px;
+    height: 36px;
+    opacity: 1;
+    transform: none;
+  }
+}
+
+
+/* ----------------------------------------------------------
+   RESPONSIVE: SMALL PHONES
+   ---------------------------------------------------------- */
+
+@media (max-width: 380px) {
+  .kien-sports-hero h1 {
+    font-size: 62px;
+  }
+
+  .kien-sports-collection-container {
+    padding: 0 12px;
+  }
+
+  .kien-sports-product-grid {
+    gap: 24px 10px;
+  }
+
+  .kien-sports-filter-list {
+    gap: 15px;
+  }
+}
+
+
+/* Touch devices: quick add must not depend on hover. */
+
+@media (hover: none) and (pointer: coarse) {
+  .kien-sports-collection .kien-product-quick-add {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+
+/* Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+  .kien-sports-collection *,
+  .kien-sports-hero * {
+    animation-duration: .01ms !important;
+    transition-duration: .01ms !important;
+  }
+}

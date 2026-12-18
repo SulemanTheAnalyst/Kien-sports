@@ -1,40 +1,184 @@
+import { useEffect, useMemo, useState } from 'react';
 import { useParams } from 'react-router-dom';
 import { motion } from 'framer-motion';
+import { ChevronDown, SlidersHorizontal } from 'lucide-react';
 import { ProductCard } from '../components/ui/ProductCard';
-import { LoadingState, ErrorState, EmptyState } from '../components/ui/StateViews';
+import {
+  LoadingState,
+  ErrorState,
+  EmptyState,
+} from '../components/ui/StateViews';
 import { useProducts } from '../hooks/useApi';
-
+type SortOption = 'featured' | 'price-low' | 'price-high' | 'name';
 export function LifestylePage() {
   const { subcategory } = useParams<{ subcategory: string }>();
-  const { data, loading, error, reload } = useProducts(subcategory ? { category: 'lifestyle', subcategory } : { category: 'lifestyle' });
+  const { data, loading, error, reload } = useProducts(
+    subcategory
+      ? { category: 'lifestyle', subcategory }
+      : { category: 'lifestyle' }
+  );
   const products = data?.data ?? [];
-  const total = data?.total ?? 0;
-
+  const [activeFilter, setActiveFilter] = useState('all');
+  const [sort, setSort] = useState<SortOption>('featured');
+  useEffect(() => {
+    setActiveFilter(subcategory || 'all');
+  }, [subcategory]);
+  // Generate filters from actual Lifestyle product subcategories.
+  const filters = useMemo(() => {
+    const categories = Array.from(
+      new Set(products.map(product => product.subcategory))
+    );
+    return [
+      { value: 'all', label: 'All Lifestyle' },
+      ...categories.map(category => ({
+        value: category,
+        label: category.replace(/-/g, ' '),
+      })),
+    ];
+  }, [products]);
+  // Filter and sort products.
+  const visibleProducts = useMemo(() => {
+    let result = [...products];
+    if (activeFilter !== 'all') {
+      result = result.filter(
+        product => product.subcategory === activeFilter
+      );
+    }
+    switch (sort) {
+      case 'price-low':
+        result.sort((a, b) => a.price - b.price);
+        break;
+      case 'price-high':
+        result.sort((a, b) => b.price - a.price);
+        break;
+      case 'name':
+        result.sort((a, b) => a.name.localeCompare(b.name));
+        break;
+      default:
+        result.sort(
+          (a, b) => Number(b.isFeatured) - Number(a.isFeatured)
+        );
+    }
+    return result;
+  }, [products, activeFilter, sort]);
   return (
-    <main className="bg-white">
-      <section className="bg-kien-stone py-16 md:py-24">
-        <div className="kien-container">
-          <motion.div initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>
-            <p className="mb-3 text-[10px] font-bold uppercase tracking-[0.24em] text-kien-black">KIEN / The Collection</p>
-            <h1 className="font-display text-display font-black uppercase tracking-tight text-kien-black">Lifestyle<span className="text-kien-black">.</span></h1>
-            <p className="mt-4 max-w-xl text-sm leading-relaxed text-kien-dark md:text-base">Versatile, functional and considered essentials for everyday life.</p>
+    <main className="kien-sports-page">
+      {/* SECTION 01: BLACK EDITORIAL HEADER */}
+      <section className="kien-sports-hero">
+        <div className="kien-sports-hero-container">
+          <motion.div
+            initial={{ opacity: 0, y: 22 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.65, ease: 'easeOut' }}
+            className="kien-sports-hero-content"
+          >
+            <p className="kien-sports-eyebrow">
+              KIEN / THE COLLECTION
+            </p>
+            <h1>
+              LIFESTYLE<span>.</span>
+            </h1>
+            <p className="kien-sports-description">
+              Versatile, functional and considered essentials
+              for everyday life.
+            </p>
           </motion.div>
         </div>
       </section>
-      <section className="kien-section">
-        <div className="kien-container">
-          {loading ? <LoadingState label="Loading Products" /> : error ? <ErrorState message={error} onRetry={reload} /> : (
-            <>
-              <div className="mb-8 flex items-center justify-between border-b border-kien-light-grey pb-4">
-                <p className="text-xs font-semibold uppercase tracking-wider text-kien-grey">{total} {total === 1 ? 'Product' : 'Products'}</p>
-                <span className="text-xs text-kien-grey">Made for everyday movement</span>
+      {/* SECTION 02: CHAMPAGNE BEIGE PRODUCT COLLECTION */}
+      <section className="kien-sports-collection">
+        <div className="kien-sports-collection-container">
+          {/* Product count */}
+          <div className="kien-sports-collection-top">
+            <p className="kien-sports-product-count">
+              {visibleProducts.length}{' '}
+              {visibleProducts.length === 1 ? 'PRODUCT' : 'PRODUCTS'}
+            </p>
+            <p className="kien-sports-collection-note">
+              Made for everyday movement
+            </p>
+          </div>
+          {/* Filters and sorting */}
+          <div className="kien-sports-toolbar">
+            <div className="kien-sports-filters">
+              <SlidersHorizontal
+                size={17}
+                strokeWidth={1.5}
+                aria-hidden="true"
+              />
+              <div className="kien-sports-filter-list">
+                {filters.map(filter => (
+                  <button
+                    key={filter.value}
+                    type="button"
+                    onClick={() => setActiveFilter(filter.value)}
+                    className={`kien-sports-filter ${
+                      activeFilter === filter.value ? 'active' : ''
+                    }`}
+                    aria-pressed={activeFilter === filter.value}
+                  >
+                    {filter.label}
+                  </button>
+                ))}
               </div>
-              {products.length === 0 ? <EmptyState title="No products here yet" message="New lifestyle products are coming soon. Check back shortly." /> : (
-                <div className="grid grid-cols-2 gap-x-4 gap-y-10 sm:grid-cols-2 lg:grid-cols-3 lg:gap-x-7">
-                  {products.map((product, index) => <motion.div key={product.id} initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.35, delay: Math.min(index * 0.06, 0.3) }}><ProductCard product={product} /></motion.div>)}
-                </div>
-              )}
-            </>
+            </div>
+            {/* Sorting */}
+            <label className="kien-sports-sort">
+              <span>Sort by:</span>
+              <select
+                value={sort}
+                onChange={event =>
+                  setSort(event.target.value as SortOption)
+                }
+              >
+                <option value="featured">Featured</option>
+                <option value="price-low">Price: Low to High</option>
+                <option value="price-high">Price: High to Low</option>
+                <option value="name">Name</option>
+              </select>
+              <ChevronDown size={15} aria-hidden="true" />
+            </label>
+          </div>
+          {/* Product results */}
+          {loading ? (
+            <div className="kien-sports-product-grid">
+              {Array.from({ length: 4 }).map((_, index) => (
+                <div
+                  key={index}
+                  className="kien-sports-product-skeleton"
+                />
+              ))}
+            </div>
+          ) : error ? (
+            <div className="kien-sports-state">
+              <ErrorState message={error} onRetry={reload} />
+            </div>
+          ) : visibleProducts.length === 0 ? (
+            <div className="kien-sports-state">
+              <EmptyState
+                title="No products here yet"
+                message="New lifestyle products are coming soon. Check back shortly."
+              />
+            </div>
+          ) : (
+            <div className="kien-sports-product-grid">
+              {visibleProducts.map((product, index) => (
+                <motion.div
+                  key={product.id}
+                  initial={{ opacity: 0, y: 18 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{
+                    duration: 0.4,
+                    delay: Math.min(index * 0.06, 0.3),
+                  }}
+                >
+                  <ProductCard
+                    product={product}
+                    theme="champagne"
+                  />
+                </motion.div>
+              ))}
+            </div>
           )}
         </div>
       </section>
