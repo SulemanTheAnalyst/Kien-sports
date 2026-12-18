@@ -1,32 +1,149 @@
+import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { ChevronDown, SlidersHorizontal } from 'lucide-react';
 import type { Paginated, Product } from '../../types';
 import { ProductCard } from '../ui/ProductCard';
 
-interface CollectionSectionProps { data: Paginated<Product> | null; loading: boolean; error: string | null; }
+interface CollectionSectionProps {
+  data: Paginated<Product> | null;
+  loading: boolean;
+  error: string | null;
+}
 
-export function CollectionSection({ data, loading, error }: CollectionSectionProps) {
+type CategoryFilter = 'all' | 'sport' | 'lifestyle';
+type SortOption = 'featured' | 'price-low' | 'price-high' | 'name';
+
+export function CollectionSection({
+  data,
+  loading,
+  error,
+}: CollectionSectionProps) {
+  const [category, setCategory] = useState<CategoryFilter>('all');
+  const [sort, setSort] = useState<SortOption>('featured');
+
   const products = data?.data ?? [];
+
+  const visibleProducts = useMemo(() => {
+    let result = [...products];
+
+    if (category !== 'all') {
+      result = result.filter(product => product.category === category);
+    }
+
+    switch (sort) {
+      case 'price-low':
+        result.sort((a, b) => a.price - b.price);
+        break;
+      case 'price-high':
+        result.sort((a, b) => b.price - a.price);
+        break;
+      case 'name':
+        result.sort((a, b) => a.name.localeCompare(b.name));
+        break;
+    }
+
+    return result;
+  }, [products, category, sort]);
+
   return (
-    <section className="bg-[#080808] py-12 md:py-16 lg:py-20">
-      <div className="kien-container">
-        <div className="mb-7 flex items-end justify-between gap-4 md:mb-9">
+    <section className="kien-product-showcase">
+      <div className="kien-showcase-container">
+
+        {/* Section heading */}
+        <div className="kien-showcase-heading">
           <div>
-            <p className="text-[10px] font-bold uppercase tracking-[.25em] text-[#c6ae7a]">KIEN / The latest edit</p>
-            <h2 className="mt-2 font-display text-3xl font-black uppercase tracking-tight text-white md:text-4xl">New Arrivals</h2>
+            <p className="kien-showcase-eyebrow">
+              KIEN / The Collection
+            </p>
+
+            <h2>Discover KIEN</h2>
+
+            <p className="kien-showcase-subtitle">
+              Performance essentials. Everyday utility.
+            </p>
           </div>
-          <Link to="/new" className="mb-1 inline-flex items-center gap-2 text-[10px] font-bold uppercase tracking-[.16em] text-[#c6ae7a] transition-colors hover:text-white">View All <span>→</span></Link>
+
+          <Link to="/new" className="kien-showcase-view-all">
+            Explore All Products <span>↗</span>
+          </Link>
         </div>
+
+        {/* Filter and sorting toolbar */}
+        <div className="kien-showcase-toolbar">
+
+          <div className="kien-showcase-filters">
+            <SlidersHorizontal size={17} strokeWidth={1.5} />
+
+            {([
+              ['all', 'All Products'],
+              ['sport', 'Sports'],
+              ['lifestyle', 'Lifestyle'],
+            ] as const).map(([value, label]) => (
+              <button
+                key={value}
+                type="button"
+                onClick={() => setCategory(value)}
+                className={`kien-showcase-filter ${
+                  category === value ? 'active' : ''
+                }`}
+                aria-pressed={category === value}
+              >
+                {label}
+              </button>
+            ))}
+
+            <span className="kien-showcase-count">
+              {visibleProducts.length} Products
+            </span>
+          </div>
+
+          <label className="kien-showcase-sort">
+            <span>Sort by:</span>
+
+            <select
+              value={sort}
+              onChange={e => setSort(e.target.value as SortOption)}
+            >
+              <option value="featured">Featured</option>
+              <option value="price-low">Price: Low to High</option>
+              <option value="price-high">Price: High to Low</option>
+              <option value="name">Name</option>
+            </select>
+
+            <ChevronDown size={15} />
+          </label>
+        </div>
+
+        {/* Product grid */}
         {loading ? (
-          <div className="grid grid-cols-2 gap-4 md:grid-cols-3 xl:grid-cols-4">{Array.from({ length: 4 }).map((_, i) => <div key={i} className="aspect-[4/5] animate-pulse bg-[#171717]" />)}</div>
+          <div className="kien-showcase-grid">
+            {Array.from({ length: 5 }).map((_, index) => (
+              <div
+                key={index}
+                className="kien-showcase-skeleton"
+              />
+            ))}
+          </div>
         ) : error ? (
-          <p className="text-sm text-white/55">Products are unavailable right now. Please try again shortly.</p>
-        ) : products.length === 0 ? (
-          <p className="text-sm text-white/55">New KIEN products are on the way.</p>
+          <p className="kien-showcase-message">
+            Products are unavailable right now. Please try again shortly.
+          </p>
+        ) : visibleProducts.length === 0 ? (
+          <p className="kien-showcase-message">
+            No products found in this collection.
+          </p>
         ) : (
-          <div className="kien-home-products grid grid-cols-2 gap-x-3 gap-y-8 sm:gap-x-4 md:grid-cols-3 xl:grid-cols-4 xl:gap-x-5">
-            {products.slice(0, 4).map(p => <ProductCard key={p.id} product={p} theme="dark" />)}
+          <div className="kien-showcase-grid">
+            {visibleProducts.map(product => (
+              <ProductCard
+                key={product.id}
+                product={product}
+                theme="champagne"
+              />
+            ))}
           </div>
         )}
+
       </div>
     </section>
   );

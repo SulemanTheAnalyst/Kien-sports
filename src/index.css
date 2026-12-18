@@ -1093,3 +1093,362 @@ input, select, textarea {
   .kien-hero-progress button span,
   .kien-hero-control { transition: none !important; }
 }
+
+/* ==========================================================
+   KIEN CHAMPAGNE BEIGE PRODUCT SHOWCASE
+   Isolated homepage styling. Does not affect other pages.
+   ========================================================== */
+
+.kien-product-showcase {
+  --showcase-bg: #e8e0d2;
+  --showcase-card: #f5f0e7;
+  --showcase-text: #25231f;
+  --showcase-muted: #777064;
+  --showcase-accent: #a68b59;
+  --showcase-border: rgba(64, 55, 42, 0.17);
+
+  background: var(--showcase-bg);
+  color: var(--showcase-text);
+  padding: 76px 0 88px;
+}
+
+.kien-showcase-container {
+  width: 100%;
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 0 5%;
+}
+
+.kien-showcase-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 38px;
+}
+
+.kien-showcase-eyebrow {
+  color: var(--showcase-accent);
+  font-size: 10px;
+  font-weight: 750;
+  letter-spacing: .24em;
+  text-transform: uppercase;
+}
+
+.kien-showcase-heading h2 {
+  margin-top: 10px;
+  color: var(--showcase-text);
+  font-size: clamp(30px, 3vw, 43px);
+  font-weight: 800;
+  letter-spacing: -.045em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.kien-showcase-subtitle {
+  margin-top: 11px;
+  color: var(--showcase-muted);
+  font-size: 13px;
+}
+
+.kien-showcase-view-all {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 4px;
+  color: var(--showcase-text);
+  font-size: 10px;
+  font-weight: 750;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  transition: color .2s ease;
+}
+
+.kien-showcase-view-all:hover {
+  color: var(--showcase-accent);
+}
+
+.kien-showcase-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  min-height: 58px;
+  margin-bottom: 25px;
+  border-top: 1px solid var(--showcase-border);
+  border-bottom: 1px solid var(--showcase-border);
+}
+
+.kien-showcase-filters {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+
+.kien-showcase-filters > svg {
+  color: var(--showcase-text);
+}
+
+.kien-showcase-filter {
+  padding: 18px 0;
+  border-bottom: 2px solid transparent;
+  color: var(--showcase-muted);
+  font-size: 12px;
+  font-weight: 550;
+  transition: all .2s ease;
+}
+
+.kien-showcase-filter:hover,
+.kien-showcase-filter.active {
+  border-bottom-color: var(--showcase-accent);
+  color: var(--showcase-text);
+}
+
+.kien-showcase-count {
+  margin-left: 5px;
+  color: var(--showcase-muted);
+  font-size: 11px;
+}
+
+.kien-showcase-sort {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--showcase-muted);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.kien-showcase-sort select {
+  appearance: none;
+  padding: 8px 23px 8px 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--showcase-text);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.kien-showcase-sort select option {
+  background: var(--showcase-card);
+  color: var(--showcase-text);
+}
+
+.kien-showcase-sort svg {
+  position: absolute;
+  right: 0;
+  pointer-events: none;
+}
+
+.kien-showcase-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 35px 22px;
+}
+
+.kien-showcase-skeleton {
+  aspect-ratio: 4 / 5;
+  background: rgba(255,255,255,.35);
+  animation: kien-showcase-pulse 1.5s ease-in-out infinite;
+}
+
+@keyframes kien-showcase-pulse {
+  50% { opacity: .45; }
+}
+
+.kien-showcase-message {
+  padding: 60px 0;
+  color: var(--showcase-muted);
+  font-size: 14px;
+}
+
+/* Product cards */
+
+.kien-product-card-champagne {
+  min-width: 0;
+}
+
+.kien-product-card-image {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(64,55,42,.08);
+  background: var(--showcase-card);
+}
+
+.kien-product-card-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.kien-product-badge,
+.kien-product-sold-out {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 2;
+  padding: 6px 10px;
+  background: #292720;
+  color: #f5f0e7;
+  font-size: 9px;
+  font-weight: 750;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+
+.kien-product-quick-add {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  display: flex;
+  width: 42px;
+  height: 42px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(64,55,42,.12);
+  background: #e8e0d2;
+  color: #292720;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: all .25s ease;
+}
+
+.kien-product-card-champagne:hover .kien-product-quick-add,
+.kien-product-card-champagne:focus-within .kien-product-quick-add {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.kien-product-quick-add:hover {
+  background: #c6ae7a;
+}
+
+.kien-product-sold-out {
+  left: auto;
+  right: 12px;
+  background: rgba(41,39,32,.88);
+}
+
+/* Responsive */
+
+@media (max-width: 1200px) {
+  .kien-showcase-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 30px 18px;
+  }
+}
+
+@media (max-width: 900px) {
+  .kien-product-showcase {
+    padding: 60px 0 70px;
+  }
+
+  .kien-showcase-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .kien-product-showcase {
+    padding: 48px 0 55px;
+  }
+
+  .kien-showcase-container {
+    padding: 0 16px;
+  }
+
+  .kien-showcase-heading {
+    align-items: flex-start;
+    margin-bottom: 25px;
+  }
+
+  .kien-showcase-heading h2 {
+    font-size: 29px;
+  }
+
+  .kien-showcase-subtitle {
+    max-width: 220px;
+    font-size: 11px;
+  }
+
+  .kien-showcase-view-all {
+    margin-top: 28px;
+    font-size: 9px;
+    white-space: nowrap;
+  }
+
+  .kien-showcase-toolbar {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 0;
+    padding: 0;
+  }
+
+  .kien-showcase-filters {
+    width: 100%;
+    gap: 17px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .kien-showcase-filters::-webkit-scrollbar {
+    display: none;
+  }
+
+  .kien-showcase-filter {
+    flex-shrink: 0;
+    font-size: 11px;
+  }
+
+  .kien-showcase-count {
+    flex-shrink: 0;
+    margin-left: auto;
+    font-size: 10px;
+  }
+
+  .kien-showcase-sort {
+    align-self: flex-end;
+    padding: 10px 0;
+  }
+
+  .kien-showcase-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px 12px;
+  }
+
+  .kien-product-quick-add {
+    width: 36px;
+    height: 36px;
+    opacity: 1;
+    transform: none;
+  }
+
+  .kien-product-card-champagne h3 {
+    font-size: 12px;
+    line-height: 1.4;
+  }
+}
+
+@media (max-width: 360px) {
+  .kien-showcase-container {
+    padding-inline: 12px;
+  }
+
+  .kien-showcase-grid {
+    gap: 24px 9px;
+  }
+
+  .kien-showcase-filters {
+    gap: 12px;
+  }
+}
+
+/* Touch devices should never depend on hover to access quick add. */
+@media (hover: none) {
+  .kien-product-quick-add {
+    opacity: 1;
+    transform: none;
+  }
+}
