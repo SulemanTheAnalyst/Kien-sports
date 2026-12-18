@@ -2535,3 +2535,148 @@ input, select, textarea {
     padding: 0 1rem 1rem;
   }
 }
+
+
+/* --------------------------------------------------------------------------
+   Remaining-page redesign · Batch 4
+   Shipping, returns and size guide. Content and route behaviour unchanged.
+   -------------------------------------------------------------------------- */
+.kien-shipping-page,
+.kien-returns-page,
+.kien-size-guide-page {
+  background: #080808;
+  color: #f5f5f5;
+}
+.kien-shipping-page > section:first-child,
+.kien-returns-page > section:first-child,
+.kien-size-guide-page > section:first-child {
+  background:
+    radial-gradient(ellipse at 50% 100%, rgba(198,174,122,.13), transparent 58%),
+    #080808 !important;
+}
+.kien-shipping-page > section:first-child h1,
+.kien-returns-page > section:first-child h1,
+.kien-size-guide-page > section:first-child h1 {
+  font-size: clamp(2.8rem, 7vw, 6rem);
+  line-height: .96;
+  letter-spacing: -.055em;
+}
+.kien-shipping-page > section:nth-child(2),
+.kien-returns-page > section:nth-child(2),
+.kien-size-guide-page > section:nth-child(2) {
+  background: #0b0b0b !important;
+  color: #f5f5f5;
+}
+.kien-shipping-page h2,
+.kien-returns-page h2,
+.kien-size-guide-page h2,
+.kien-shipping-page h3,
+.kien-returns-page h3,
+.kien-size-guide-page h3 {
+  color: #f5f5f5;
+  letter-spacing: -.025em;
+}
+.kien-shipping-page .text-kien-grey,
+.kien-returns-page .text-kien-grey,
+.kien-size-guide-page .text-kien-grey {
+  color: #a6a6a6 !important;
+}
+.kien-shipping-page .border-kien-light-grey,
+.kien-returns-page .border-kien-light-grey,
+.kien-size-guide-page .border-kien-light-grey {
+  border-color: #303030 !important;
+}
+.kien-shipping-page .border-kien-black,
+.kien-size-guide-page .border-kien-black {
+  border-color: #c6ae7a !important;
+}
+.kien-shipping-page .border-kien-light-grey,
+.kien-returns-page .border-kien-light-grey,
+.kien-size-guide-page .border-kien-light-grey {
+  background: #111;
+  transition: border-color .2s ease, transform .2s ease;
+}
+.kien-shipping-page .border-kien-light-grey:hover,
+.kien-returns-page .border-kien-light-grey:hover,
+.kien-size-guide-page .border-kien-light-grey:hover {
+  border-color: rgba(198,174,122,.58) !important;
+}
+.kien-shipping-page .bg-kien-stone,
+.kien-returns-page .bg-kien-stone,
+.kien-size-guide-page .bg-kien-stone {
+  background: #191919 !important;
+  border: 1px solid #303030;
+  color: #f5f5f5;
+}
+.kien-shipping-page svg,
+.kien-returns-page svg,
+.kien-size-guide-page > section:first-child svg {
+  color: #c6ae7a;
+}
+.kien-returns-page .bg-kien-black {
+  background: #c6ae7a !important;
+  color: #101010 !important;
+}
+.kien-returns-page .bg-kien-black svg {
+  color: #101010;
+}
+.kien-returns-page .text-green-600 {
+  color: #9ad5ad !important;
+}
+.kien-returns-page ul .bg-kien-black {
+  background: #c6ae7a !important;
+}
+.kien-size-guide-page .overflow-x-auto {
+  border: 1px solid #303030;
+  background: #101010;
+}
+.kien-size-guide-page table {
+  min-width: 620px;
+  border-collapse: collapse;
+}
+.kien-size-guide-page thead {
+  background: #191919;
+}
+.kien-size-guide-page th {
+  color: #c6ae7a;
+  font-size: .7rem;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+.kien-size-guide-page td,
+.kien-size-guide-page th {
+  padding-left: 1.15rem;
+  padding-right: 1.15rem;
+}
+.kien-size-guide-page tbody tr {
+  border-color: #303030 !important;
+}
+.kien-size-guide-page tbody tr:hover {
+  background: #171717;
+}
+@media (max-width: 767px) {
+  .kien-shipping-page > section:first-child,
+  .kien-returns-page > section:first-child,
+  .kien-size-guide-page > section:first-child {
+    min-height: 300px;
+    height: 38vh;
+  }
+  .kien-shipping-page > section:nth-child(2),
+  .kien-returns-page > section:nth-child(2),
+  .kien-size-guide-page > section:nth-child(2) {
+    padding-top: 3.25rem;
+    padding-bottom: 3.25rem;
+  }
+  .kien-shipping-page .border-kien-light-grey,
+  .kien-returns-page .border-kien-light-grey,
+  .kien-size-guide-page .border-kien-light-grey {
+    padding: 1.1rem;
+  }
+  .kien-size-guide-page .overflow-x-auto {
+    margin-right: -1rem;
+    margin-left: -1rem;
+    padding: 0 1rem;
+    border-left: 0;
+    border-right: 0;
+  }
+}
