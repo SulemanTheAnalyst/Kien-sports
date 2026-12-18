@@ -2680,3 +2680,94 @@ input, select, textarea {
     border-right: 0;
   }
 }
+
+
+/* --------------------------------------------------------------------------
+   Remaining-page redesign · Batch 5
+   Privacy policy and terms. Legal copy remains unchanged.
+   -------------------------------------------------------------------------- */
+.kien-privacy-page,
+.kien-terms-page {
+  background: #080808;
+  color: #f5f5f5;
+}
+.kien-privacy-page > section:first-child,
+.kien-terms-page > section:first-child {
+  background:
+    radial-gradient(ellipse at 50% 100%, rgba(198,174,122,.13), transparent 58%),
+    #080808 !important;
+}
+.kien-privacy-page > section:first-child h1,
+.kien-terms-page > section:first-child h1 {
+  font-size: clamp(2.5rem, 6.5vw, 5.5rem);
+  line-height: .98;
+  letter-spacing: -.05em;
+}
+.kien-privacy-page > section:nth-child(2),
+.kien-terms-page > section:nth-child(2) {
+  background: #0b0b0b !important;
+  color: #b5b5b5;
+}
+.kien-privacy-page .prose,
+.kien-terms-page .prose {
+  max-width: 52rem;
+}
+.kien-privacy-page .prose > div,
+.kien-terms-page .prose > div {
+  padding: clamp(1.4rem, 4vw, 3rem);
+  background: #101010;
+  border: 1px solid #2d2d2d;
+  box-shadow: 0 24px 65px rgba(0,0,0,.16);
+}
+.kien-privacy-page .prose section,
+.kien-terms-page .prose section {
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid #292929;
+}
+.kien-privacy-page .prose section:last-child,
+.kien-terms-page .prose section:last-child {
+  padding-bottom: 0;
+  border-bottom: 0;
+}
+.kien-privacy-page .prose h2,
+.kien-terms-page .prose h2 {
+  color: #e6d2a7 !important;
+  font-size: .9rem;
+  line-height: 1.5;
+  letter-spacing: .015em;
+}
+.kien-privacy-page .prose p,
+.kien-terms-page .prose p {
+  color: #aaa !important;
+  font-size: .92rem;
+  line-height: 1.85;
+}
+.kien-privacy-page .prose strong,
+.kien-terms-page .prose strong {
+  color: #f2f2f2;
+}
+.kien-privacy-page .prose a,
+.kien-terms-page .prose a {
+  color: #d7c394;
+  text-underline-offset: 4px;
+}
+@media (max-width: 767px) {
+  .kien-privacy-page > section:first-child,
+  .kien-terms-page > section:first-child {
+    min-height: 280px;
+    height: 36vh;
+  }
+  .kien-privacy-page > section:nth-child(2),
+  .kien-terms-page > section:nth-child(2) {
+    padding-top: 2.5rem;
+    padding-bottom: 2.5rem;
+  }
+  .kien-privacy-page .prose > div,
+  .kien-terms-page .prose > div {
+    padding: 1.2rem;
+  }
+  .kien-privacy-page .prose section,
+  .kien-terms-page .prose section {
+    padding-bottom: 1.2rem;
+  }
+}
