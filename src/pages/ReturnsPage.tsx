@@ -12,7 +12,7 @@ export function ReturnsPage() {
   ];
 
   return (
-    <main>
+    <main className="kien-returns-page">
       <section className="relative h-[40vh] md:h-[50vh] bg-kien-black overflow-hidden">
         <div className="absolute inset-0 flex items-center justify-center text-center kien-container">
           <motion.div

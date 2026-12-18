@@ -32,7 +32,7 @@ export function AboutPage() {
   ];
 
   return (
-    <main>
+    <main className="kien-about-page">
       <section className="relative h-[50vh] md:h-[60vh] bg-kien-black overflow-hidden">
         <img
           src="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=1600&h=900&fit=crop&q=80"

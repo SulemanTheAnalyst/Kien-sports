@@ -106,7 +106,7 @@ export function FAQPage() {
   };
 
   return (
-    <main>
+    <main className="kien-faq-page">
       <section className="relative h-[40vh] md:h-[50vh] bg-kien-black overflow-hidden">
         <div className="absolute inset-0 bg-gradient-to-b from-kien-black via-kien-black/80 to-kien-black" />
         <div className="absolute inset-0 flex items-center justify-center text-center kien-container">
