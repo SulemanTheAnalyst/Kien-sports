@@ -2131,3 +2131,188 @@ input, select, textarea {
     gap: 1rem;
   }
 }
+
+
+/* --------------------------------------------------------------------------
+   Remaining-page redesign · Batch 2
+   Account dashboard, sign-in, registration and password recovery.
+   Visual-only layer: authentication and account API behaviour is unchanged.
+   -------------------------------------------------------------------------- */
+.kien-account-page,
+.kien-auth-page {
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(198,174,122,.055), transparent 48%),
+    #080808 !important;
+  color: #f5f5f5;
+}
+.kien-auth-page .kien-container {
+  max-width: 32rem;
+}
+.kien-auth-page .kien-container > div > div {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(1.5rem, 5vw, 2.5rem);
+  background: #101010;
+  border: 1px solid #333 !important;
+  box-shadow: 0 24px 70px rgba(0,0,0,.24);
+}
+.kien-auth-page .kien-container > div > div::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #c6ae7a, transparent);
+}
+.kien-auth-page h1 {
+  font-size: clamp(1.4rem, 4vw, 1.8rem);
+  letter-spacing: -.035em;
+}
+.kien-auth-page input,
+.kien-account-page input:not([type="checkbox"]),
+.kien-account-page textarea,
+.kien-account-page select {
+  min-height: 46px;
+  background: #090909 !important;
+  color: #f5f5f5 !important;
+  border: 1px solid #393939 !important;
+  border-radius: 2px;
+  outline: none;
+  transition: border-color .18s ease, box-shadow .18s ease;
+}
+.kien-auth-page input:focus,
+.kien-account-page input:focus,
+.kien-account-page textarea:focus,
+.kien-account-page select:focus {
+  border-color: #c6ae7a !important;
+  box-shadow: 0 0 0 3px rgba(198,174,122,.1);
+}
+.kien-auth-page input::placeholder,
+.kien-account-page input::placeholder,
+.kien-account-page textarea::placeholder {
+  color: #777;
+}
+.kien-auth-page label,
+.kien-account-page label {
+  color: #b8b8b8;
+}
+.kien-auth-page .bg-kien-stone,
+.kien-account-page .bg-kien-stone {
+  background: #1b1b1b !important;
+  color: #f5f5f5 !important;
+  border: 1px solid #353535;
+}
+.kien-auth-page a,
+.kien-auth-page button:not([type="submit"]) {
+  text-underline-offset: 4px;
+}
+.kien-auth-page a:hover,
+.kien-auth-page button:not([type="submit"]):hover {
+  color: #d7c394 !important;
+}
+.kien-account-page > .kien-container > .grid {
+  align-items: start;
+}
+.kien-account-page > .kien-container > .grid > div:first-child {
+  padding: 1.25rem;
+  background: #101010;
+  border: 1px solid #2d2d2d;
+}
+.kien-account-page > .kien-container > .grid > div:first-child .w-16 {
+  background: #c6ae7a !important;
+  color: #101010 !important;
+  border-radius: 2px;
+}
+.kien-account-page nav {
+  display: grid;
+  gap: .35rem;
+}
+.kien-account-page nav button {
+  min-height: 46px;
+  border: 1px solid transparent;
+  color: #b7b7b7;
+}
+.kien-account-page nav button.bg-kien-black {
+  background: rgba(198,174,122,.12) !important;
+  color: #e1cca0 !important;
+  border-color: rgba(198,174,122,.38);
+}
+.kien-account-page nav button:hover:not(.bg-kien-black) {
+  background: #1a1a1a;
+  color: #f5f5f5;
+}
+.kien-account-page nav button:last-child {
+  margin-top: .5rem;
+  border-top: 1px solid #303030;
+}
+.kien-account-page .lg\:col-span-3 > div > h2 {
+  font-size: clamp(1.35rem, 3vw, 1.75rem);
+  letter-spacing: -.035em;
+  margin-bottom: 1.4rem;
+}
+.kien-account-page .lg\:col-span-3 > div > .grid > div,
+.kien-account-page .lg\:col-span-3 > div > div.border,
+.kien-account-page .lg\:col-span-3 > div > form,
+.kien-account-page .lg\:col-span-3 .border-kien-light-grey {
+  background: #101010;
+  border-color: #303030 !important;
+}
+.kien-account-page .lg\:col-span-3 .border-kien-light-grey {
+  border-radius: 2px;
+}
+.kien-account-page .lg\:col-span-3 .bg-kien-black {
+  background: #c6ae7a !important;
+  color: #101010 !important;
+}
+.kien-account-page .lg\:col-span-3 .text-green-700 {
+  color: #86efac !important;
+}
+.kien-account-page .lg\:col-span-3 .bg-green-100 {
+  background: rgba(34,197,94,.12) !important;
+}
+.kien-account-page .lg\:col-span-3 .text-yellow-700 {
+  color: #fcd34d !important;
+}
+.kien-account-page .lg\:col-span-3 .bg-yellow-100 {
+  background: rgba(234,179,8,.12) !important;
+}
+.kien-account-page .lg\:col-span-3 button,
+.kien-account-page .lg\:col-span-3 a {
+  transition: color .18s ease, border-color .18s ease, background-color .18s ease;
+}
+.kien-account-page .lg\:col-span-3 button:hover:not(:disabled),
+.kien-account-page .lg\:col-span-3 a:hover {
+  border-color: rgba(198,174,122,.65);
+}
+.kien-account-page .lg\:col-span-3 .grid.grid-cols-2 {
+  min-width: 0;
+}
+@media (max-width: 767px) {
+  .kien-auth-page,
+  .kien-account-page {
+    padding-top: 2.75rem;
+    padding-bottom: 2.75rem;
+  }
+  .kien-auth-page .kien-container > div > div {
+    padding: 1.35rem;
+  }
+  .kien-account-page > .kien-container > .grid {
+    gap: 1.5rem;
+  }
+  .kien-account-page > .kien-container > .grid > div:first-child {
+    padding: 1rem;
+  }
+  .kien-account-page nav {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .kien-account-page nav button:last-child {
+    margin-top: 0;
+    border-top: 1px solid transparent;
+  }
+  .kien-account-page .lg\:col-span-3 .grid.grid-cols-2 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .kien-account-page .lg\:col-span-3 > div > div.border,
+  .kien-account-page .lg\:col-span-3 .border-kien-light-grey {
+    padding: 1rem;
+  }
+}
