@@ -2509,3 +2509,47 @@ input, select, textarea {
   .kien-about-page .kien-about-closing { padding-top: 4.25rem; padding-bottom: 4.25rem; }
   .kien-about-page .kien-about-contact a { overflow-wrap: anywhere; }
 }
+
+
+/* About / Our Values: switch the full section to the KIEN champagne palette. */
+.kien-about-page .kien-about-values {
+  background: #e8e0d2 !important;
+  color: #25231f !important;
+}
+.kien-about-page .kien-about-values h2,
+.kien-about-page .kien-about-values h3,
+.kien-about-page .kien-about-values p {
+  color: #25231f !important;
+}
+.kien-about-page .kien-about-values .text-white\/45 {
+  color: #625b50 !important;
+}
+.kien-about-page .kien-about-values .text-white {
+  color: #25231f !important;
+}
+.kien-about-page .kien-about-values .text-\[\#C6AE7A\],
+.kien-about-page .kien-about-values .text-\[\#C6AE7A\]\/70 {
+  color: #92713b !important;
+}
+.kien-about-page .kien-about-values .border-white\/10 {
+  border-color: rgba(75, 63, 43, .2) !important;
+}
+.kien-about-page .kien-about-values .bg-white\/10 {
+  background: rgba(75, 63, 43, .12) !important;
+}
+.kien-about-page .kien-about-values .bg-\[\#0D0D0D\] {
+  background: #f0e9dd !important;
+}
+.kien-about-page .kien-about-values .group:hover {
+  background: #f5efe5 !important;
+}
+.kien-about-page .kien-about-values .border-white\/15 {
+  border-color: rgba(75, 63, 43, .28) !important;
+}
+.kien-about-page .kien-about-values .group:hover .border-\[\#C6AE7A\]\/60 {
+  border-color: #92713b !important;
+  background: rgba(146, 113, 59, .1) !important;
+}
+.kien-about-page .kien-about-values .group > div:last-child {
+  background: #92713b !important;
+}
