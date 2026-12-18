@@ -2,7 +2,7 @@ import { motion } from 'framer-motion';
 
 export function TermsPage() {
   return (
-    <main>
+    <main className="kien-terms-page">
       <section className="relative h-[40vh] bg-kien-black overflow-hidden">
         <div className="absolute inset-0 flex items-center justify-center text-center kien-container">
           <motion.div
