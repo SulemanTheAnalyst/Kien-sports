@@ -2000,3 +2000,134 @@ input, select, textarea {
     margin: 0;
   }
 }
+
+/* --------------------------------------------------------------------------
+   Remaining-page redesign · Batch 1
+   Product, cart drawer and wishlist visual polish. No commerce logic changes.
+   -------------------------------------------------------------------------- */
+.kien-cart-drawer {
+  color: #f5f5f5;
+}
+.kien-cart-drawer__panel {
+  width: min(100%, 30rem);
+  background: #101010 !important;
+  color: #f5f5f5 !important;
+  border-left: 1px solid #333;
+  box-shadow: -24px 0 70px rgba(0,0,0,.38);
+  padding-top: env(safe-area-inset-top, 0px);
+}
+.kien-cart-drawer__panel > div:first-child,
+.kien-cart-drawer__panel > div:last-child {
+  background: #101010;
+}
+.kien-cart-drawer__panel .border-kien-light-grey {
+  border-color: #303030 !important;
+}
+.kien-cart-drawer__panel .bg-kien-aqua-soft,
+.kien-cart-drawer__panel .bg-kien-stone {
+  background: #1a1a1a !important;
+}
+.kien-cart-drawer__panel a,
+.kien-cart-drawer__panel button {
+  transition: color .18s ease, background-color .18s ease, border-color .18s ease;
+}
+.kien-cart-drawer__panel a:hover,
+.kien-cart-drawer__panel button:hover:not(:disabled) {
+  color: var(--kien-accent);
+}
+.kien-cart-drawer__panel button[aria-label="Decrease quantity"],
+.kien-cart-drawer__panel button[aria-label="Increase quantity"] {
+  min-width: 36px;
+  min-height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.kien-cart-drawer__panel button[aria-label="Remove item"] {
+  min-width: 40px;
+  min-height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.kien-cart-drawer__panel .kien-button-primary,
+.kien-cart-drawer__panel .kien-btn-royal,
+.kien-cart-drawer__panel button[class*="bg-kien-royal"] {
+  width: 100%;
+  min-height: 50px;
+  letter-spacing: .12em;
+}
+.kien-cart-drawer__panel img {
+  display: block;
+}
+.kien-wishlist-page > section:first-child {
+  min-height: clamp(260px, 40vh, 520px);
+  background:
+    radial-gradient(ellipse at 50% 100%, rgba(198,174,122,.12), transparent 58%),
+    #080808 !important;
+}
+.kien-wishlist-page > section:first-child h1 {
+  font-size: clamp(2.6rem, 7vw, 5.8rem);
+  letter-spacing: -.055em;
+  line-height: .95;
+}
+.kien-wishlist-page > section:nth-child(2) {
+  background: #080808 !important;
+}
+.kien-wishlist-page .group {
+  overflow: hidden;
+  background: #101010;
+  border-color: #303030 !important;
+  transition: border-color .2s ease, transform .2s ease;
+}
+.kien-wishlist-page .group:hover {
+  border-color: rgba(198,174,122,.65) !important;
+  transform: translateY(-2px);
+}
+.kien-wishlist-page .group > a:first-child > div {
+  background: #171717 !important;
+}
+.kien-wishlist-page .group > a:first-child img {
+  transition: transform .5s ease;
+}
+.kien-wishlist-page .group > div:last-child {
+  padding: 1.15rem;
+}
+.kien-wishlist-page .group button[aria-label="Remove from wishlist"] {
+  min-width: 42px;
+  min-height: 42px;
+  border-color: #3a3a3a !important;
+  color: #b8b8b8;
+}
+.kien-wishlist-page .group button[aria-label="Remove from wishlist"]:hover {
+  border-color: #c6ae7a !important;
+  color: #c6ae7a;
+}
+.kien-wishlist-page .text-green-500 { color: #6ee7b7 !important; }
+.kien-wishlist-page .text-red-500 { color: #fca5a5 !important; }
+
+@media (max-width: 640px) {
+  .kien-cart-drawer__panel {
+    width: 100%;
+    max-width: none;
+    border-left: 0;
+  }
+  .kien-cart-drawer__panel > div:first-child {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+  .kien-cart-drawer__panel .flex-1.overflow-y-auto > div.px-6 {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+  .kien-cart-drawer__panel > div:last-child {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+  .kien-wishlist-page > section:first-child {
+    min-height: 280px;
+  }
+  .kien-wishlist-page .grid {
+    gap: 1rem;
+  }
+}
