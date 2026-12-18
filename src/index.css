@@ -2316,3 +2316,222 @@ input, select, textarea {
     padding: 1rem;
   }
 }
+
+
+/* --------------------------------------------------------------------------
+   Remaining-page redesign · Batch 3
+   About, contact and FAQ pages. Scoped visual treatment only.
+   -------------------------------------------------------------------------- */
+.kien-about-page,
+.kien-contact-page,
+.kien-faq-page {
+  background: #080808;
+  color: #f5f5f5;
+}
+.kien-about-page > section:first-child,
+.kien-contact-page > section:first-child,
+.kien-faq-page > section:first-child {
+  background:
+    radial-gradient(ellipse at 50% 100%, rgba(198,174,122,.13), transparent 58%),
+    #080808 !important;
+}
+.kien-about-page > section:first-child h1,
+.kien-contact-page > section:first-child h1,
+.kien-faq-page > section:first-child h1 {
+  font-size: clamp(2.8rem, 7vw, 6rem);
+  line-height: .96;
+  letter-spacing: -.055em;
+}
+.kien-about-page > section:not(:first-child),
+.kien-contact-page > section:not(:first-child),
+.kien-faq-page > section:not(:first-child) {
+  background: #0b0b0b !important;
+  color: #f5f5f5;
+}
+.kien-about-page > section:nth-child(2),
+.kien-about-page > section:nth-child(4),
+.kien-contact-page > section:nth-child(2),
+.kien-faq-page > section:nth-child(2) {
+  background: #101010 !important;
+}
+.kien-about-page h2,
+.kien-contact-page h2,
+.kien-faq-page h2 {
+  color: #f5f5f5;
+  letter-spacing: -.035em;
+}
+.kien-about-page h3,
+.kien-contact-page h3,
+.kien-faq-page h3 {
+  color: #f2f2f2;
+}
+.kien-about-page .text-kien-grey,
+.kien-contact-page .text-kien-grey,
+.kien-faq-page .text-kien-grey {
+  color: #a6a6a6 !important;
+}
+.kien-about-page .text-kien-black,
+.kien-contact-page .text-kien-black,
+.kien-faq-page .text-kien-black {
+  color: #f5f5f5 !important;
+}
+.kien-about-page .border-kien-light-grey,
+.kien-contact-page .border-kien-light-grey,
+.kien-faq-page .border-kien-light-grey {
+  border-color: #303030 !important;
+}
+.kien-about-page .bg-kien-stone,
+.kien-contact-page .bg-kien-stone,
+.kien-faq-page .bg-kien-stone {
+  background: #191919 !important;
+  color: #f5f5f5;
+}
+.kien-about-page .grid > div[class*="border"],
+.kien-about-page .grid > div.bg-white {
+  background: #111 !important;
+  border-color: #303030 !important;
+}
+.kien-about-page .grid > div[class*="border"] svg {
+  color: #c6ae7a;
+}
+.kien-about-page a,
+.kien-contact-page a {
+  text-underline-offset: 4px;
+}
+.kien-about-page a:hover,
+.kien-contact-page a:hover {
+  color: #d7c394 !important;
+}
+.kien-contact-page form {
+  padding: clamp(1.25rem, 3vw, 2rem);
+  background: #111;
+  border: 1px solid #303030;
+  box-shadow: 0 20px 55px rgba(0,0,0,.2);
+}
+.kien-contact-page input,
+.kien-contact-page select,
+.kien-contact-page textarea {
+  min-height: 46px;
+  background: #090909 !important;
+  color: #f5f5f5 !important;
+  border: 1px solid #393939 !important;
+  border-radius: 2px;
+  outline: none;
+  transition: border-color .18s ease, box-shadow .18s ease;
+}
+.kien-contact-page textarea {
+  min-height: 130px;
+}
+.kien-contact-page input:focus,
+.kien-contact-page select:focus,
+.kien-contact-page textarea:focus {
+  border-color: #c6ae7a !important;
+  box-shadow: 0 0 0 3px rgba(198,174,122,.1);
+}
+.kien-contact-page input::placeholder,
+.kien-contact-page textarea::placeholder {
+  color: #777;
+}
+.kien-contact-page label {
+  color: #b8b8b8 !important;
+}
+.kien-contact-page select option {
+  background: #111;
+  color: #f5f5f5;
+}
+.kien-contact-page .bg-kien-stone {
+  border: 1px solid #303030;
+}
+.kien-contact-page form > p {
+  padding: .8rem 1rem;
+  background: #1a1a1a;
+  border: 1px solid #383838;
+  color: #e0e0e0;
+}
+.kien-faq-page > section:nth-child(2) .max-w-3xl > div {
+  margin-bottom: 3rem;
+}
+.kien-faq-page > section:nth-child(2) .max-w-3xl > div > h2 {
+  display: flex;
+  align-items: center;
+  gap: .8rem;
+  color: #c6ae7a !important;
+  font-size: .72rem;
+}
+.kien-faq-page > section:nth-child(2) .max-w-3xl > div > h2::after {
+  content: "";
+  height: 1px;
+  flex: 1;
+  background: #303030;
+}
+.kien-faq-page > section:nth-child(2) .max-w-3xl > div > div > div {
+  overflow: hidden;
+  background: #101010;
+  border: 1px solid #303030 !important;
+  transition: border-color .2s ease;
+}
+.kien-faq-page > section:nth-child(2) .max-w-3xl > div > div > div:has(button[aria-expanded="true"]),
+.kien-faq-page > section:nth-child(2) .max-w-3xl > div > div > div:has(button:hover) {
+  border-color: rgba(198,174,122,.55) !important;
+}
+.kien-faq-page > section:nth-child(2) button {
+  min-height: 62px;
+  color: #f1f1f1;
+  background: transparent;
+}
+.kien-faq-page > section:nth-child(2) button:hover {
+  background: #191919 !important;
+}
+.kien-faq-page > section:nth-child(2) button svg {
+  color: #c6ae7a;
+}
+.kien-faq-page > section:nth-child(2) button span {
+  line-height: 1.5;
+}
+.kien-faq-page > section:nth-child(2) .px-5.pb-5 {
+  border-top: 1px solid #292929;
+  padding-top: 1rem;
+}
+.kien-faq-page > section:last-child {
+  background: #111 !important;
+  border-top: 1px solid #292929;
+}
+.kien-faq-page > section:last-child a {
+  background: #c6ae7a !important;
+  color: #101010 !important;
+  transition: background .2s ease, transform .2s ease;
+}
+.kien-faq-page > section:last-child a:hover {
+  background: #d7c394 !important;
+  transform: translateY(-1px);
+}
+@media (max-width: 767px) {
+  .kien-about-page > section:first-child,
+  .kien-contact-page > section:first-child,
+  .kien-faq-page > section:first-child {
+    min-height: 300px;
+    height: 38vh;
+  }
+  .kien-about-page > section:not(:first-child),
+  .kien-contact-page > section:not(:first-child),
+  .kien-faq-page > section:not(:first-child) {
+    padding-top: 3.25rem;
+    padding-bottom: 3.25rem;
+  }
+  .kien-about-page .grid {
+    gap: 1.5rem;
+  }
+  .kien-contact-page form {
+    padding: 1.1rem;
+  }
+  .kien-faq-page > section:nth-child(2) .max-w-3xl > div {
+    margin-bottom: 2.25rem;
+  }
+  .kien-faq-page > section:nth-child(2) button {
+    min-height: 58px;
+    padding: 1rem;
+  }
+  .kien-faq-page > section:nth-child(2) .px-5.pb-5 {
+    padding: 0 1rem 1rem;
+  }
+}
