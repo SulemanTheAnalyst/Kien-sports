@@ -1,128 +1,63 @@
 import { motion } from 'framer-motion';
-import { RotateCcw, Package, RefreshCw, CreditCard, Clock, CheckCircle } from 'lucide-react';
+import { Package, ClipboardList, Truck, Wallet, CheckCircle2, AlertCircle, ArrowRight, Mail, Phone, ShieldCheck } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { Button } from '../components/ui/Button';
+import './SupportPages.css';
+
+const returnSteps = [
+  { icon: ClipboardList, title: 'Raise a request', description: 'Sign in, open Order History and select the item you want to return.' },
+  { icon: Package, title: 'Prepare the item', description: 'Keep the product unused, with its original tags and packaging.' },
+  { icon: Truck, title: 'Pickup & inspection', description: 'Follow the pickup instructions shared by our team. The returned item is checked after it reaches us.' },
+  { icon: Wallet, title: 'Refund processing', description: 'Once the return is approved, the eligible refund is processed through the applicable payment channel.' },
+];
 
 export function ReturnsPage() {
-  const returnSteps = [
-    { icon: Package, title: 'Request Return', description: 'Log into your account and select the order to return.' },
-    { icon: RefreshCw, title: 'Pack Items', description: 'Pack items in original packaging with all tags attached.' },
-    { icon: Clock, title: 'Schedule Pickup', description: 'We will arrange a free pickup from your location.' },
-    { icon: CreditCard, title: 'Receive Refund', description: 'Refund processed within 5-7 business days.' },
-  ];
-
   return (
-    <main className="kien-returns-page">
-      <section className="relative h-[40vh] md:h-[50vh] bg-kien-black overflow-hidden">
-        <div className="absolute inset-0 flex items-center justify-center text-center kien-container">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7 }}
-          >
-            <RotateCcw className="w-12 h-12 mx-auto mb-4 text-white" />
-            <h1 className="text-display font-black uppercase text-white tracking-tight">
-              Returns
-            </h1>
-            <p className="mt-4 text-base text-white/60">
-              Easy 7-day returns, no questions asked
-            </p>
-          </motion.div>
+    <main className="kien-support-page kien-returns-page">
+      <section className="kien-support-hero kien-returns-hero">
+        <div className="kien-support-hero-mark" aria-hidden="true">↺</div>
+        <div className="kien-support-shell kien-support-hero-inner">
+          <p className="kien-support-eyebrow">KIEN / CUSTOMER CARE</p>
+          <h1>Returns<br /><span>made simple.</span></h1>
+          <p>We want you to feel confident about every KIEN purchase. Here’s how to request a return and what happens next.</p>
+          <a href="#return-policy" className="kien-support-hero-link">Understand the return process <ArrowRight size={16} /></a>
         </div>
       </section>
 
-      <section className="kien-section bg-white">
-        <div className="kien-container">
-          <div className="max-w-4xl mx-auto">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5 }}
-              className="mb-12"
-            >
-              <h2 className="text-xl font-bold mb-6">Return Policy</h2>
-              <div className="space-y-4 text-kien-grey">
-                <p className="flex items-start gap-3">
-                  <CheckCircle className="w-5 h-5 text-green-600 flex-shrink-0 mt-0.5" />
-                  <span>Returns accepted within 7 days of delivery</span>
-                </p>
-                <p className="flex items-start gap-3">
-                  <CheckCircle className="w-5 h-5 text-green-600 flex-shrink-0 mt-0.5" />
-                  <span>Products must be unused with original tags and packaging</span>
-                </p>
-                <p className="flex items-start gap-3">
-                  <CheckCircle className="w-5 h-5 text-green-600 flex-shrink-0 mt-0.5" />
-                  <span>Free pickup from your location across India</span>
-                </p>
-                <p className="flex items-start gap-3">
-                  <CheckCircle className="w-5 h-5 text-green-600 flex-shrink-0 mt-0.5" />
-                  <span>Refund to original payment method within 5-7 business days</span>
-                </p>
-              </div>
-            </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.1 }}
-              className="mb-12"
-            >
-              <h2 className="text-xl font-bold mb-6">How to Return</h2>
-              <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-                {returnSteps.map((step, index) => (
-                  <div key={index} className="text-center p-6 border border-kien-light-grey">
-                    <div className="w-12 h-12 mx-auto mb-4 flex items-center justify-center bg-kien-black text-white">
-                      <step.icon className="w-5 h-5" />
-                    </div>
-                    <div className="text-xs font-bold text-kien-grey mb-2">Step {index + 1}</div>
-                    <h3 className="font-bold text-sm mb-2">{step.title}</h3>
-                    <p className="text-xs text-kien-grey">{step.description}</p>
-                  </div>
-                ))}
-              </div>
-            </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.2 }}
-              className="mb-12"
-            >
-              <h2 className="text-xl font-bold mb-6">Non-Returnable Items</h2>
-              <ul className="space-y-2 text-kien-grey">
-                <li className="flex items-center gap-2">
-                  <span className="w-1.5 h-1.5 bg-kien-black rounded-full" />
-                  Items without original tags or packaging
-                </li>
-                <li className="flex items-center gap-2">
-                  <span className="w-1.5 h-1.5 bg-kien-black rounded-full" />
-                  Used or damaged products
-                </li>
-                <li className="flex items-center gap-2">
-                  <span className="w-1.5 h-1.5 bg-kien-black rounded-full" />
-                  Customized or personalized items
-                </li>
-                <li className="flex items-center gap-2">
-                  <span className="w-1.5 h-1.5 bg-kien-black rounded-full" />
-                  Items returned after 7 days
-                </li>
-              </ul>
-            </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.3 }}
-              className="text-center p-8 bg-kien-stone"
-            >
-              <h3 className="font-bold mb-2">Need Help with Returns?</h3>
-              <p className="text-sm text-kien-grey mb-6">Our customer service team is here to assist you.</p>
-              <Link to="/about#contact">
-                <Button variant="primary">Contact Support</Button>
-              </Link>
-            </motion.div>
-          </div>
+      <section className="kien-support-shell kien-returns-content" id="return-policy">
+        <div className="kien-support-section-intro">
+          <div><p className="kien-support-kicker">OUR RETURN POLICY</p><h2>Fair, clear<br /><span>and straightforward.</span></h2></div>
+          <p>Return requests should be submitted within 7 days of delivery. All returned products are subject to eligibility checks and inspection.</p>
         </div>
+
+        <div className="kien-returns-policy-grid">
+          <article className="kien-returns-policy-card is-eligible"><span className="kien-returns-policy-icon"><CheckCircle2 size={23} /></span><h3>Eligible for return</h3><ul><li>Return request raised within 7 days of delivery</li><li>Product is unused and in original condition</li><li>Original tags and packaging are included</li><li>Item passes the return inspection</li></ul></article>
+          <article className="kien-returns-policy-card is-not-eligible"><span className="kien-returns-policy-icon"><AlertCircle size={23} /></span><h3>Not eligible for return</h3><ul><li>Used, washed or damaged products</li><li>Items missing original tags or packaging</li><li>Customized or personalized products</li><li>Requests raised after the 7-day return window</li></ul></article>
+        </div>
+
+        <section className="kien-returns-steps-section">
+          <div className="kien-support-section-heading"><p className="kien-support-kicker">THE PROCESS</p><h2>How returns work.</h2></div>
+          <div className="kien-returns-steps">
+            {returnSteps.map((step, index) => { const Icon = step.icon; return <article className="kien-returns-step" key={step.title}><span className="kien-returns-step-number">{String(index + 1).padStart(2, '0')}</span><span className="kien-returns-step-icon"><Icon size={23} /></span><h3>{step.title}</h3><p>{step.description}</p></article>; })}
+          </div>
+        </section>
+
+        <section className="kien-returns-cod">
+          <div className="kien-returns-cod-icon"><Wallet size={27} /></div>
+          <div><p className="kien-support-kicker">CASH ON DELIVERY ORDERS</p><h2>How COD refunds are handled.</h2><p>If you paid an advance online and the remaining balance to the delivery agent, the refund needs to account for the amounts actually collected through each payment channel. Contact our support team with your order number before assuming the online advance is the full amount refundable through the payment gateway.</p></div>
+        </section>
+
+        <section className="kien-returns-refund-note">
+          <ShieldCheck size={23} />
+          <div><h3>Refund timelines</h3><p>After the returned item is received and inspected, approved refunds are initiated through the applicable payment channel. The time taken for the amount to reflect may vary by bank or payment provider. Our team will share the relevant update.</p></div>
+        </section>
+
+        <section className="kien-support-cta kien-returns-contact">
+          <div className="kien-support-cta-inner">
+            <span className="kien-support-cta-icon"><Mail size={25} /></span>
+            <div><p className="kien-support-kicker">NEED HELP WITH A RETURN?</p><h2>We’re here to help.</h2><p>Keep your order number ready when contacting support.</p><div className="kien-returns-contact-links"><a href="mailto:support@kiensports.com">support@kiensports.com</a><a href="tel:+917763068476"><Phone size={13} /> +91 7763068476</a></div></div>
+            <Link to="/contact">Contact KIEN <ArrowRight size={16} /></Link>
+          </div>
+        </section>
       </section>
     </main>
   );
