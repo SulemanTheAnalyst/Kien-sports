@@ -1,103 +1,49 @@
 import { motion } from 'framer-motion';
-import { Ruler } from 'lucide-react';
+import { Ruler, Backpack, Dumbbell, BriefcaseBusiness, Plane, Info, ArrowRight } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import './SupportPages.css';
+
+const useCases = [
+  { icon: BriefcaseBusiness, title: 'Daily commute', capacity: '15–25L', description: 'A compact everyday carry for work, study and daily essentials.' },
+  { icon: Dumbbell, title: 'Gym & training', capacity: '30–40L', description: 'Room for training clothes, footwear and the gear you use regularly.' },
+  { icon: Plane, title: 'Travel & sport', capacity: '40L+', description: 'More space for longer days, sports equipment and short trips.' },
+];
 
 export function SizeGuidePage() {
-  const bagSizes = [
-    { size: 'Small', capacity: '15-20L', dimensions: '40 x 25 x 15 cm', bestFor: 'Daily commute, short trips' },
-    { size: 'Medium', capacity: '25-35L', dimensions: '48 x 30 x 18 cm', bestFor: 'Gym, day hikes, weekend trips' },
-    { size: 'Large', capacity: '40-50L', dimensions: '55 x 33 x 22 cm', bestFor: 'Extended travel, sports gear' },
-  ];
-
   return (
-    <main className="kien-size-guide-page">
-      <section className="relative h-[40vh] md:h-[50vh] bg-kien-black overflow-hidden">
-        <div className="absolute inset-0 flex items-center justify-center text-center kien-container">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7 }}
-          >
-            <Ruler className="w-12 h-12 mx-auto mb-4 text-white" />
-            <h1 className="text-display font-black uppercase text-white tracking-tight">
-              Size Guide
-            </h1>
-            <p className="mt-4 text-base text-white/60">
-              Find the perfect fit for your needs
-            </p>
-          </motion.div>
+    <main className="kien-support-page kien-size-page">
+      <section className="kien-support-hero kien-size-hero">
+        <div className="kien-support-hero-mark" aria-hidden="true">40L</div>
+        <div className="kien-support-shell kien-support-hero-inner">
+          <p className="kien-support-eyebrow">KIEN / PRODUCT GUIDE</p>
+          <div className="kien-size-hero-icon"><Ruler size={27} /></div>
+          <h1>Find your<br /><span>right fit.</span></h1>
+          <p>Choose the capacity that fits your routine, training essentials and travel plans.</p>
+          <a href="#capacity-guide" className="kien-support-hero-link">Explore the guide <ArrowRight size={16} /></a>
         </div>
       </section>
 
-      <section className="kien-section bg-white">
-        <div className="kien-container">
-          <div className="max-w-4xl mx-auto">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5 }}
-              className="mb-12"
-            >
-              <h2 className="text-xl font-bold mb-6">Bag Size Guide</h2>
-              <div className="overflow-x-auto">
-                <table className="w-full text-sm">
-                  <thead>
-                    <tr className="border-b border-kien-black">
-                      <th className="text-left py-4 font-bold">Size</th>
-                      <th className="text-left py-4 font-bold">Capacity</th>
-                      <th className="text-left py-4 font-bold">Dimensions</th>
-                      <th className="text-left py-4 font-bold">Best For</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {bagSizes.map((row, index) => (
-                      <tr key={index} className="border-b border-kien-light-grey">
-                        <td className="py-4 font-semibold">{row.size}</td>
-                        <td className="py-4">{row.capacity}</td>
-                        <td className="py-4">{row.dimensions}</td>
-                        <td className="py-4 text-kien-grey">{row.bestFor}</td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.1 }}
-              className="mb-12"
-            >
-              <h2 className="text-xl font-bold mb-6">How to Choose</h2>
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                <div className="p-6 border border-kien-light-grey">
-                  <h3 className="font-bold mb-2">Daily Commute</h3>
-                  <p className="text-sm text-kien-grey">15-25L bags are ideal for laptops, lunch, and daily essentials.</p>
-                </div>
-                <div className="p-6 border border-kien-light-grey">
-                  <h3 className="font-bold mb-2">Gym & Training</h3>
-                  <p className="text-sm text-kien-grey">30-40L bags fit shoes, change of clothes, and gear comfortably.</p>
-                </div>
-                <div className="p-6 border border-kien-light-grey">
-                  <h3 className="font-bold mb-2">Travel</h3>
-                  <p className="text-sm text-kien-grey">40L+ bags for weekend trips or as carry-on luggage.</p>
-                </div>
-              </div>
-            </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.2 }}
-              className="p-6 bg-kien-stone"
-            >
-              <h3 className="font-bold mb-2">Need More Help?</h3>
-              <p className="text-sm text-kien-grey">
-                Contact our support team for personalized recommendations based on your specific needs.
-              </p>
-            </motion.div>
-          </div>
+      <section className="kien-support-shell kien-size-content" id="capacity-guide">
+        <div className="kien-support-section-intro">
+          <div><p className="kien-support-kicker">CAPACITY GUIDE</p><h2>Choose by<br /><span>how you move.</span></h2></div>
+          <p>Bag capacity is measured in litres and describes approximate storage volume. The right choice depends on what you carry and how you use your bag.</p>
         </div>
+
+        <div className="kien-size-cards">
+          {useCases.map((item, index) => { const Icon = item.icon; return <motion.article className="kien-size-card" key={item.title} initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ delay: index * .06 }}><span className="kien-size-card-icon"><Icon size={25} /></span><p className="kien-support-kicker">{item.capacity} CAPACITY</p><h3>{item.title}</h3><p>{item.description}</p></motion.article>; })}
+        </div>
+
+        <section className="kien-size-feature">
+          <div className="kien-size-feature-visual"><span className="kien-size-feature-ring" /><span className="kien-size-feature-number">40<span>L</span></span><span className="kien-size-feature-caption">ESSENTIAL SPORTS BACKPACK</span></div>
+          <div className="kien-size-feature-copy"><p className="kien-support-kicker">A KIEN EVERYDAY ATHLETE PICK</p><h2>40 litres.<br /><span>Ready for more.</span></h2><p>Our KIEN Essential Sports Backpack is designed around a 40L storage capacity, giving you space for training essentials and everyday carry. Check its product page for the exact dimensions and feature details.</p><Link to="/new">Explore KIEN products <ArrowRight size={16} /></Link></div>
+        </section>
+
+        <section className="kien-size-measure">
+          <div className="kien-size-measure-icon"><Info size={25} /></div>
+          <div><h3>About dimensions and fit</h3><p>Capacity ranges above are general guidance, not exact product measurements. Bag dimensions, compartments and fit vary by model. Always use the dimensions and specifications listed on the individual product page when comparing products or checking whether a bag fits your intended use.</p></div>
+        </section>
+
+        <section className="kien-size-help"><div><p className="kien-support-kicker">NOT SURE WHICH ONE?</p><h2>We can help you choose.</h2><p>Tell us what you plan to carry and our team can point you towards the right product.</p></div><Link to="/contact">Ask our team <ArrowRight size={16} /></Link></section>
       </section>
     </main>
   );
