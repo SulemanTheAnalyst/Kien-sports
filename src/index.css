@@ -27,7 +27,7 @@
   .kien-safe-bottom { padding-bottom: env(safe-area-inset-bottom, 0px); }
   /* Storefront theme overrides must never leak into the separate admin studio. */
   .customer-site .bg-white,
-  .customer-site .bg-white\\/95,
+  .customer-site .bg-white\/95,
   .customer-site .bg-kien-white,
   .customer-site .bg-kien-off-white { background-color: #080808 !important; }
   .customer-site .bg-kien-stone,
