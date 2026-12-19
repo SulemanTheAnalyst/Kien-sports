@@ -454,7 +454,7 @@ export function CheckoutPage() {
   // ---- Empty cart ----
   if (!loading && items.length === 0 && phase === 'form') {
     return (
-      <main className="checkout-page bg-kien-stone min-h-screen py-8">
+      <main className="checkout-page kien-commerce-checkout bg-kien-stone min-h-screen py-8">
         <div className="kien-container">
           <div className="bg-white p-8 text-center max-w-md mx-auto">
             <h1 className="text-lg font-bold mb-2">Your bag is empty</h1>
@@ -477,7 +477,7 @@ export function CheckoutPage() {
         ? 'Your payment has been verified. Thank you for shopping with KIEN.'
         : 'Your order has been received. You will get an email once the payment is confirmed.';
     return (
-      <main className="checkout-page bg-kien-stone min-h-screen py-8">
+      <main className="checkout-page kien-commerce-checkout bg-kien-stone min-h-screen py-8">
         <div className="kien-container">
           <div className="bg-white p-8 max-w-lg mx-auto text-center">
             <CheckCircle2 className={`w-12 h-12 mx-auto mb-4 ${paid ? 'text-green-600' : 'text-kien-grey'}`} />
@@ -506,7 +506,7 @@ export function CheckoutPage() {
 
   if (phase === 'failed') {
     return (
-      <main className="checkout-page bg-kien-stone min-h-screen py-8">
+      <main className="checkout-page kien-commerce-checkout bg-kien-stone min-h-screen py-8">
         <div className="kien-container">
           <div className="bg-white p-8 max-w-lg mx-auto text-center">
             <AlertCircle className="w-12 h-12 mx-auto mb-4 text-kien-grey" />
@@ -526,7 +526,7 @@ export function CheckoutPage() {
   }
 
   return (
-    <main className="checkout-page bg-kien-stone min-h-screen py-8">
+    <main className="checkout-page kien-commerce-checkout bg-kien-stone min-h-screen py-8">
       <div className="kien-container">
         <nav className="flex items-center gap-2 text-xs text-kien-grey mb-8">
           <Link to="/" className="hover:text-kien-black transition-colors">Home</Link>
