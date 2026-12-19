@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import './CommercePages.css';
 import { motion } from 'framer-motion';
 import { Link, useNavigate } from 'react-router-dom';
 import { ChevronRight, CreditCard, Truck, Shield, Lock, CheckCircle2, AlertCircle } from 'lucide-react';
@@ -440,7 +441,7 @@ export function CheckoutPage() {
   // ---- Authentication gate ----
   if (initializing) {
     return (
-      <main className="checkout-page bg-kien-stone min-h-screen py-8">
+      <main className="checkout-page kien-commerce-checkout bg-kien-stone min-h-screen py-8">
         <div className="kien-container">
           <div className="bg-white p-8 text-center max-w-md mx-auto">
             <p className="text-sm text-kien-grey">Loading checkout…</p>
@@ -737,6 +738,12 @@ export function CheckoutPage() {
                       </label>
                     ))}
                   </div>
+                  {formData.paymentMethod === 'cod' && (
+                    <div className="kien-checkout-cod-note" role="note">
+                      <strong>Cash on Delivery with advance payment</strong>
+                      <p>A ₹100 COD charge is added to your order total. Pay ₹200 online now to confirm your order, then pay the remaining balance to the delivery agent.</p>
+                    </div>
+                  )}
                   <div className="flex gap-4 mt-6">
                     <Button variant="secondary" onClick={() => setStep(2)} disabled={phase !== 'form'}>Back</Button>
                     <Button
@@ -746,7 +753,7 @@ export function CheckoutPage() {
                       onClick={submitOrder}
                     >
                       <Lock className="w-4 h-4 mr-2" />
-                      {phase === 'processing' ? 'Placing Order…' : phase === 'confirming' ? 'Confirming Payment…' : `Pay ${formatPrice(total)}`}
+                      {phase === 'processing' ? 'Placing Order…' : phase === 'confirming' ? 'Confirming Payment…' : formData.paymentMethod === 'cod' ? 'Place COD Order' : `Pay ${formatPrice(total)}`}
                     </Button>
                   </div>
                 </div>
