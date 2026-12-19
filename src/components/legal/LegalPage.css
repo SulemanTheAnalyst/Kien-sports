@@ -1,0 +1,124 @@
+/* Shared KIEN legal pages: Privacy Policy and Terms & Conditions. Footer is intentionally untouched. */
+.kien-legal-page {
+  --legal-ink: #211f1b;
+  --legal-muted: #625b50;
+  --legal-beige: #f7f3ec;
+  --legal-champagne: #e8e0d2;
+  --legal-gold: #92713b;
+  background: var(--legal-beige);
+  color: var(--legal-ink);
+}
+.kien-legal-page,
+.kien-legal-page * { box-sizing: border-box; }
+.kien-legal-shell { width: min(1280px, calc(100% - 64px)); margin: 0 auto; }
+.kien-legal-hero {
+  position: relative;
+  min-height: 250px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  border-bottom: 1px solid rgba(255,255,255,.1);
+  background:
+    radial-gradient(ellipse at 78% 55%, rgba(198,174,122,.2), transparent 38%),
+    linear-gradient(105deg, #090909 0%, #15130f 58%, #292219 100%);
+  color: #fff;
+}
+.kien-legal-hero::before {
+  position: absolute;
+  content: "";
+  width: 65vw;
+  height: 175%;
+  right: -7%;
+  top: -40%;
+  border: 1px solid rgba(232,224,210,.14);
+  border-radius: 50%;
+  transform: rotate(-21deg);
+  box-shadow: 0 0 0 25px rgba(232,224,210,.025), 0 0 0 60px rgba(232,224,210,.018), 0 0 85px rgba(198,174,122,.09);
+}
+.kien-legal-hero-mark {
+  position: absolute;
+  top: 50%;
+  right: 14%;
+  color: rgba(232,224,210,.15);
+  font-size: clamp(190px, 29vw, 360px);
+  font-weight: 950;
+  font-style: italic;
+  line-height: .7;
+  letter-spacing: -.15em;
+  transform: translateY(-40%) rotate(-12deg);
+  text-shadow: 0 15px 60px rgba(0,0,0,.75);
+}
+.kien-legal-hero-inner { position: relative; z-index: 1; padding-top: 34px; padding-bottom: 38px; }
+.kien-legal-breadcrumb { display: flex; align-items: center; gap: 10px; margin-bottom: 27px; color: rgba(255,255,255,.7); font-size: 12px; }
+.kien-legal-breadcrumb a { color: inherit; text-decoration: none; }
+.kien-legal-breadcrumb a:hover { color: var(--legal-champagne); }
+.kien-legal-breadcrumb span:last-child { color: #fff; }
+.kien-legal-eyebrow { margin: 0 0 9px; color: #d5bd8b; font-size: 10px; font-weight: 800; letter-spacing: .2em; }
+.kien-legal-hero h1 { max-width: 780px; margin: 0; color: #fff; font-size: clamp(40px, 5vw, 62px); font-weight: 900; line-height: 1; letter-spacing: -.05em; }
+.kien-legal-hero-description { max-width: 520px; margin: 14px 0 0; color: rgba(255,255,255,.76); font-size: 14px; line-height: 1.6; }
+
+.kien-legal-content { padding: 46px 0 55px; background: var(--legal-beige); }
+.kien-legal-layout { display: grid; grid-template-columns: 220px minmax(0,1fr); gap: clamp(34px,5vw,70px); align-items: start; }
+.kien-legal-sidebar { position: sticky; top: 110px; padding-top: 9px; }
+.kien-legal-sidebar > p { margin: 0 0 14px; color: #795c32; font-size: 11px; font-weight: 850; letter-spacing: .16em; text-transform: uppercase; }
+.kien-legal-sidebar nav { display: grid; gap: 3px; }
+.kien-legal-sidebar nav a { display: block; padding: 9px 12px; border-left: 2px solid transparent; border-radius: 0 6px 6px 0; color: #3d3932; font-size: 12px; line-height: 1.35; text-decoration: none; transition: color .18s ease, background .18s ease, border-color .18s ease; }
+.kien-legal-sidebar nav a:hover,
+.kien-legal-sidebar nav a:focus-visible { border-left-color: var(--legal-gold); background: #eee4d4; color: #171613; outline: none; }
+.kien-legal-sidebar nav .kien-legal-overview-link { border-left-color: var(--legal-gold); background: #f0e6d7; color: #49351c; font-weight: 700; }
+.kien-legal-article { min-width: 0; }
+.kien-legal-commitment { display: flex; align-items: center; gap: 20px; padding: 20px 24px; border: 1px solid rgba(146,113,59,.08); border-radius: 12px; background: linear-gradient(110deg,#f1e7d8,#f7eee2); }
+.kien-legal-commitment-icon { display: flex; width: 54px; height: 54px; flex: 0 0 54px; align-items: center; justify-content: center; color: #79582d; }
+.kien-legal-commitment h2 { margin: 0 0 4px; color: #211f1b; font-size: 18px; font-weight: 850; letter-spacing: -.02em; }
+.kien-legal-commitment p { margin: 0; color: #514b42; font-size: 13px; line-height: 1.6; }
+.kien-legal-commitment a,
+.kien-legal-section-copy a { color: #79582d; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.kien-legal-sections { margin-top: 17px; }
+.kien-legal-section { position: relative; display: grid; grid-template-columns: 52px minmax(0,1fr) 20px; gap: 17px; align-items: start; padding: 15px 12px; border-bottom: 1px solid rgba(90,72,45,.13); scroll-margin-top: 115px; }
+.kien-legal-section-icon { display: flex; width: 48px; height: 48px; align-items: center; justify-content: center; border-radius: 9px; background: #f1e7d8; color: #79582d; }
+.kien-legal-section-copy { min-width: 0; }
+.kien-legal-section-copy h2 { margin: 2px 0 4px; color: #171613; font-size: 16px; font-weight: 850; line-height: 1.25; letter-spacing: -.015em; }
+.kien-legal-section-copy > div { color: #514d47; font-size: 13px; line-height: 1.62; }
+.kien-legal-section-copy p { margin: 0; }
+.kien-legal-backtop { display: inline-flex; align-items: center; justify-content: center; margin-top: 3px; color: #a18a64; opacity: 0; transform: translateY(3px); transition: opacity .18s ease, transform .18s ease; }
+.kien-legal-section:hover .kien-legal-backtop { opacity: 1; transform: none; }
+.kien-legal-contact-details { display: grid; justify-items: start; gap: 4px; }
+.kien-legal-contact-details strong { color: #29251f; }
+.kien-legal-contact-details a { color: #79582d; }
+.kien-legal-contact-details address { margin-top: 2px; color: #514d47; font-style: normal; }
+.kien-legal-updated { margin: 20px 0 0; color: #898176; font-size: 11px; font-style: italic; }
+
+@media (max-width: 850px) {
+  .kien-legal-shell { width: min(100% - 44px, 720px); }
+  .kien-legal-layout { grid-template-columns: 1fr; gap: 24px; }
+  .kien-legal-sidebar { position: static; padding: 0; }
+  .kien-legal-sidebar nav { display: flex; gap: 7px; overflow-x: auto; padding-bottom: 8px; scrollbar-width: thin; }
+  .kien-legal-sidebar nav a { flex: 0 0 auto; border: 1px solid rgba(90,72,45,.16); border-radius: 999px; padding: 8px 12px; white-space: nowrap; }
+  .kien-legal-sidebar nav .kien-legal-overview-link { border: 1px solid rgba(146,113,59,.4); }
+  .kien-legal-sidebar nav a:hover,
+  .kien-legal-sidebar nav a:focus-visible { border-color: var(--legal-gold); }
+}
+@media (max-width: 600px) {
+  .kien-legal-shell { width: calc(100% - 36px); }
+  .kien-legal-hero { min-height: 230px; }
+  .kien-legal-hero-inner { padding-top: 28px; padding-bottom: 30px; }
+  .kien-legal-breadcrumb { margin-bottom: 20px; }
+  .kien-legal-hero h1 { font-size: clamp(37px, 10vw, 49px); }
+  .kien-legal-hero-description { max-width: 310px; font-size: 13px; }
+  .kien-legal-hero-mark { right: 3%; font-size: 220px; opacity: .8; }
+  .kien-legal-content { padding: 28px 0 38px; }
+  .kien-legal-commitment { align-items: flex-start; gap: 12px; padding: 17px 15px; }
+  .kien-legal-commitment-icon { width: 39px; height: 39px; flex-basis: 39px; }
+  .kien-legal-commitment-icon svg { width: 28px; height: 28px; }
+  .kien-legal-commitment h2 { font-size: 16px; }
+  .kien-legal-commitment p { font-size: 12px; }
+  .kien-legal-section { grid-template-columns: 40px minmax(0,1fr); gap: 12px; padding: 14px 2px; }
+  .kien-legal-section-icon { width: 39px; height: 39px; }
+  .kien-legal-section-icon svg { width: 20px; height: 20px; }
+  .kien-legal-section-copy h2 { font-size: 14px; }
+  .kien-legal-section-copy > div { font-size: 12px; }
+  .kien-legal-backtop { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .kien-legal-page * { transition-duration: .01ms !important; }
+}
