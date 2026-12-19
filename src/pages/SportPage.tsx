@@ -5,7 +5,6 @@ import { ChevronDown, SlidersHorizontal } from 'lucide-react';
 
 import { ProductCard } from '../components/ui/ProductCard';
 import {
-  LoadingState,
   ErrorState,
   EmptyState,
 } from '../components/ui/StateViews';
