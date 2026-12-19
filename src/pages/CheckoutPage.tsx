@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import './CommercePages.css';
 import { motion } from 'framer-motion';
 import { Link, useNavigate } from 'react-router-dom';
-import { ChevronRight, CreditCard, Truck, Shield, Lock, CheckCircle2, AlertCircle } from 'lucide-react';
+import { ChevronRight, CreditCard, Truck, Shield, Lock, CheckCircle2, AlertCircle, ShoppingBag, UserRound, RefreshCw, Headphones } from 'lucide-react';
 import { useCart } from '../context/CartContext';
 import { useAuth } from '../context/AuthContext';
 import { Button } from '../components/ui/Button';
@@ -543,16 +543,18 @@ export function CheckoutPage() {
             transition={{ duration: 0.5 }}
           >
             <div className="kien-checkout-form-card bg-white p-6 lg:p-8">
-              <div className="kien-checkout-progress flex items-center gap-4 mb-8">
-                {[1, 2, 3].map((s) => (
-                  <div key={s} className="flex items-center">
-                    <div className={`w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold ${step >= s ? 'bg-kien-black text-white' : 'bg-kien-light-grey text-kien-grey'}`}>
-                      {s}
-                    </div>
-                    {s < 3 && <div className={`w-12 lg:w-20 h-0.5 ${step > s ? 'bg-kien-black' : 'bg-kien-light-grey'}`} />}
+              <div className="kien-checkout-progress" aria-label="Checkout progress">
+                {[
+                  { number: 1, label: 'Contact' },
+                  { number: 2, label: 'Address' },
+                  { number: 3, label: 'Payment' },
+                ].map((item, index) => (
+                  <div className={`kien-checkout-step ${step >= item.number ? 'is-active' : ''} ${step > item.number ? 'is-complete' : ''}`} key={item.number}>
+                    <div className="kien-checkout-step-marker">{step > item.number ? <CheckCircle2 size={18} /> : item.number}</div>
+                    <span>{item.label}</span>
+                    {index < 2 && <div className="kien-checkout-step-connector" />}
                   </div>
                 ))}
-                <div className="kien-checkout-step-labels"><span className={step >= 1 ? 'is-active' : ''}>Contact</span><span className={step >= 2 ? 'is-active' : ''}>Address</span><span className={step >= 3 ? 'is-active' : ''}>Payment</span></div>
               </div>
 
               {submitError && (
@@ -561,7 +563,7 @@ export function CheckoutPage() {
 
               {step === 1 && (
                 <div>
-                  <div className="kien-checkout-section-heading"><span>01 / YOUR DETAILS</span><h2>Contact Information</h2><p>We’ll use this to send you order updates.</p></div>
+                  <div className="kien-checkout-section-heading"><div className="kien-checkout-heading-icon"><UserRound size={27} /></div><div><span>01 / YOUR DETAILS</span><h2>Contact Information</h2><p>We’ll use this to send you order updates.</p></div></div>
                   <div className="space-y-4">
                     <div>
                       <label htmlFor="checkout-email" className="text-xs font-semibold uppercase tracking-wider text-kien-grey block mb-2">Email</label>
@@ -759,6 +761,12 @@ export function CheckoutPage() {
                   </div>
                 </div>
               )}
+              <div className="kien-checkout-benefits" aria-label="Shopping benefits">
+                <div><Truck /><strong>Free Shipping</strong><span>on Prepaid Orders</span></div>
+                <div><Shield /><strong>Secure Payments</strong><span>Powered by Razorpay</span></div>
+                <div><RefreshCw /><strong>7-Day Returns</strong><span>Easy return support</span></div>
+                <div><Headphones /><strong>Dedicated</strong><span>Customer Support</span></div>
+              </div>
             </div>
           </motion.div>
 
@@ -768,7 +776,7 @@ export function CheckoutPage() {
             transition={{ duration: 0.5, delay: 0.1 }}
           >
             <div className="kien-checkout-summary bg-white p-6 lg:p-8 sticky top-24">
-              <h2 className="text-lg font-bold mb-2">Order Summary</h2><p className="kien-checkout-summary-caption">Your selected items</p>
+              <div className="kien-checkout-summary-heading"><ShoppingBag size={34} /><div><h2 className="text-lg font-bold mb-2">Order Summary</h2><p className="kien-checkout-summary-caption">Your selected items</p></div><span className="kien-checkout-item-count">{items.reduce((count, item) => count + item.quantity, 0)}</span></div>
               <div className="space-y-4 mb-6">
                 {items.map((item) => (
                   <div key={item.id} className="flex gap-4">
