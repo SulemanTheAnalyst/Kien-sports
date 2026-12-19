@@ -48,7 +48,7 @@ export function LegalPageLayout({
             <p>On this page</p>
             <nav>
               <a className="kien-legal-overview-link" href="#overview">Overview</a>
-              {sections.map((section, index) => (
+              {sections.map(section => (
                 <a key={section.id} href={`#${section.id}`}>
                   {section.title.replace(/^\d+\.\s*/, '')}
                 </a>

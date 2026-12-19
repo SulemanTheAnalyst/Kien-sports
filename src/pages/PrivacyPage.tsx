@@ -1,5 +1,5 @@
 import {
-  Database, UserRound, Settings, Share2, LockKeyhole,
+  Database, Settings, Share2, LockKeyhole,
   SlidersHorizontal, Cookie, RefreshCw, Mail, Archive, Baby
 } from 'lucide-react';
 import { LegalPageLayout, type LegalSection } from '../components/legal/LegalPageLayout';
