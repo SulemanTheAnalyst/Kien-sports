@@ -191,106 +191,51 @@ function ProductGallery({ media, productName }: { media: GalleryItem[]; productN
   const clamped = Math.min(selected, Math.max(0, media.length - 1));
   const active = media[clamped];
 
-  // Arrow-key navigation between items (ignored while typing in a field).
   React.useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       const target = e.target as HTMLElement | null;
       if (target && ['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName)) return;
-      if (e.key === 'ArrowLeft') setSelected(i => Math.max(0, Math.min(i, media.length - 1) - 1));
-      if (e.key === 'ArrowRight') setSelected(i => Math.min(i + 1, media.length - 1));
+      if (e.key === 'ArrowLeft') setSelected(i => Math.max(0, i - 1));
+      if (e.key === 'ArrowRight') setSelected(i => Math.min(media.length - 1, i + 1));
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
   }, [media.length]);
 
-  if (media.length === 0) {
-    return (
-      <div className="aspect-[4/5] bg-kien-stone">
-        <MediaUnavailable label="Image coming soon" />
-      </div>
-    );
+  if (!media.length) {
+    return <div className="kien-pdp-empty-media"><span>KIEN</span><small>Product images coming soon</small></div>;
   }
 
   const markBroken = (url: string) => setBroken(prev => ({ ...prev, [url]: true }));
+  const renderMedia = (item: GalleryItem, isMain = false) => item.type === 'IMAGE'
+    ? broken[item.url]
+      ? <div className="kien-pdp-empty-media"><span>KIEN</span><small>Image unavailable</small></div>
+      : <img src={item.url} alt={item.alt ?? productName} onError={() => markBroken(item.url)} />
+    : broken[item.url]
+      ? <div className="kien-pdp-empty-media"><span>KIEN</span><small>Video unavailable</small></div>
+      : <video key={item.url} src={item.url} controls preload="metadata" playsInline aria-label={item.alt ?? `${productName} video`} onError={() => markBroken(item.url)} />;
 
   return (
-    <div>
-      <div className="relative aspect-[4/5] bg-kien-stone overflow-hidden">
-        {active.type === 'IMAGE' ? (
-          broken[active.url] ? (
-            <MediaUnavailable label="Image unavailable" />
-          ) : (
-            <img
-              src={active.url}
-              alt={active.alt ?? productName}
-              onError={() => markBroken(active.url)}
-              className="w-full h-full object-contain"
-            />
-          )
-        ) : broken[active.url] ? (
-          <MediaUnavailable label="Video unavailable" />
-        ) : (
-          // key remounts the element per item, so the previous video stops
-          // playing as soon as the gallery moves on. No autoplay, no sound.
-          <video
-            key={active.url}
-            src={active.url}
-            controls
-            preload="metadata"
-            playsInline
-            aria-label={active.alt ?? `${productName} video`}
-            onError={() => markBroken(active.url)}
-            className="w-full h-full object-contain bg-black"
-          />
-        )}
-
-        {media.length > 1 && (
-          <>
-            <button
-              onClick={() => setSelected(Math.max(0, clamped - 1))}
-              disabled={clamped === 0}
-              aria-label="Previous media"
-              className="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 flex items-center justify-center bg-white/90 hover:bg-white transition-colors disabled:opacity-0 disabled:cursor-default"
-            >
-              <ChevronLeft className="w-5 h-5" />
-            </button>
-            <button
-              onClick={() => setSelected(Math.min(media.length - 1, clamped + 1))}
-              disabled={clamped === media.length - 1}
-              aria-label="Next media"
-              className="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 flex items-center justify-center bg-white/90 hover:bg-white transition-colors disabled:opacity-0 disabled:cursor-default"
-            >
-              <ChevronRight className="w-5 h-5" />
-            </button>
-          </>
-        )}
-      </div>
-
+    <div className="kien-pdp-gallery">
       {media.length > 1 && (
-        <div className="grid grid-cols-5 gap-2 mt-2">
+        <div className="kien-pdp-thumbnails" aria-label="Product media">
           {media.map((item, index) => (
-            <button
-              key={item.url}
-              onClick={() => setSelected(index)}
-              aria-label={item.type === 'VIDEO' ? 'Play product video' : `View image ${index + 1}`}
-              className={`relative aspect-square bg-kien-stone overflow-hidden border-2 transition-colors ${
-                clamped === index ? 'border-kien-black' : 'border-transparent'
-              }`}
-            >
-              {item.type === 'IMAGE' ? (
-                <img src={item.url} alt={`${productName} view ${index + 1}`} className="w-full h-full object-cover" />
-              ) : (
-                <>
-                  <video src={item.url} preload="metadata" muted playsInline className="w-full h-full object-cover" />
-                  <span className="absolute bottom-1 right-1 text-[9px] font-bold uppercase tracking-wider bg-kien-black text-white px-1.5 py-0.5">
-                    Video
-                  </span>
-                </>
-              )}
+            <button key={item.url} type="button" onClick={() => setSelected(index)}
+              aria-label={item.type === 'VIDEO' ? 'View product video' : `View product image ${index + 1}`}
+              aria-pressed={clamped === index} className={clamped === index ? 'is-active' : ''}>
+              {item.type === 'IMAGE' ? <img src={item.url} alt="" /> : <><video src={item.url} muted preload="metadata" playsInline /><span>▶</span></>}
             </button>
           ))}
         </div>
       )}
+      <div className="kien-pdp-main-media">
+        {renderMedia(active, true)}
+        {media.length > 1 && <>
+          <button type="button" className="kien-pdp-gallery-arrow is-prev" onClick={() => setSelected(Math.max(0, clamped - 1))} disabled={clamped === 0} aria-label="Previous image"><ChevronLeft size={21} /></button>
+          <button type="button" className="kien-pdp-gallery-arrow is-next" onClick={() => setSelected(Math.min(media.length - 1, clamped + 1))} disabled={clamped === media.length - 1} aria-label="Next image"><ChevronRight size={21} /></button>
+          <span className="kien-pdp-media-count">{clamped + 1} / {media.length}</span>
+        </>}
+      </div>
     </div>
   );
 }
@@ -438,95 +383,60 @@ export function ProductPage() {
     setExpandedSection(expandedSection === section ? null : section);
   };
 
-  return (
-    <main className="product-detail-page kien-commerce-product">
-      <div className="kien-container py-4">
-        <nav className="flex items-center gap-2 text-xs text-kien-grey">
-          <Link to="/" className="hover:text-kien-black transition-colors">Home</Link>
-          <ChevronRight className="w-3 h-3" />
-          <Link to={`/${product.category}`} className="hover:text-kien-black transition-colors capitalize">
-            {product.category}
-          </Link>
-          <ChevronRight className="w-3 h-3" />
-          <span className="text-kien-black font-medium">{product.name}</span>
-        </nav>
-      </div>
+  const discount = product.compareAtPrice && product.compareAtPrice > displayPrice
+    ? Math.round((1 - displayPrice / product.compareAtPrice) * 100)
+    : 0;
 
-      <section className="kien-container pb-16 md:pb-24">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16">
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.5 }}
-          >
-            <div className="sticky top-24">
-              <ProductGallery media={galleryMedia} productName={product.name} />
-            </div>
+  return (
+    <main className="product-detail-page kien-commerce-product kien-pdp">
+      <div className="kien-pdp-hero">
+        <div className="kien-container kien-pdp-breadcrumb">
+          <Link to="/">Home</Link><ChevronRight size={13} />
+          <Link to={`/${product.category}`} className="capitalize">{product.category}</Link><ChevronRight size={13} />
+          <span>{product.name}</span>
+        </div>
+
+        <div className="kien-container kien-pdp-main-grid">
+          <motion.div className="kien-pdp-gallery-wrap" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .45 }}>
+            <ProductGallery media={galleryMedia} productName={product.name} />
           </motion.div>
 
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.2 }}
-            className="lg:py-4"
-          >
-            <p className="text-[11px] font-bold uppercase tracking-[0.25em] text-kien-grey mb-2">
-              {product.collection}
-            </p>
-            <h1 className="text-2xl md:text-3xl font-bold">{product.name}</h1>
+          <motion.div className="kien-pdp-details" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .45, delay: .08 }}>
+            <p className="kien-pdp-eyebrow">{product.collection || 'KIEN PERFORMANCE'}</p>
+            <h1>{product.name}</h1>
+            <p className="kien-pdp-description">{product.description}</p>
 
-            <div className="mt-4 flex items-center gap-3">
-              <span className="text-2xl font-bold">{formatPrice(displayPrice)}</span>
-              {product.compareAtPrice && (
-                <span className="text-lg text-kien-grey line-through">{formatPrice(product.compareAtPrice)}</span>
-              )}
+            <div className="kien-pdp-price-line">
+              <strong>{formatPrice(displayPrice)}</strong>
+              {product.compareAtPrice && <del>{formatPrice(product.compareAtPrice)}</del>}
+              {discount > 0 && <span className="kien-pdp-discount">{discount}% OFF</span>}
             </div>
-
-            {!available && (
-              <p className="mt-3 text-xs font-bold uppercase tracking-wider text-kien-grey">Out of Stock</p>
-            )}
-
-            <p className="mt-5 text-sm text-kien-grey leading-relaxed">
-              {product.description}
-            </p>
+            <p className="kien-pdp-tax-note">Inclusive of all applicable taxes</p>
+            {!available && <p className="kien-pdp-stock is-out">Currently out of stock</p>}
+            {available && maxQty <= 5 && <p className="kien-pdp-stock">Only {maxQty} left in stock</p>}
 
             <ProductOffers productId={product.id} />
 
-            <div className="mt-8">
-              <p className="text-xs font-bold uppercase tracking-wider mb-3">
-                Color: {product.colors[selectedColor]?.name}
-              </p>
-              <div className="flex gap-3">
-                {product.colors.map((color, index) => (
-                  <button
-                    key={color.name}
-                    onClick={() => { setSelectedColor(index); setSelectedSize(null); }}
-                    className={`w-8 h-8 rounded-full border-2 transition-all ${
-                      selectedColor === index ? 'border-kien-black scale-110' : 'border-kien-light-grey'
-                    }`}
-                    style={{ backgroundColor: color.hex }}
-                    title={color.name}
-                  />
-                ))}
+            {product.colors.length > 0 && (
+              <div className="kien-pdp-option-block">
+                <div className="kien-pdp-option-heading"><span>Colour</span><strong>{product.colors[selectedColor]?.name}</strong></div>
+                <div className="kien-pdp-colours">
+                  {product.colors.map((color, index) => (
+                    <button key={color.name} type="button" onClick={() => { setSelectedColor(index); setSelectedSize(null); }}
+                      aria-label={`Select ${color.name}`} aria-pressed={selectedColor === index}
+                      className={selectedColor === index ? 'is-selected' : ''} style={{ backgroundColor: color.hex }} />
+                  ))}
+                </div>
               </div>
-            </div>
+            )}
 
             {sizedVariants.length > 0 && (
-              <div className="mt-8">
-                <p className="text-xs font-bold uppercase tracking-wider mb-3">Size</p>
-                <div className="flex gap-2">
+              <div className="kien-pdp-option-block">
+                <div className="kien-pdp-option-heading"><span>Size</span>{selectedSize && <strong>{selectedSize}</strong>}</div>
+                <div className="kien-pdp-sizes">
                   {sizedVariants.map(v => (
-                    <button
-                      key={v.id}
-                      onClick={() => setSelectedSize(v.size)}
-                      disabled={v.availableQty <= 0}
-                      className={`px-4 py-2 border text-xs font-semibold transition-colors ${
-                        selectedSize === v.size
-                          ? 'border-kien-black bg-kien-black text-white'
-                          : 'border-kien-light-grey text-kien-black hover:border-kien-black'
-                      } ${v.availableQty <= 0 ? 'opacity-40 cursor-not-allowed' : ''}`}
-                      title={v.availableQty <= 0 ? 'Out of stock' : v.size ?? ''}
-                    >
+                    <button key={v.id} type="button" onClick={() => setSelectedSize(v.size)} disabled={v.availableQty <= 0}
+                      aria-pressed={selectedSize === v.size} className={selectedSize === v.size ? 'is-selected' : ''}>
                       {v.size}
                     </button>
                   ))}
@@ -534,197 +444,78 @@ export function ProductPage() {
               </div>
             )}
 
-            <div className="mt-8">
-              <p className="text-xs font-bold uppercase tracking-wider mb-3">Quantity</p>
-              <div className="inline-flex items-center border border-kien-light-grey">
-                <button
-                  onClick={() => setQuantity(Math.max(1, quantity - 1))}
-                  className="p-3 hover:bg-kien-stone transition-colors"
-                  aria-label="Decrease quantity"
-                >
-                  <Minus className="w-4 h-4" />
-                </button>
-                <span className="px-6 text-sm font-semibold">{quantity}</span>
-                <button
-                  onClick={() => setQuantity(Math.min(quantity + 1, maxQty > 0 ? maxQty : quantity + 1))}
-                  className="p-3 hover:bg-kien-stone transition-colors"
-                  aria-label="Increase quantity"
-                >
-                  <Plus className="w-4 h-4" />
-                </button>
+            <div className="kien-pdp-buy-row">
+              <div className="kien-pdp-quantity">
+                <span>Quantity</span>
+                <div>
+                  <button type="button" onClick={() => setQuantity(Math.max(1, quantity - 1))} aria-label="Decrease quantity" disabled={quantity <= 1}><Minus size={16} /></button>
+                  <strong>{quantity}</strong>
+                  <button type="button" onClick={() => setQuantity(Math.min(quantity + 1, maxQty > 0 ? maxQty : quantity + 1))} aria-label="Increase quantity" disabled={maxQty > 0 && quantity >= maxQty}><Plus size={16} /></button>
+                </div>
               </div>
-              {maxQty > 0 && maxQty <= 5 && (
-                <p className="mt-2 text-xs text-kien-grey">Only {maxQty} left in stock.</p>
-              )}
+              {available && <span className="kien-pdp-stock-indicator"><i /> In stock</span>}
             </div>
 
-            {addError && <p className="mt-4 text-xs text-kien-black bg-kien-stone px-4 py-3">{addError}</p>}
-
-            <div className="mt-8 space-y-3">
-              <Button
-                variant="primary"
-                className="w-full"
-                size="lg"
-                disabled={!available || adding}
-                onClick={() => handleAddToBag(false)}
-              >
-                {adding ? 'Adding…' : available ? `Add to Bag — ${formatPrice(displayPrice * quantity)}` : 'Out of Stock'}
+            {addError && <p className="kien-pdp-error" role="alert">{addError}</p>}
+            <div className="kien-pdp-actions">
+              <Button variant="primary" className="w-full" size="lg" disabled={!available || adding} onClick={() => handleAddToBag(false)}>
+                {adding ? 'Adding…' : available ? `Add to Bag · ${formatPrice(displayPrice * quantity)}` : 'Out of Stock'}
               </Button>
-              <Button
-                variant="secondary"
-                className="w-full"
-                size="lg"
-                disabled={!available || adding}
-                onClick={() => handleAddToBag(true)}
-              >
-                Buy Now
-              </Button>
+              <Button variant="secondary" className="w-full" size="lg" disabled={!available || adding} onClick={() => handleAddToBag(true)}>Buy Now</Button>
             </div>
 
-            <div className="mt-8 grid grid-cols-3 gap-4">
-              <div className="text-center p-3 border border-kien-light-grey">
-                <Truck className="w-4 h-4 mx-auto mb-1.5" strokeWidth={1.5} />
-                <p className="text-[10px] font-medium uppercase tracking-wider">
-                  Free Shipping on Prepaid
-                </p>
-              </div>
-              <div className="text-center p-3 border border-kien-light-grey">
-                <RotateCcw className="w-4 h-4 mx-auto mb-1.5" strokeWidth={1.5} />
-                <p className="text-[10px] font-medium uppercase tracking-wider">7-Day Returns</p>
-              </div>
-              <div className="text-center p-3 border border-kien-light-grey">
-                <Shield className="w-4 h-4 mx-auto mb-1.5" strokeWidth={1.5} />
-                <p className="text-[10px] font-medium uppercase tracking-wider">Product Support</p>
-              </div>
-            </div>
-
-            <div className="mt-10 border-t border-kien-light-grey divide-y divide-kien-light-grey">
-              <div>
-                <button
-                  onClick={() => toggleSection('features')}
-                  className="flex items-center justify-between w-full py-5 text-left"
-                >
-                  <span className="text-sm font-bold uppercase tracking-wider">Features</span>
-                  <Plus className={`w-4 h-4 transition-transform ${expandedSection === 'features' ? 'rotate-45' : ''}`} />
-                </button>
-                {expandedSection === 'features' && (
-                  <div className="pb-5 space-y-4">
-                    {product.features.map(feature => (
-                      <div key={feature.title}>
-                        <h4 className="text-sm font-semibold">{feature.title}</h4>
-                        <p className="text-sm text-kien-grey mt-0.5">{feature.description}</p>
-                      </div>
-                    ))}
-                  </div>
-                )}
-              </div>
-
-              <div>
-                <button
-                  onClick={() => toggleSection('materials')}
-                  className="flex items-center justify-between w-full py-5 text-left"
-                >
-                  <span className="text-sm font-bold uppercase tracking-wider">Materials</span>
-                  <Plus className={`w-4 h-4 transition-transform ${expandedSection === 'materials' ? 'rotate-45' : ''}`} />
-                </button>
-                {expandedSection === 'materials' && (
-                  <div className="pb-5">
-                    <ul className="space-y-2">
-                      {product.materials.map(material => (
-                        <li key={material} className="text-sm text-kien-grey">{material}</li>
-                      ))}
-                    </ul>
-                  </div>
-                )}
-              </div>
-
-              <div>
-                <button
-                  onClick={() => toggleSection('specs')}
-                  className="flex items-center justify-between w-full py-5 text-left"
-                >
-                  <span className="text-sm font-bold uppercase tracking-wider">Specifications</span>
-                  <Plus className={`w-4 h-4 transition-transform ${expandedSection === 'specs' ? 'rotate-45' : ''}`} />
-                </button>
-                {expandedSection === 'specs' && (
-                  <div className="pb-5 space-y-2">
-                    {product.dimensions && (
-                      <div className="flex justify-between text-sm">
-                        <span className="text-kien-grey">Dimensions</span>
-                        <span className="font-medium">{product.dimensions}</span>
-                      </div>
-                    )}
-                    {product.weight && (
-                      <div className="flex justify-between text-sm">
-                        <span className="text-kien-grey">Weight</span>
-                        <span className="font-medium">{product.weight}</span>
-                      </div>
-                    )}
-                    {product.capacity && (
-                      <div className="flex justify-between text-sm">
-                        <span className="text-kien-grey">Capacity</span>
-                        <span className="font-medium">{product.capacity}</span>
-                      </div>
-                    )}
-                    {product.sku && (
-                      <div className="flex justify-between text-sm">
-                        <span className="text-kien-grey">SKU</span>
-                        <span className="font-medium">{product.sku}</span>
-                      </div>
-                    )}
-                  </div>
-                )}
-              </div>
-
-              <div>
-                <button
-                  onClick={() => toggleSection('shipping')}
-                  className="flex items-center justify-between w-full py-5 text-left"
-                >
-                  <span className="text-sm font-bold uppercase tracking-wider">Shipping & Returns</span>
-                  <Plus className={`w-4 h-4 transition-transform ${expandedSection === 'shipping' ? 'rotate-45' : ''}`} />
-                </button>
-                {expandedSection === 'shipping' && (
-                  <div className="pb-5 space-y-3 text-sm text-kien-grey">
-                    <p>Shipping is free on prepaid orders.</p>
-                    <p>For Cash on Delivery, a ₹100 COD charge is added to the order total. A ₹200 advance is paid online at checkout, and the remaining balance is paid to the delivery agent.</p>
-                    <p>Return requests must be raised within 7 days of delivery. Products must meet the return eligibility conditions.</p>
-                  </div>
-                )}
-              </div>
-
-              <div>
-                <button
-                  onClick={() => toggleSection('care')}
-                  className="flex items-center justify-between w-full py-5 text-left"
-                >
-                  <span className="text-sm font-bold uppercase tracking-wider">Product Care</span>
-                  <Plus className={`w-4 h-4 transition-transform ${expandedSection === 'care' ? 'rotate-45' : ''}`} />
-                </button>
-                {expandedSection === 'care' && (
-                  <div className="pb-5 space-y-2 text-sm text-kien-grey">
-                    <p>Spot clean with a damp cloth for everyday marks.</p>
-                    <p>Air dry away from direct heat or sunlight.</p>
-                    <p>Store in a cool, dry place when not in use.</p>
-                    <p>Avoid overloading beyond recommended capacity.</p>
-                  </div>
-                )}
-              </div>
+            <div className="kien-pdp-service-grid">
+              <div><Truck size={21} /><strong>Free shipping</strong><span>On prepaid orders</span></div>
+              <div><RotateCcw size={21} /><strong>₹100 COD charge</strong><span>₹200 advance, balance at delivery</span></div>
+              <div><Shield size={21} /><strong>7-day returns</strong><span>Subject to return conditions</span></div>
             </div>
           </motion.div>
         </div>
+      </div>
+
+      {product.features.length > 0 && (
+        <section className="kien-pdp-feature-band">
+          <div className="kien-container">
+            <div className="kien-pdp-feature-heading"><p>DESIGNED TO PERFORM</p><h2>Made for the way<br />you move.</h2></div>
+            <div className="kien-pdp-feature-list">
+              {product.features.slice(0, 4).map((feature, index) => (
+                <article key={feature.title}><span>0{index + 1}</span><h3>{feature.title}</h3><p>{feature.description}</p></article>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      <section className="kien-pdp-information">
+        <div className="kien-container kien-pdp-information-grid">
+          <div className="kien-pdp-information-intro"><p>PRODUCT DETAILS</p><h2>Every detail<br />has a purpose.</h2><span>Explore the construction, specifications and care guidance for this product.</span></div>
+          <div className="kien-pdp-accordions">
+            {[
+              { id: 'features', title: 'Features', content: <ul>{product.features.map(feature => <li key={feature.title}>{feature.title}: {feature.description}</li>)}</ul> },
+              { id: 'materials', title: 'Materials & Build', content: <ul>{product.materials.map(material => <li key={material}>{material}</li>)}</ul> },
+              { id: 'specs', title: 'Specifications', content: <dl>{product.dimensions && <div><dt>Dimensions</dt><dd>{product.dimensions}</dd></div>}{product.weight && <div><dt>Weight</dt><dd>{product.weight}</dd></div>}{product.capacity && <div><dt>Capacity</dt><dd>{product.capacity}</dd></div>}{product.sku && <div><dt>SKU</dt><dd>{product.sku}</dd></div>}</dl> },
+              { id: 'shipping', title: 'Shipping & Returns', content: <div><p>Shipping is free on prepaid orders.</p><p>For COD orders, a ₹100 COD charge is added. Pay ₹200 online at checkout and the remaining order balance to the delivery agent.</p><p>Return requests must be raised within 7 days of delivery and are subject to product condition and eligibility checks.</p><Link to="/shipping">Read shipping policy</Link> · <Link to="/returns">Read return policy</Link></div> },
+              { id: 'care', title: 'Product Care', content: <div><p>Spot clean with a damp cloth for everyday marks.</p><p>Air dry away from direct heat or sunlight.</p><p>Store in a cool, dry place when not in use.</p><p>Avoid overloading beyond recommended capacity.</p></div> },
+            ].map(section => (
+              <section className={expandedSection === section.id ? 'is-open' : ''} key={section.id}>
+                <button type="button" onClick={() => toggleSection(section.id)} aria-expanded={expandedSection === section.id}>
+                  <span>{section.title}</span><Plus size={18} />
+                </button>
+                {expandedSection === section.id && <div className="kien-pdp-accordion-content">{section.content}</div>}
+              </section>
+            ))}
+          </div>
+        </div>
       </section>
 
-      <ProductReviews productId={product.id} />
+      <div className="kien-pdp-reviews"><ProductReviews productId={product.id} /></div>
 
       {relatedProducts.length > 0 && (
-        <section className="kien-section bg-kien-stone border-t border-kien-light-grey">
+        <section className="kien-pdp-related">
           <div className="kien-container">
-            <h2 className="text-xl font-bold uppercase tracking-tight mb-8">You May Also Like</h2>
+            <div className="kien-pdp-related-heading"><div><p>COMPLETE YOUR KIT</p><h2>You may also like.</h2></div><Link to="/new">View all <ChevronRight size={16} /></Link></div>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
-              {relatedProducts.map(p => (
-                <ProductCard key={p.id} product={p} />
-              ))}
+              {relatedProducts.map(p => <ProductCard key={p.id} product={p} />)}
             </div>
           </div>
         </section>
