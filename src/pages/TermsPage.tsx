@@ -1,112 +1,106 @@
-import { motion } from 'framer-motion';
+import {
+  Info, Laptop, UserRound, CreditCard, Truck, RefreshCw,
+  Package, Shield, Ban, Scale, FilePenLine, Gavel, Mail
+} from 'lucide-react';
+import { LegalPageLayout, type LegalSection } from '../components/legal/LegalPageLayout';
+
+const sections: LegalSection[] = [
+  {
+    id: 'overview',
+    title: '1. Overview',
+    icon: Info,
+    content: <p>These Terms of Service (“Terms”) govern your use of the KIEN website, our products, services, and any related communication with us.</p>,
+  },
+  {
+    id: 'use-of-website',
+    title: '2. Use of Our Website',
+    icon: Laptop,
+    content: <p>You agree to use our website only for lawful purposes and in accordance with these Terms. You must not misuse, disrupt, or attempt to gain unauthorized access to our systems.</p>,
+  },
+  {
+    id: 'account-registration',
+    title: '3. Account & Registration',
+    icon: UserRound,
+    content: <p>You may create an account to place orders, track purchases, and manage your information. You are responsible for keeping your account credentials secure.</p>,
+  },
+  {
+    id: 'orders-payments',
+    title: '4. Orders & Payments',
+    icon: CreditCard,
+    content: <p>When you place an order, you represent that the information provided is accurate and complete. We reserve the right to refuse or cancel an order for reasons including product availability, pricing errors, or suspected fraud. Available payment methods and any applicable payment terms are shown during checkout.</p>,
+  },
+  {
+    id: 'shipping-delivery',
+    title: '5. Shipping & Delivery',
+    icon: Truck,
+    content: <p>Shipping times are estimates and are not guaranteed. Delivery is handled through our logistics partners. KIEN is not responsible for delays caused by carriers or other factors beyond our reasonable control. For more information, please review our <a href="/shipping">Shipping Policy</a>.</p>,
+  },
+  {
+    id: 'returns-refunds',
+    title: '6. Returns & Refunds',
+    icon: RefreshCw,
+    content: <p>Returns and refunds are governed by our <a href="/returns">Returns Policy</a>. Please review that policy for eligibility, timelines, product-condition requirements, and refund processing details.</p>,
+  },
+  {
+    id: 'product-information',
+    title: '7. Product Information',
+    icon: Package,
+    content: <p>We make reasonable efforts to display product descriptions, images, colours, and specifications accurately. Actual colours may vary depending on your screen settings and lighting. Product availability may change without notice.</p>,
+  },
+  {
+    id: 'intellectual-property',
+    title: '8. Intellectual Property',
+    icon: Shield,
+    content: <p>All content on this website, including text, graphics, logos, images, and software, is the property of KIEN Sports Private Limited and is protected by applicable intellectual property laws. You may not reproduce, distribute, or create derivative works without our express written permission.</p>,
+  },
+  {
+    id: 'prohibited-activities',
+    title: '9. Prohibited Activities',
+    icon: Ban,
+    content: <p>You agree not to engage in activities such as fraud, misuse of our content, unauthorized resale, interference with website operation, or any action that may harm KIEN or other users.</p>,
+  },
+  {
+    id: 'limitation-of-liability',
+    title: '10. Limitation of Liability',
+    icon: Scale,
+    content: <p>To the maximum extent permitted by applicable law, KIEN Sports Private Limited shall not be liable for indirect, incidental, special, consequential, or punitive damages arising from your use of our website or products. Nothing in these Terms excludes liability that cannot legally be excluded.</p>,
+  },
+  {
+    id: 'changes-to-terms',
+    title: '11. Changes to Terms',
+    icon: FilePenLine,
+    content: <p>We may update these Terms from time to time. Any changes will be posted on this page with the revised date. Continued use of the website after changes are posted constitutes acceptance of the updated Terms.</p>,
+  },
+  {
+    id: 'governing-law',
+    title: '12. Governing Law',
+    icon: Gavel,
+    content: <p>These Terms of Service are governed by the laws of India. Any disputes will be handled by the courts having jurisdiction under applicable law.</p>,
+  },
+  {
+    id: 'contact-us',
+    title: '13. Contact Us',
+    icon: Mail,
+    content: (
+      <div className="kien-legal-contact-details">
+        <strong>KIEN Sports Private Limited</strong>
+        <a href="mailto:support@kiensports.com">support@kiensports.com</a>
+        <a href="tel:+917763068476">+91 7763068476</a>
+        <address>Ground Floor, Baitul Amaan, House number: 4, Iqra Global School Campus Gali, Sharif Colony, Patna, Bihar - 800006, India</address>
+      </div>
+    ),
+  },
+];
 
 export function TermsPage() {
   return (
-    <main className="kien-terms-page">
-      <section className="relative h-[40vh] bg-kien-black overflow-hidden">
-        <div className="absolute inset-0 flex items-center justify-center text-center kien-container">
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7 }}
-          >
-            <h1 className="text-display font-black uppercase text-white tracking-tight">
-              Terms of Service
-            </h1>
-            <p className="mt-4 text-base text-white/60">
-              Last updated: January 2026
-            </p>
-          </motion.div>
-        </div>
-      </section>
-
-      <section className="kien-section bg-white">
-        <div className="kien-container">
-          <div className="max-w-3xl mx-auto prose prose-sm">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5 }}
-              className="space-y-8 text-kien-grey"
-            >
-              <section>
-                <h2 className="text-lg font-bold text-kien-black mb-3">1. Agreement to Terms</h2>
-                <p className="leading-relaxed">
-                  By accessing or using the KIEN Sports website (kiensports.com), you agree to be bound by these Terms of Service. If you disagree with any part of these terms, you may not access the website.
-                </p>
-              </section>
-
-              <section>
-                <h2 className="text-lg font-bold text-kien-black mb-3">2. Products and Pricing</h2>
-                <p className="leading-relaxed">
-                  All products are subject to availability. We reserve the right to discontinue any product at any time. Prices are subject to change without notice. We make every effort to ensure accurate pricing, but errors may occur. If a product is listed at an incorrect price, we will contact you for instructions before processing your order.
-                </p>
-              </section>
-
-              <section>
-                <h2 className="text-lg font-bold text-kien-black mb-3">3. Orders and Payment</h2>
-                <p className="leading-relaxed">
-                  When you place an order, you represent that the information provided is accurate and complete. We reserve the right to refuse or cancel any order for any reason, including product availability, errors in pricing, or suspected fraud. Payment must be received before orders are processed.
-                </p>
-              </section>
-
-              <section>
-                <h2 className="text-lg font-bold text-kien-black mb-3">4. Shipping</h2>
-                <p className="leading-relaxed">
-                  Shipping times are estimates and not guaranteed. KIEN Sports is not responsible for delays caused by shipping carriers, customs, or other factors beyond our control. Risk of loss passes to you upon delivery to the carrier.
-                </p>
-              </section>
-
-              <section>
-                <h2 className="text-lg font-bold text-kien-black mb-3">5. Returns and Refunds</h2>
-                <p className="leading-relaxed">
-                  Please refer to our Returns Policy for information on returns and refunds. Products must be returned in their original condition within 7 days of delivery. Refunds will be processed within 5-7 business days of receiving the returned product.
-                </p>
-              </section>
-
-              <section>
-                <h2 className="text-lg font-bold text-kien-black mb-3">6. Intellectual Property</h2>
-                <p className="leading-relaxed">
-                  All content on this website, including text, graphics, logos, images, and software, is the property of KIEN Sports Private Limited and is protected by Indian and international copyright laws. You may not reproduce, distribute, or create derivative works without our express written permission.
-                </p>
-              </section>
-
-              <section>
-                <h2 className="text-lg font-bold text-kien-black mb-3">7. Limitation of Liability</h2>
-                <p className="leading-relaxed">
-                  KIEN Sports Private Limited shall not be liable for any indirect, incidental, special, consequential, or punitive damages arising from your use of our products or services. Our total liability shall not exceed the amount paid by you for the product in question.
-                </p>
-              </section>
-
-              <section>
-                <h2 className="text-lg font-bold text-kien-black mb-3">8. Governing Law</h2>
-                <p className="leading-relaxed">
-                  These Terms of Service shall be governed by and construed in accordance with the laws of India. Any disputes arising from these terms shall be subject to the exclusive jurisdiction of the courts in Mumbai, Maharashtra.
-                </p>
-              </section>
-
-              <section>
-                <h2 className="text-lg font-bold text-kien-black mb-3">9. Changes to Terms</h2>
-                <p className="leading-relaxed">
-                  We reserve the right to modify these Terms of Service at any time. Changes will be effective immediately upon posting. Your continued use of the website constitutes acceptance of the modified terms.
-                </p>
-              </section>
-
-              <section>
-                <h2 className="text-lg font-bold text-kien-black mb-3">10. Contact</h2>
-                <p className="leading-relaxed">
-                  For questions about these Terms of Service, please contact us at:
-                </p>
-                <p className="mt-2">
-                  <strong>KIEN Sports Private Limited</strong><br />
-                  Email: legal@kiensports.com<br />
-                  Address: Mumbai, Maharashtra, India
-                </p>
-              </section>
-            </motion.div>
-          </div>
-        </div>
-      </section>
-    </main>
+    <LegalPageLayout
+      title="Terms & Conditions"
+      description="Please read these terms carefully before using our website or placing an order."
+      agreementTitle="Agreement to Terms"
+      agreementText={<>By accessing or using our website or placing an order, you agree to these Terms &amp; Conditions and our <a href="/privacy">Privacy Policy</a>.</>}
+      sections={sections}
+      updated="January 2026"
+    />
   );
 }
