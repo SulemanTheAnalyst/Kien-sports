@@ -6,7 +6,7 @@ import { LegalPageLayout, type LegalSection } from '../components/legal/LegalPag
 
 const sections: LegalSection[] = [
   {
-    id: 'overview',
+    id: 'terms-overview',
     title: '1. Overview',
     icon: Info,
     content: <p>These Terms of Service (“Terms”) govern your use of the KIEN website, our products, services, and any related communication with us.</p>,
