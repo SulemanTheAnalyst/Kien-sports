@@ -1,4 +1,3 @@
-import { motion } from 'framer-motion';
 import { Package, ClipboardList, Truck, Wallet, CheckCircle2, AlertCircle, ArrowRight, Mail, Phone, ShieldCheck } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import './SupportPages.css';
