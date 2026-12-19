@@ -1,0 +1,124 @@
+.kien-shipping-page {
+  --ship-ink: #171613;
+  --ship-muted: #625b50;
+  --ship-beige: #f7f3ec;
+  --ship-champagne: #e8e0d2;
+  --ship-gold: #c6ae7a;
+  background: var(--ship-beige);
+  color: var(--ship-ink);
+}
+.kien-shipping-page * { box-sizing: border-box; }
+.kien-shipping-shell { width: min(1240px, calc(100% - 64px)); margin: 0 auto; }
+.kien-shipping-hero { position: relative; min-height: 490px; display: flex; align-items: center; overflow: hidden; color: #fff; background: radial-gradient(ellipse at 75% 52%,rgba(198,174,122,.18),transparent 35%),linear-gradient(110deg,#070707 0%,#11100e 55%,#272117 100%); }
+.kien-shipping-hero::before { content:""; position:absolute; width:65vw; height:160%; right:-8%; top:-28%; border:1px solid rgba(232,224,210,.15); border-radius:50%; transform:rotate(-24deg); box-shadow:0 0 0 28px rgba(232,224,210,.025),0 0 0 70px rgba(232,224,210,.018); }
+.kien-shipping-hero-orbit { position:absolute; width:520px; height:520px; right:13%; top:50%; border:1px solid rgba(198,174,122,.2); border-radius:50%; transform:translateY(-50%); box-shadow:inset 0 0 90px rgba(198,174,122,.06),0 0 90px rgba(198,174,122,.06); }
+.kien-shipping-hero-orbit::after { content:""; position:absolute; inset:48px; border:1px solid rgba(232,224,210,.1); border-radius:50%; }
+.kien-shipping-hero-inner { position:relative; z-index:1; padding:68px 0 76px; }
+.kien-shipping-eyebrow,.kien-shipping-kicker { margin:0 0 14px; color:#987a4b; font-size:10px; font-weight:850; letter-spacing:.2em; }
+.kien-shipping-eyebrow { color:#d5bd8b; }
+.kien-shipping-hero-icon { display:flex; width:52px; height:52px; align-items:center; justify-content:center; margin-bottom:20px; border:1px solid rgba(232,224,210,.35); border-radius:50%; color:#e8e0d2; }
+.kien-shipping-hero h1 { max-width:680px; margin:0; color:#fff; font-size:clamp(54px,7vw,88px); font-weight:950; line-height:.91; letter-spacing:-.065em; text-transform:uppercase; }
+.kien-shipping-hero h1 span { color:#c6ae7a; }
+.kien-shipping-hero-inner > p:not(.kien-shipping-eyebrow) { max-width:440px; margin:22px 0 0; color:rgba(255,255,255,.68); font-size:15px; line-height:1.65; }
+.kien-shipping-hero-link { display:inline-flex; align-items:center; gap:10px; margin-top:28px; color:#e8e0d2; font-size:12px; font-weight:800; letter-spacing:.04em; text-decoration:none; }
+.kien-shipping-hero-link:hover { color:#c6ae7a; }
+.kien-shipping-hero-note { position:absolute; right:32px; bottom:28px; color:rgba(255,255,255,.35); font-size:9px; font-weight:800; letter-spacing:.2em; writing-mode:vertical-rl; }
+.kien-shipping-content { padding-top:76px; padding-bottom:76px; }
+.kien-shipping-intro { display:flex; justify-content:space-between; align-items:end; gap:45px; margin-bottom:34px; }
+.kien-shipping-intro h2,.kien-shipping-section-heading h2 { margin:0; color:#1b1915; font-size:clamp(30px,4vw,45px); font-weight:900; line-height:1.05; letter-spacing:-.05em; }
+.kien-shipping-intro h2 span { color:#92713b; }
+.kien-shipping-intro-copy { max-width:350px; margin:0 0 4px; color:#625b50; font-size:13px; line-height:1.7; }
+.kien-shipping-charge-grid { display:grid; grid-template-columns:1fr 1fr; gap:18px; scroll-margin-top:110px; }
+.kien-shipping-charge-card { min-height:280px; padding:28px 30px; border:1px solid rgba(70,55,32,.12); border-radius:12px; background:#fffdf9; box-shadow:0 10px 30px rgba(48,38,22,.035); }
+.kien-shipping-prepaid { background:linear-gradient(135deg,#eee5d7,#f9f5ee); }
+.kien-shipping-cod { background:#171613; color:#fff; border-color:#171613; }
+.kien-shipping-card-top { display:flex; justify-content:space-between; align-items:center; }
+.kien-shipping-icon { display:flex; width:44px; height:44px; align-items:center; justify-content:center; border-radius:9px; background:rgba(146,113,59,.12); color:#79582d; }
+.kien-shipping-cod .kien-shipping-icon { background:rgba(232,224,210,.1); color:#d5bd8b; }
+.kien-shipping-badge { color:#79582d; font-size:9px; font-weight:900; letter-spacing:.15em; }
+.kien-shipping-cod .kien-shipping-badge { color:#d5bd8b; }
+.kien-shipping-card-label { margin:23px 0 8px; color:#82796b; font-size:10px; font-weight:850; letter-spacing:.16em; }
+.kien-shipping-cod .kien-shipping-card-label { color:rgba(255,255,255,.48); }
+.kien-shipping-charge-card h3 { margin:0; color:#1c1a16; font-size:32px; font-weight:900; letter-spacing:-.045em; }
+.kien-shipping-charge-card h3 span { color:#92713b; }
+.kien-shipping-cod h3 { color:#fff; }
+.kien-shipping-cod h3 span { color:#c6ae7a; }
+.kien-shipping-card-description { max-width:500px; min-height:42px; margin:9px 0 17px; color:#625b50; font-size:12px; line-height:1.6; }
+.kien-shipping-cod .kien-shipping-card-description { color:rgba(255,255,255,.65); }
+.kien-shipping-card-rule { display:flex; align-items:center; gap:9px; margin-top:9px; color:#4f493f; font-size:11px; }
+.kien-shipping-card-rule svg { flex:0 0 auto; color:#92713b; }
+.kien-shipping-cod .kien-shipping-card-rule { color:rgba(255,255,255,.8); }
+.kien-shipping-cod .kien-shipping-card-rule svg { color:#c6ae7a; }
+.kien-shipping-example { display:grid; grid-template-columns:.9fr 1.1fr; gap:48px; align-items:center; margin-top:62px; padding:38px; border-radius:14px; background:#e8e0d2; }
+.kien-shipping-example-copy h2 { margin:0 0 12px; color:#1b1915; font-size:clamp(28px,3.5vw,40px); font-weight:900; line-height:1.04; letter-spacing:-.05em; }
+.kien-shipping-example-copy > p:not(.kien-shipping-kicker) { max-width:400px; margin:0; color:#625b50; font-size:13px; line-height:1.7; }
+.kien-shipping-example-note { display:flex; align-items:flex-start; gap:10px; margin-top:22px; padding-top:17px; border-top:1px solid rgba(80,62,35,.17); color:#65553d; font-size:11px; line-height:1.6; }
+.kien-shipping-example-note svg { flex:0 0 auto; color:#92713b; }
+.kien-shipping-calculation { padding:25px 26px 20px; border:1px solid rgba(80,62,35,.12); border-radius:10px; background:#fbf8f2; }
+.kien-shipping-calc-row { display:flex; justify-content:space-between; padding:8px 0; color:#625b50; font-size:12px; }
+.kien-shipping-calc-row strong { color:#211f1b; font-size:13px; }
+.kien-shipping-calc-total { margin-top:5px; padding-top:13px; border-top:1px solid rgba(80,62,35,.16); color:#211f1b; font-weight:850; }
+.kien-shipping-calc-total strong { font-size:19px; }
+.kien-shipping-payment-split { display:grid; grid-template-columns:1fr 1px 1fr; gap:18px; margin-top:18px; padding:17px; border-radius:8px; background:#171613; color:#fff; }
+.kien-shipping-payment-split > div:not(.kien-shipping-split-divider) { display:grid; gap:4px; }
+.kien-shipping-payment-split span { color:#c6ae7a; font-size:8px; font-weight:900; letter-spacing:.12em; }
+.kien-shipping-payment-split strong { color:#fff; font-size:28px; font-weight:900; letter-spacing:-.04em; }
+.kien-shipping-payment-split small { color:rgba(255,255,255,.56); font-size:10px; }
+.kien-shipping-split-divider { background:rgba(255,255,255,.17); }
+.kien-shipping-calc-footnote { margin:12px 0 0; color:#81796d; font-size:10px; line-height:1.5; }
+.kien-shipping-process { margin-top:76px; }
+.kien-shipping-section-heading { margin-bottom:26px; }
+.kien-shipping-steps { display:grid; grid-template-columns:repeat(4,1fr); border-top:1px solid rgba(80,62,35,.2); }
+.kien-shipping-step { padding:22px 22px 8px 0; }
+.kien-shipping-step > span { color:#a38755; font-size:11px; font-weight:900; letter-spacing:.12em; }
+.kien-shipping-step h3 { margin:13px 0 7px; color:#211f1b; font-size:15px; font-weight:850; }
+.kien-shipping-step p { max-width:230px; margin:0; color:#625b50; font-size:11px; line-height:1.65; }
+.kien-shipping-info-grid { display:grid; grid-template-columns:1fr 1fr; gap:1px; margin-top:58px; border:1px solid rgba(80,62,35,.12); background:rgba(80,62,35,.12); }
+.kien-shipping-info-grid article { display:flex; gap:16px; padding:24px; background:#f7f3ec; }
+.kien-shipping-info-grid article > span { display:flex; width:40px; height:40px; flex:0 0 40px; align-items:center; justify-content:center; border-radius:8px; background:#eee5d7; color:#79582d; }
+.kien-shipping-info-grid h3 { margin:1px 0 5px; color:#211f1b; font-size:13px; font-weight:850; }
+.kien-shipping-info-grid p { margin:0; color:#625b50; font-size:11px; line-height:1.65; }
+.kien-shipping-info-grid a { color:#79582d; font-weight:800; text-decoration:underline; text-underline-offset:3px; }
+.kien-shipping-final-cta { display:flex; justify-content:space-between; align-items:center; gap:24px; margin-top:56px; padding:30px 34px; border-radius:12px; background:#171613; color:#fff; }
+.kien-shipping-final-cta .kien-shipping-kicker { color:#c6ae7a; }
+.kien-shipping-final-cta h2 { margin:0 0 6px; color:#fff; font-size:27px; font-weight:900; letter-spacing:-.04em; }
+.kien-shipping-final-cta p:not(.kien-shipping-kicker) { margin:0; color:rgba(255,255,255,.58); font-size:11px; }
+.kien-shipping-final-cta > a { display:inline-flex; flex:0 0 auto; align-items:center; gap:10px; padding:14px 18px; border-radius:5px; background:#c6ae7a; color:#171613; font-size:11px; font-weight:900; text-decoration:none; transition:background .2s ease; }
+.kien-shipping-final-cta > a:hover { background:#e8e0d2; }
+@media(max-width:850px) {
+  .kien-shipping-shell { width:calc(100% - 44px); }
+  .kien-shipping-hero { min-height:430px; }
+  .kien-shipping-hero-orbit { right:-8%; width:420px; height:420px; }
+  .kien-shipping-example { gap:26px; padding:27px; }
+  .kien-shipping-steps { grid-template-columns:1fr 1fr; }
+  .kien-shipping-step:nth-child(3),.kien-shipping-step:nth-child(4) { border-top:1px solid rgba(80,62,35,.14); }
+}
+@media(max-width:600px) {
+  .kien-shipping-shell { width:calc(100% - 36px); }
+  .kien-shipping-hero { min-height:410px; }
+  .kien-shipping-hero-inner { padding:54px 0 62px; }
+  .kien-shipping-hero h1 { font-size:clamp(52px,15vw,72px); }
+  .kien-shipping-hero-inner > p:not(.kien-shipping-eyebrow) { max-width:310px; font-size:13px; }
+  .kien-shipping-hero-orbit { right:-54%; width:390px; height:390px; }
+  .kien-shipping-hero-note { right:14px; bottom:17px; font-size:7px; }
+  .kien-shipping-content { padding-top:46px; padding-bottom:46px; }
+  .kien-shipping-intro { display:block; margin-bottom:23px; }
+  .kien-shipping-intro-copy { margin-top:14px; }
+  .kien-shipping-charge-grid,.kien-shipping-example,.kien-shipping-info-grid { grid-template-columns:1fr; }
+  .kien-shipping-charge-card { min-height:0; padding:23px; }
+  .kien-shipping-card-description { min-height:0; }
+  .kien-shipping-example { gap:23px; margin-top:40px; padding:23px 18px; }
+  .kien-shipping-calculation { padding:19px 16px 15px; }
+  .kien-shipping-payment-split { gap:10px; padding:14px 11px; }
+  .kien-shipping-payment-split strong { font-size:24px; }
+  .kien-shipping-process { margin-top:48px; }
+  .kien-shipping-steps { grid-template-columns:1fr 1fr; }
+  .kien-shipping-step { padding:17px 12px 16px 0; }
+  .kien-shipping-step h3 { font-size:13px; }
+  .kien-shipping-step p { font-size:10px; }
+  .kien-shipping-info-grid { gap:1px; margin-top:38px; }
+  .kien-shipping-info-grid article { padding:19px 15px; }
+  .kien-shipping-final-cta { display:block; margin-top:38px; padding:24px 20px; }
+  .kien-shipping-final-cta > a { margin-top:19px; }
+}
+@media(prefers-reduced-motion:reduce) { .kien-shipping-page * { transition-duration:.01ms !important; } }
