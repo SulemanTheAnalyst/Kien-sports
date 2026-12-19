@@ -472,7 +472,7 @@ export function CheckoutPage() {
   if (phase === 'done') {
     const paid = paymentStatus === 'PAID' || codOrder;
     const message = codOrder
-      ? 'Your order has been placed with Cash on Delivery. Please keep the exact amount ready to pay the courier when your order arrives.'
+      ? 'Your COD order has been placed. The ₹200 advance is paid online, and the remaining balance is payable to the delivery agent when your order arrives.'
       : paid
         ? 'Your payment has been verified. Thank you for shopping with KIEN.'
         : 'Your order has been received. You will get an email once the payment is confirmed.';
