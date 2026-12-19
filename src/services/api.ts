@@ -345,7 +345,8 @@ export const kienApi = {
         pincode: string;
         phone: string;
       };
-      paymentMethod: 'CARD' | 'UPI' | 'COD';
+      paymentMode: 'PREPAID' | 'COD';
+      paymentMethod: 'CARD' | 'UPI';
       /** Optional coupon code. The backend re-validates the coupon and
        *  recomputes every total server-side; the browser never supplies an amount. */
       couponCode?: string;

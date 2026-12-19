@@ -442,7 +442,15 @@ export function CheckoutPage() {
         setOrderStatus(status.status);
         setPaymentStatus(status.paymentStatus);
 
-        if (status.paymentStatus === 'PAID' || attempts >= 10) {
+        if (
+          status.paymentStatus === 'PAID' ||
+          status.paymentStatus === 'COD_PENDING' ||
+          attempts >= 10
+        ) {
+          if (status.paymentStatus === 'COD_PENDING') {
+            setCodOrder(true);
+          }
+
           if (pollRef.current) {
             window.clearInterval(pollRef.current);
           }
@@ -494,12 +502,12 @@ export function CheckoutPage() {
     setSubmitError(null);
     setPhase('processing');
 
+    const paymentMode =
+      formData.paymentMethod === 'cod' ? 'COD' : 'PREPAID';
+    // COD orders still collect the refundable ₹200 deposit online.
+    // The backend paymentMethod enum therefore remains CARD or UPI.
     const paymentMethod =
-      formData.paymentMethod === 'upi'
-        ? 'UPI'
-        : formData.paymentMethod === 'cod'
-          ? 'COD'
-          : 'CARD';
+      formData.paymentMethod === 'upi' ? 'UPI' : 'CARD';
 
     let response;
 
@@ -522,6 +530,7 @@ export function CheckoutPage() {
           phone: formData.phone.trim(),
         },
 
+        paymentMode,
         paymentMethod,
 
         ...(coupon
