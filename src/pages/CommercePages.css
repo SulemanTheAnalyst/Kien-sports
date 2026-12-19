@@ -1097,6 +1097,7 @@
 /* =========================================================
    KIEN CHECKOUT
    Dark background | Champagne gold | Three-step checkout
+*/
 
 .kien-checkout-redesign {
   position: relative;
@@ -1565,6 +1566,7 @@
 
 /* =========================================================
    ORDER SUMMARY
+*/
 
 .kien-checkout-summary {
   overflow: hidden;
@@ -1876,6 +1878,7 @@
 
 /* =========================================================
    CHECKOUT ERROR AND STATUS SCREENS
+*/
 
 .kien-checkout-error {
   display: flex;
@@ -1953,6 +1956,7 @@
 
 /* =========================================================
    RESPONSIVE TABLET
+*/
 
 @media(max-width:1000px) {
 
@@ -2007,6 +2011,7 @@
 
 /* =========================================================
    RESPONSIVE MOBILE
+*/
 
 @media(max-width:700px) {
 
@@ -2218,6 +2223,7 @@
 
 /* =========================================================
    ACCESSIBILITY AND REDUCED MOTION
+*/
 
 .kien-checkout-redesign button:focus-visible,
 .kien-checkout-redesign a:focus-visible,
