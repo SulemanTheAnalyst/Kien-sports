@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { Ruler, Backpack, Dumbbell, BriefcaseBusiness, Plane, Info, ArrowRight } from 'lucide-react';
+import { Ruler, Dumbbell, BriefcaseBusiness, Plane, Info, ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import './SupportPages.css';
 
