@@ -1,4 +1,5 @@
 import {useEffect, useState} from 'react';
+import '../../pages/CommercePages.css';
 import { Link } from 'react-router-dom';
 import { X, Plus, Minus, Trash2 } from 'lucide-react';
 import { useCart } from '../../context/CartContext';
@@ -49,7 +50,7 @@ export function CartDrawer() {
   const border = 'border-kien-light-grey';
 
   return (
-    <div className="kien-cart-drawer fixed inset-0 z-[60]">
+    <div className="kien-cart-drawer kien-commerce-drawer fixed inset-0 z-[60]">
       <div className="absolute inset-0 bg-black/60" onClick={closeCart} />
       <div className={`kien-cart-drawer__panel absolute inset-y-0 right-0 w-full max-w-md bg-white text-kien-black flex flex-col`}>
         <div className={`flex items-center justify-between px-6 py-5 border-b ${border}`}>
@@ -180,7 +181,7 @@ export function CartDrawer() {
               <span className="text-sm font-semibold uppercase tracking-wider">Subtotal</span>
               <span className="text-sm font-bold">{formatPrice(subtotal)}</span>
             </div>
-            <p className="text-[11px] text-kien-grey">Shipping calculated at checkout.</p>
+            <p className="text-[11px] text-kien-grey">Free shipping on prepaid orders. COD orders include a ₹100 COD charge and ₹200 online advance.</p>
             <Link to="/checkout" onClick={closeCart}>
               <Button variant="royal" className="w-full">
                 Checkout
