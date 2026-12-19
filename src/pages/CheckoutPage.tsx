@@ -441,7 +441,7 @@ export function CheckoutPage() {
   // ---- Authentication gate ----
   if (initializing) {
     return (
-      <main className="checkout-page kien-commerce-checkout bg-kien-stone min-h-screen py-8">
+      <main className="checkout-page kien-commerce-checkout kien-checkout-redesign bg-kien-stone min-h-screen py-8">
         <div className="kien-container">
           <div className="bg-white p-8 text-center max-w-md mx-auto">
             <p className="text-sm text-kien-grey">Loading checkout…</p>
@@ -454,7 +454,7 @@ export function CheckoutPage() {
   // ---- Empty cart ----
   if (!loading && items.length === 0 && phase === 'form') {
     return (
-      <main className="checkout-page kien-commerce-checkout bg-kien-stone min-h-screen py-8">
+      <main className="checkout-page kien-commerce-checkout kien-checkout-redesign bg-kien-stone min-h-screen py-8">
         <div className="kien-container">
           <div className="bg-white p-8 text-center max-w-md mx-auto">
             <h1 className="text-lg font-bold mb-2">Your bag is empty</h1>
@@ -477,7 +477,7 @@ export function CheckoutPage() {
         ? 'Your payment has been verified. Thank you for shopping with KIEN.'
         : 'Your order has been received. You will get an email once the payment is confirmed.';
     return (
-      <main className="checkout-page kien-commerce-checkout bg-kien-stone min-h-screen py-8">
+      <main className="checkout-page kien-commerce-checkout kien-checkout-redesign bg-kien-stone min-h-screen py-8">
         <div className="kien-container">
           <div className="bg-white p-8 max-w-lg mx-auto text-center">
             <CheckCircle2 className={`w-12 h-12 mx-auto mb-4 ${paid ? 'text-green-600' : 'text-kien-grey'}`} />
@@ -506,7 +506,7 @@ export function CheckoutPage() {
 
   if (phase === 'failed') {
     return (
-      <main className="checkout-page kien-commerce-checkout bg-kien-stone min-h-screen py-8">
+      <main className="checkout-page kien-commerce-checkout kien-checkout-redesign bg-kien-stone min-h-screen py-8">
         <div className="kien-container">
           <div className="bg-white p-8 max-w-lg mx-auto text-center">
             <AlertCircle className="w-12 h-12 mx-auto mb-4 text-kien-grey" />
@@ -526,7 +526,7 @@ export function CheckoutPage() {
   }
 
   return (
-    <main className="checkout-page kien-commerce-checkout bg-kien-stone min-h-screen py-8">
+    <main className="checkout-page kien-commerce-checkout kien-checkout-redesign bg-kien-stone min-h-screen py-8">
       <div className="kien-container">
         <nav className="flex items-center gap-2 text-xs text-kien-grey mb-8">
           <Link to="/" className="hover:text-kien-black transition-colors">Home</Link>
@@ -536,14 +536,14 @@ export function CheckoutPage() {
           <span className="text-kien-black font-medium">Checkout</span>
         </nav>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12">
+        <div className="kien-checkout-shell"><header className="kien-checkout-heading"><p>KIEN / SECURE CHECKOUT</p><h1>Checkout</h1><span>Complete your order in a few simple steps.</span></header><div className="kien-checkout-layout">
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5 }}
           >
-            <div className="bg-white p-6 lg:p-8">
-              <div className="flex items-center gap-4 mb-8">
+            <div className="kien-checkout-form-card bg-white p-6 lg:p-8">
+              <div className="kien-checkout-progress flex items-center gap-4 mb-8">
                 {[1, 2, 3].map((s) => (
                   <div key={s} className="flex items-center">
                     <div className={`w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold ${step >= s ? 'bg-kien-black text-white' : 'bg-kien-light-grey text-kien-grey'}`}>
@@ -552,6 +552,7 @@ export function CheckoutPage() {
                     {s < 3 && <div className={`w-12 lg:w-20 h-0.5 ${step > s ? 'bg-kien-black' : 'bg-kien-light-grey'}`} />}
                   </div>
                 ))}
+                <div className="kien-checkout-step-labels"><span className={step >= 1 ? 'is-active' : ''}>Contact</span><span className={step >= 2 ? 'is-active' : ''}>Address</span><span className={step >= 3 ? 'is-active' : ''}>Payment</span></div>
               </div>
 
               {submitError && (
@@ -560,7 +561,7 @@ export function CheckoutPage() {
 
               {step === 1 && (
                 <div>
-                  <h2 className="text-lg font-bold mb-6">Contact Information</h2>
+                  <div className="kien-checkout-section-heading"><span>01 / YOUR DETAILS</span><h2>Contact Information</h2><p>We’ll use this to send you order updates.</p></div>
                   <div className="space-y-4">
                     <div>
                       <label htmlFor="checkout-email" className="text-xs font-semibold uppercase tracking-wider text-kien-grey block mb-2">Email</label>
@@ -614,7 +615,7 @@ export function CheckoutPage() {
 
               {step === 2 && (
                 <div>
-                  <h2 className="text-lg font-bold mb-6">Shipping Address</h2>
+                  <div className="kien-checkout-section-heading"><span>02 / DELIVERY DETAILS</span><h2>Shipping Address</h2><p>Enter the address where you want to receive your order.</p></div>
                   <div className="space-y-4">
                     <div>
                       <label htmlFor="checkout-address" className="text-xs font-semibold uppercase tracking-wider text-kien-grey block mb-2">Address</label>
@@ -711,7 +712,7 @@ export function CheckoutPage() {
 
               {step === 3 && (
                 <div>
-                  <h2 className="text-lg font-bold mb-6">Payment Method</h2>
+                  <div className="kien-checkout-section-heading"><span>03 / FINAL STEP</span><h2>Payment Method</h2><p>Choose a secure payment option.</p></div>
                   <div className="space-y-3">
                     {[
                       { id: 'card', label: 'Credit / Debit Card', icon: CreditCard },
@@ -766,12 +767,12 @@ export function CheckoutPage() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.1 }}
           >
-            <div className="bg-white p-6 lg:p-8 sticky top-24">
-              <h2 className="text-lg font-bold mb-6">Order Summary</h2>
+            <div className="kien-checkout-summary bg-white p-6 lg:p-8 sticky top-24">
+              <h2 className="text-lg font-bold mb-2">Order Summary</h2><p className="kien-checkout-summary-caption">Your selected items</p>
               <div className="space-y-4 mb-6">
                 {items.map((item) => (
                   <div key={item.id} className="flex gap-4">
-                    <div className="w-16 h-20 bg-kien-stone flex-shrink-0 overflow-hidden">
+                    <div className="kien-checkout-item-image w-16 h-20 bg-kien-stone flex-shrink-0 overflow-hidden">
                       <ItemThumb src={item.image} alt={item.name} />
                     </div>
                     <div className="flex-1 min-w-0">
@@ -845,13 +846,13 @@ export function CheckoutPage() {
                   <span>{formatPrice(coupon ? coupon.total : total)}</span>
                 </div>
               </div>
-              <div className="mt-6 flex items-center gap-2 text-xs text-kien-grey">
+              <div className="kien-checkout-secure mt-6 flex items-center gap-2 text-xs text-kien-grey">
                 <Shield className="w-4 h-4" />
                 <span>Secure checkout powered by industry-leading encryption</span>
               </div>
             </div>
           </motion.div>
-        </div>
+        </div></div>
       </div>
     </main>
   );
