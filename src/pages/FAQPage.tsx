@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
-import { Plus, Minus, ShoppingBag, Truck, RefreshCw, CreditCard, UserRound, MessageCircle, ArrowRight } from 'lucide-react';
+import { Plus, Minus, ShoppingBag, Truck, RefreshCw, CreditCard, MessageCircle, ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import './SupportPages.css';
 
