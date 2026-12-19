@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import './CommercePages.css';
 import { motion } from 'framer-motion';
 import { Link, useNavigate } from 'react-router-dom';
 import { ChevronRight, CreditCard, Truck, Shield, Lock, CheckCircle2, AlertCircle } from 'lucide-react';
@@ -440,7 +441,7 @@ export function CheckoutPage() {
   // ---- Authentication gate ----
   if (initializing) {
     return (
-      <main className="checkout-page bg-kien-stone min-h-screen py-8">
+      <main className="checkout-page kien-commerce-checkout bg-kien-stone min-h-screen py-8">
         <div className="kien-container">
           <div className="bg-white p-8 text-center max-w-md mx-auto">
             <p className="text-sm text-kien-grey">Loading checkout…</p>
@@ -453,7 +454,7 @@ export function CheckoutPage() {
   // ---- Empty cart ----
   if (!loading && items.length === 0 && phase === 'form') {
     return (
-      <main className="checkout-page bg-kien-stone min-h-screen py-8">
+      <main className="checkout-page kien-commerce-checkout bg-kien-stone min-h-screen py-8">
         <div className="kien-container">
           <div className="bg-white p-8 text-center max-w-md mx-auto">
             <h1 className="text-lg font-bold mb-2">Your bag is empty</h1>
@@ -471,12 +472,12 @@ export function CheckoutPage() {
   if (phase === 'done') {
     const paid = paymentStatus === 'PAID' || codOrder;
     const message = codOrder
-      ? 'Your order has been placed with Cash on Delivery. Please keep the exact amount ready to pay the courier when your order arrives.'
+      ? 'Your COD order has been placed. The ₹200 advance is paid online, and the remaining balance is payable to the delivery agent when your order arrives.'
       : paid
         ? 'Your payment has been verified. Thank you for shopping with KIEN.'
         : 'Your order has been received. You will get an email once the payment is confirmed.';
     return (
-      <main className="checkout-page bg-kien-stone min-h-screen py-8">
+      <main className="checkout-page kien-commerce-checkout bg-kien-stone min-h-screen py-8">
         <div className="kien-container">
           <div className="bg-white p-8 max-w-lg mx-auto text-center">
             <CheckCircle2 className={`w-12 h-12 mx-auto mb-4 ${paid ? 'text-green-600' : 'text-kien-grey'}`} />
@@ -505,7 +506,7 @@ export function CheckoutPage() {
 
   if (phase === 'failed') {
     return (
-      <main className="checkout-page bg-kien-stone min-h-screen py-8">
+      <main className="checkout-page kien-commerce-checkout bg-kien-stone min-h-screen py-8">
         <div className="kien-container">
           <div className="bg-white p-8 max-w-lg mx-auto text-center">
             <AlertCircle className="w-12 h-12 mx-auto mb-4 text-kien-grey" />
@@ -525,7 +526,7 @@ export function CheckoutPage() {
   }
 
   return (
-    <main className="checkout-page bg-kien-stone min-h-screen py-8">
+    <main className="checkout-page kien-commerce-checkout bg-kien-stone min-h-screen py-8">
       <div className="kien-container">
         <nav className="flex items-center gap-2 text-xs text-kien-grey mb-8">
           <Link to="/" className="hover:text-kien-black transition-colors">Home</Link>
@@ -737,6 +738,12 @@ export function CheckoutPage() {
                       </label>
                     ))}
                   </div>
+                  {formData.paymentMethod === 'cod' && (
+                    <div className="kien-checkout-cod-note" role="note">
+                      <strong>Cash on Delivery with advance payment</strong>
+                      <p>A ₹100 COD charge is added to your order total. Pay ₹200 online now to confirm your order, then pay the remaining balance to the delivery agent.</p>
+                    </div>
+                  )}
                   <div className="flex gap-4 mt-6">
                     <Button variant="secondary" onClick={() => setStep(2)} disabled={phase !== 'form'}>Back</Button>
                     <Button
@@ -746,7 +753,7 @@ export function CheckoutPage() {
                       onClick={submitOrder}
                     >
                       <Lock className="w-4 h-4 mr-2" />
-                      {phase === 'processing' ? 'Placing Order…' : phase === 'confirming' ? 'Confirming Payment…' : `Pay ${formatPrice(total)}`}
+                      {phase === 'processing' ? 'Placing Order…' : phase === 'confirming' ? 'Confirming Payment…' : formData.paymentMethod === 'cod' ? 'Place COD Order' : `Pay ${formatPrice(total)}`}
                     </Button>
                   </div>
                 </div>

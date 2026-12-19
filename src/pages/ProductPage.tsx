@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import './CommercePages.css';
 import { useParams, Link, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { ChevronLeft, ChevronRight, Minus, Plus, Truck, RotateCcw, Shield, Star } from 'lucide-react';
@@ -438,7 +439,7 @@ export function ProductPage() {
   };
 
   return (
-    <main className="product-detail-page">
+    <main className="product-detail-page kien-commerce-product">
       <div className="kien-container py-4">
         <nav className="flex items-center gap-2 text-xs text-kien-grey">
           <Link to="/" className="hover:text-kien-black transition-colors">Home</Link>
@@ -584,16 +585,16 @@ export function ProductPage() {
               <div className="text-center p-3 border border-kien-light-grey">
                 <Truck className="w-4 h-4 mx-auto mb-1.5" strokeWidth={1.5} />
                 <p className="text-[10px] font-medium uppercase tracking-wider">
-                  Free Shipping ₹1,999+
+                  Free Shipping on Prepaid
                 </p>
               </div>
               <div className="text-center p-3 border border-kien-light-grey">
                 <RotateCcw className="w-4 h-4 mx-auto mb-1.5" strokeWidth={1.5} />
-                <p className="text-[10px] font-medium uppercase tracking-wider">Easy Returns</p>
+                <p className="text-[10px] font-medium uppercase tracking-wider">7-Day Returns</p>
               </div>
               <div className="text-center p-3 border border-kien-light-grey">
                 <Shield className="w-4 h-4 mx-auto mb-1.5" strokeWidth={1.5} />
-                <p className="text-[10px] font-medium uppercase tracking-wider">1 Year Warranty</p>
+                <p className="text-[10px] font-medium uppercase tracking-wider">Product Support</p>
               </div>
             </div>
 
@@ -685,9 +686,9 @@ export function ProductPage() {
                 </button>
                 {expandedSection === 'shipping' && (
                   <div className="pb-5 space-y-3 text-sm text-kien-grey">
-                    <p>Free standard shipping on orders of ₹1,999 or more.</p>
-                    <p>A flat shipping charge of ₹129 applies to orders below ₹1,999.</p>
-                    <p>Easy 7-day returns for unused products in original packaging.</p>
+                    <p>Shipping is free on prepaid orders.</p>
+                    <p>For Cash on Delivery, a ₹100 COD charge is added to the order total. A ₹200 advance is paid online at checkout, and the remaining balance is paid to the delivery agent.</p>
+                    <p>Return requests must be raised within 7 days of delivery. Products must meet the return eligibility conditions.</p>
                   </div>
                 )}
               </div>
