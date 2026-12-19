@@ -25,21 +25,42 @@
 @layer utilities {
   .text-balance { text-wrap: balance; }
   .kien-safe-bottom { padding-bottom: env(safe-area-inset-bottom, 0px); }
-  .bg-white, .bg-white\/95, .bg-kien-white, .bg-kien-off-white { background-color: #080808 !important; }
-  .bg-kien-stone, .bg-kien-aqua-soft, .bg-kien-light-grey { background-color: #151515 !important; }
-  .bg-kien-night, .bg-kien-panel { background-color: #080808 !important; }
-  .text-kien-black { color: #f5f5f5 !important; }
-  .text-kien-dark { color: #d4d4d4 !important; }
-  .text-kien-grey, .text-kien-mist { color: #a3a3a3 !important; }
-  .border-kien-light-grey { border-color: #333333 !important; }
-  .border-kien-black { border-color: #f5f5f5 !important; }
-  .bg-kien-black { background-color: #080808 !important; }
-  .bg-kien-graphite { background-color: #171717 !important; }
-  .text-kien-royal { color: #ffffff !important; }
-  .bg-kien-royal, .bg-kien-aqua-dark { background-color: #ffffff !important; color: #080808 !important; }
+  /* Storefront theme overrides must never leak into the separate admin studio. */
+  .customer-site .bg-white,
+  .customer-site .bg-white\/95,
+  .customer-site .bg-kien-white,
+  .customer-site .bg-kien-off-white { background-color: #080808 !important; }
+  .customer-site .bg-kien-stone,
+  .customer-site .bg-kien-aqua-soft,
+  .customer-site .bg-kien-light-grey { background-color: #151515 !important; }
+  .customer-site .bg-kien-night,
+  .customer-site .bg-kien-panel { background-color: #080808 !important; }
+  .customer-site .text-kien-black { color: #f5f5f5 !important; }
+  .customer-site .text-kien-dark { color: #d4d4d4 !important; }
+  .customer-site .text-kien-grey,
+  .customer-site .text-kien-mist { color: #a3a3a3 !important; }
+  .customer-site .border-kien-light-grey { border-color: #333333 !important; }
+  .customer-site .border-kien-black { border-color: #f5f5f5 !important; }
+  .customer-site .bg-kien-black { background-color: #080808 !important; }
+  .customer-site .bg-kien-graphite { background-color: #171717 !important; }
+  .customer-site .text-kien-royal { color: #ffffff !important; }
+  .customer-site .bg-kien-royal,
+  .customer-site .bg-kien-aqua-dark { background-color: #ffffff !important; color: #080808 !important; }
 }
 
-:focus-visible { outline: 2px solid #ffffff; outline-offset: 3px; }
+.customer-site :focus-visible { outline: 2px solid #ffffff; outline-offset: 3px; }
+
+/* The admin studio is a separate light operations workspace. */
+.admin-site {
+  min-height: 100vh;
+  background: #f9fafb;
+  color: #171717;
+  color-scheme: light;
+}
+.admin-site button,
+.admin-site input,
+.admin-site select,
+.admin-site textarea { color-scheme: light; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }

@@ -47,7 +47,7 @@ function PageFallback() {
 
 function CustomerSite() {
   return (
-    <div className="min-h-screen flex flex-col">
+    <div className="customer-site min-h-screen flex flex-col">
       <Header />
       <div className="flex-1">
         <Suspense fallback={<PageFallback />}>
@@ -97,7 +97,9 @@ function AppContent() {
   if (pathname === '/studio' || pathname.startsWith('/studio/')) {
     return (
       <Suspense fallback={<PageFallback />}>
-        <AdminApp />
+        <div className="admin-site">
+          <AdminApp />
+        </div>
       </Suspense>
     );
   }
