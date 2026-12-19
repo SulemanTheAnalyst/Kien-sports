@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import './LegalPage.css';
 import type { LucideIcon } from 'lucide-react';
 import { ArrowUpRight, ShieldCheck } from 'lucide-react';
 import { Link } from 'react-router-dom';
