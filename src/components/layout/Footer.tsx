@@ -9,9 +9,6 @@ export function Footer() {
         <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 gap-8 lg:gap-12">
           <div className="col-span-2 md:col-span-4 lg:col-span-1 mb-4 lg:mb-0">
             <Logo variant="light" size="xl" />
-            <p className="mt-4 text-[11px] font-semibold uppercase tracking-[0.2em] text-white/40 max-w-xs">
-              Built for Performance. Designed for Everyday.
-            </p>
           </div>
 
           <div>
@@ -33,7 +30,6 @@ export function Footer() {
               <li><Link to="/shipping" className="text-sm text-white/80 hover:text-kien-royal transition-colors">Shipping</Link></li>
               <li><Link to="/returns" className="text-sm text-white/80 hover:text-kien-royal transition-colors">Returns</Link></li>
               <li><Link to="/faqs" className="text-sm text-white/80 hover:text-kien-royal transition-colors">FAQs</Link></li>
-              <li><Link to="/size-guide" className="text-sm text-white/80 hover:text-kien-royal transition-colors">Size Guide</Link></li>
             </ul>
           </div>
 
@@ -43,7 +39,6 @@ export function Footer() {
             </h4>
             <ul className="space-y-3">
               <li><Link to="/about" className="text-sm text-white/80 hover:text-kien-royal transition-colors">Our Story</Link></li>
-              <li><Link to="/about#philosophy" className="text-sm text-white/80 hover:text-kien-royal transition-colors">Our Philosophy</Link></li>
               <li><Link to="/contact" className="text-sm text-white/80 hover:text-kien-royal transition-colors">Contact Us</Link></li>
               <li><Link to="/privacy" className="text-sm text-white/80 hover:text-kien-royal transition-colors">Privacy Policy</Link></li>
               <li><Link to="/terms" className="text-sm text-white/80 hover:text-kien-royal transition-colors">Terms &amp; Conditions</Link></li>
