@@ -51,9 +51,6 @@ export function Header() {
             <Link to="/wishlist" className={iconBtn} aria-label="Wishlist"><Heart className="h-[19px] w-[19px]" />{wishlistCount > 0 && <span className={badge}>{wishlistCount}</span>}</Link>
             <button onClick={openCart} className={iconBtn} aria-label="Shopping bag"><ShoppingBag className="h-[19px] w-[19px]" />{totalItems > 0 && <span className={badge}>{totalItems}</span>}</button>
           </div>
-          <div className="absolute right-5 hidden items-center gap-1 text-xs text-white/75 xl:flex">
-            <span>English</span><ChevronDown className="h-3 w-3" />
-          </div>
         </div>
 
         {/* Full navigation only appears when there is enough desktop width. */}
