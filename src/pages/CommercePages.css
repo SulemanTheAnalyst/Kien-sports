@@ -2251,3 +2251,131 @@
     scroll-behavior: auto !important;
   }
 }
+
+
+/* PDP responsive overflow fixes
+   Keep the gallery within the viewport and prevent recommendation-card
+   content from being clipped by narrow grid tracks or long product names. */
+.kien-pdp,
+.kien-pdp * {
+  box-sizing: border-box;
+}
+
+.kien-pdp-main-grid,
+.kien-pdp-gallery-wrap,
+.kien-pdp-gallery,
+.kien-pdp-main-media {
+  min-width: 0;
+  max-width: 100%;
+}
+
+.kien-pdp-main-media {
+  width: 100%;
+}
+
+.kien-pdp-main-media > img,
+.kien-pdp-main-media > video {
+  width: 100%;
+  max-width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+}
+
+.kien-pdp-related .grid {
+  min-width: 0;
+}
+
+.kien-pdp-related .grid > a {
+  min-width: 0;
+  width: 100%;
+}
+
+.kien-pdp-related .grid > a > div:last-child {
+  min-width: 0;
+  padding: 0 14px 16px;
+}
+
+.kien-pdp-related .grid > a h3 {
+  color: #171613 !important;
+  min-width: 0;
+  max-width: 100%;
+  line-height: 1.35;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+
+.kien-pdp-related .grid > a p {
+  color: #171613 !important;
+  min-width: 0;
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.kien-pdp-related .grid > a .flex.items-center {
+  flex-wrap: wrap;
+  row-gap: 3px;
+}
+
+@media (max-width: 767px) {
+  .kien-pdp .kien-container {
+    width: calc(100% - 32px);
+    max-width: 100%;
+  }
+
+  .kien-pdp-main-grid {
+    width: 100%;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .kien-pdp-gallery-wrap,
+  .kien-pdp-gallery {
+    width: 100%;
+  }
+
+  .kien-pdp-gallery {
+    display: flex;
+    flex-direction: column-reverse;
+  }
+
+  .kien-pdp-main-media {
+    width: 100%;
+    min-width: 0;
+    min-height: 0;
+    aspect-ratio: 1 / 1;
+    height: auto;
+    overflow: hidden;
+  }
+
+  .kien-pdp-main-media > img,
+  .kien-pdp-main-media > video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-height: none;
+    padding: 6px;
+    object-fit: contain;
+  }
+
+  .kien-pdp-thumbnails {
+    max-width: 100%;
+  }
+
+  .kien-pdp-related .grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+
+  .kien-pdp-related .grid > a h3 {
+    font-size: 14px;
+    line-height: 1.4;
+  }
+}
+
+@media (min-width: 701px) and (max-width: 1000px) {
+  .kien-pdp-main-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, .9fr);
+  }
+}
