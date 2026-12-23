@@ -219,7 +219,7 @@ function ProductGallery({ media, productName }: { media: GalleryItem[]; productN
         </div>
       )}
       <div className="kien-pdp-main-media">
-        {renderMedia(active, true)}
+        {renderMedia(active)}
         {media.length > 1 && <>
           <button type="button" className="kien-pdp-gallery-arrow is-prev" onClick={() => setSelected(Math.max(0, clamped - 1))} disabled={clamped === 0} aria-label="Previous image"><ChevronLeft size={21} /></button>
           <button type="button" className="kien-pdp-gallery-arrow is-next" onClick={() => setSelected(Math.min(media.length - 1, clamped + 1))} disabled={clamped === media.length - 1} aria-label="Next image"><ChevronRight size={21} /></button>
