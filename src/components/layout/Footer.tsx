@@ -99,10 +99,17 @@ export function Footer() {
           <p className="text-xs text-white/40">
             &copy; 2026 KIEN Sports Private Limited. All rights reserved.
           </p>
-          <div className="flex gap-6">
-            <Link to="/privacy" className="text-xs text-white/40 hover:text-white/70 transition-colors">Privacy Policy</Link>
-            <Link to="/terms" className="text-xs text-white/40 hover:text-white/70 transition-colors">Terms &amp; Conditions</Link>
-          </div>
+          <p className="text-xs text-white/40 text-center">
+            Designed &amp; Developed by{' '}
+            <a
+              href="https://pinnate.vercel.app/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-white/60 hover:text-white transition-colors"
+            >
+              Pinnate Technologies
+            </a>
+          </p>
         </div>
       </div>
     </footer>

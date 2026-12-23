@@ -171,16 +171,6 @@ interface GalleryItem {
   alt?: string;
 }
 
-// Branded fallback for media that fails to load (never a broken-image icon).
-function MediaUnavailable({ label }: { label: string }) {
-  return (
-    <div className="w-full h-full flex flex-col items-center justify-center bg-kien-stone">
-      <span className="text-xs font-bold uppercase tracking-[0.3em] text-kien-grey">KIEN</span>
-      <span className="text-[10px] text-kien-grey mt-1">{label}</span>
-    </div>
-  );
-}
-
 // Unified product gallery: photos and videos in ONE viewer with left/right
 // arrows, thumbnails and keyboard navigation. Product photographs use
 // object-contain so the entire product stays visible (never cropped);
@@ -207,7 +197,7 @@ function ProductGallery({ media, productName }: { media: GalleryItem[]; productN
   }
 
   const markBroken = (url: string) => setBroken(prev => ({ ...prev, [url]: true }));
-  const renderMedia = (item: GalleryItem, isMain = false) => item.type === 'IMAGE'
+  const renderMedia = (item: GalleryItem) => item.type === 'IMAGE'
     ? broken[item.url]
       ? <div className="kien-pdp-empty-media"><span>KIEN</span><small>Image unavailable</small></div>
       : <img src={item.url} alt={item.alt ?? productName} onError={() => markBroken(item.url)} />
@@ -229,7 +219,7 @@ function ProductGallery({ media, productName }: { media: GalleryItem[]; productN
         </div>
       )}
       <div className="kien-pdp-main-media">
-        {renderMedia(active, true)}
+        {renderMedia(active)}
         {media.length > 1 && <>
           <button type="button" className="kien-pdp-gallery-arrow is-prev" onClick={() => setSelected(Math.max(0, clamped - 1))} disabled={clamped === 0} aria-label="Previous image"><ChevronLeft size={21} /></button>
           <button type="button" className="kien-pdp-gallery-arrow is-next" onClick={() => setSelected(Math.min(media.length - 1, clamped + 1))} disabled={clamped === media.length - 1} aria-label="Next image"><ChevronRight size={21} /></button>
