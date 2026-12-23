@@ -9,7 +9,7 @@ const HERO_SCENE_SOURCES = [
   'https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=1800&h=1200&fit=crop&q=80',
 ];
 
-const SLIDE_INTERVAL = 5000;
+const SLIDE_INTERVAL = 3000;
 
 const backpackFeatures = [
   { title: '40L Storage Capacity', description: 'Spacious 40-litre storage to carry your gym, sports and travel essentials.' },
