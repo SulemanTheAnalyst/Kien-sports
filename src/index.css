@@ -2693,8 +2693,7 @@ input, select, textarea {
   }
 
   /* Collection worlds: two compact cards side by side. */
-  .kien-worlds-section > .kien-container,
-  section.bg-\[\#080808\] > .kien-container.grid:has(.kien-world-panel) {
+  section:has(> .kien-container > .kien-world-panel) > .kien-container {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: .6rem;
   }
