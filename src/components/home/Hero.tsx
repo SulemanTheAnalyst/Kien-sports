@@ -94,7 +94,7 @@ export function Hero() {
                   </li>
                 ))}
               </ul>
-              <Link to="/sport" tabIndex={activeSlide === 1 ? 0 : -1} className="kien-button-primary kien-hero-cta">Shop Now <span aria-hidden="true">→</span></Link>
+              <Link to="/sport" tabIndex={activeSlide === 1 ? 0 : -1} className="kien-button-primary kien-hero-cta">Shop Backpack <span aria-hidden="true">→</span></Link>
             </div>
           </div>
         </article>
