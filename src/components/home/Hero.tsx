@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react';
 import backpackHero from '../../assets/kien-essential-sports-backpack-hero.png';
 import tracksuitHero from '../../assets/kien-athletic-tracksuit-hero.png';
 import { SceneImage } from '../ui/SceneImage';
@@ -123,15 +122,15 @@ export function Hero() {
         </article>
       </div>
 
-      <div className="kien-hero-controls">
-        <span className="kien-hero-count" aria-live="polite">0{activeSlide + 1} <span>/ 03</span></span>
-        <button type="button" onClick={() => goTo(activeSlide - 1)} className="kien-hero-control" aria-label="Previous banner"><ChevronLeft className="h-4 w-4" /></button>
-        <button type="button" onClick={() => goTo(activeSlide + 1)} className="kien-hero-control" aria-label="Next banner"><ChevronRight className="h-4 w-4" /></button>
-        <button type="button" onClick={() => setPaused(value => !value)} className="kien-hero-control" aria-label={paused ? 'Resume automatic banner rotation' : 'Pause automatic banner rotation'}>{paused ? <Play className="h-3.5 w-3.5" /> : <Pause className="h-3.5 w-3.5" />}</button>
-      </div>
-      <div className="kien-hero-progress" aria-label="Choose banner">
+      <div className="kien-hero-progress" role="group" aria-label="Choose featured banner">
         {[0, 1, 2].map(index => (
-          <button key={index} type="button" onClick={() => goTo(index)} aria-label={`Show banner ${index + 1}`} aria-current={activeSlide === index ? 'true' : undefined}>
+          <button
+            key={index}
+            type="button"
+            onClick={() => goTo(index)}
+            aria-label={`Show banner ${index + 1}`}
+            aria-current={activeSlide === index ? 'true' : undefined}
+          >
             <span className={activeSlide === index ? 'is-current' : ''} />
           </button>
         ))}
