@@ -10,6 +10,7 @@ import { HomePage } from './pages/HomePage';
 import { SportPage } from './pages/SportPage';
 import { LifestylePage } from './pages/LifestylePage';
 import { AboutPage } from './pages/AboutPage';
+import { useAuth } from './context/AuthContext';
 
 // Route-level code splitting: the product detail page, checkout, account,
 // wishlist and the admin studio are loaded on demand. The customer's first
@@ -46,6 +47,10 @@ function PageFallback() {
 }
 
 function CustomerSite() {
+  const { pathname } = useLocation();
+  const { user } = useAuth();
+  const hideMobileAuthFooter = pathname === '/account' && !user;
+
   return (
     <div className="customer-site min-h-screen flex flex-col">
       <Header />
@@ -76,7 +81,9 @@ function CustomerSite() {
           </Routes>
         </Suspense>
       </div>
-      <Footer />
+      <div className={hideMobileAuthFooter ? 'mobile-auth-footer-hidden' : undefined}>
+        <Footer />
+      </div>
       <CartDrawer />
     </div>
   );
