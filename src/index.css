@@ -2884,3 +2884,64 @@ input, select, textarea {
     padding-inline: .35rem;
   }
 }
+
+
+/* Homepage hero mobile framing correction: show the complete campaign subject
+   and bag on narrow iOS/Android viewports without changing desktop styling. */
+@media (max-width: 767px) {
+  .kien-home-hero .kien-hero-stage,
+  .kien-home-hero .kien-hero-slide {
+    height: clamp(500px, 72svh, 600px);
+    min-height: 500px;
+  }
+
+  .kien-home-hero .kien-hero-media {
+    overflow: hidden;
+    background: #080808;
+  }
+
+  .kien-home-hero .kien-hero-media img,
+  .kien-home-hero .kien-hero-media picture img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center top;
+  }
+
+  .kien-home-hero .kien-hero-slide--brand .kien-hero-media img,
+  .kien-home-hero .kien-hero-slide--brand .kien-hero-media picture img,
+  .kien-home-hero .kien-hero-slide--backpack .kien-hero-media img,
+  .kien-home-hero .kien-hero-slide--tracksuit .kien-hero-media img {
+    object-position: center top;
+  }
+
+  .kien-home-hero .kien-hero-copy {
+    padding-bottom: 5.1rem;
+  }
+}
+
+@media (max-width: 380px) {
+  .kien-home-hero .kien-hero-stage,
+  .kien-home-hero .kien-hero-slide {
+    height: clamp(480px, 70svh, 540px);
+    min-height: 480px;
+  }
+
+  .kien-home-hero .kien-hero-copy {
+    padding-bottom: 4.7rem;
+  }
+
+  .kien-home-hero .kien-hero-title {
+    font-size: clamp(1.85rem, 7.6vw, 2.35rem);
+  }
+}
+
+/* Older browsers without small-viewport units use the regular viewport unit. */
+@supports not (height: 1svh) {
+  @media (max-width: 767px) {
+    .kien-home-hero .kien-hero-stage,
+    .kien-home-hero .kien-hero-slide {
+      height: clamp(500px, 72vh, 600px);
+    }
+  }
+}
