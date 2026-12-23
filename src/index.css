@@ -2574,3 +2574,314 @@ input, select, textarea {
 .kien-about-page .kien-about-values .group > div:last-child {
   background: #92713b !important;
 }
+
+
+/* ==========================================================
+   KIEN HOMEPAGE — MOBILE-ONLY CAMPAIGN COMPOSITION
+   Desktop and all non-homepage routes remain unchanged.
+   ========================================================== */
+@media (max-width: 767px) {
+  /* Hero: use one cinematic image/copy composition instead of a tall
+     image followed by a detached black text panel. */
+  .kien-home-hero .kien-hero-stage,
+  .kien-home-hero .kien-hero-slide {
+    min-height: 660px;
+    height: 660px;
+  }
+  .kien-home-hero .kien-hero-slide {
+    display: block;
+  }
+  .kien-home-hero .kien-hero-media {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .kien-home-hero .kien-hero-media img,
+  .kien-home-hero .kien-hero-media picture,
+  .kien-home-hero .kien-hero-media picture img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .kien-home-hero .kien-hero-slide--brand .kien-hero-media img,
+  .kien-home-hero .kien-hero-slide--brand .kien-hero-media picture img {
+    object-position: 58% center;
+  }
+  .kien-home-hero .kien-hero-slide--backpack .kien-hero-media img {
+    object-position: 67% center;
+  }
+  .kien-home-hero .kien-hero-slide--tracksuit .kien-hero-media img {
+    object-position: 70% center;
+  }
+  .kien-home-hero .kien-hero-shade--brand,
+  .kien-home-hero .kien-hero-shade--product {
+    background:
+      linear-gradient(180deg, rgba(0,0,0,.02) 0%, rgba(0,0,0,.04) 34%, rgba(8,8,8,.48) 56%, #080808 100%),
+      linear-gradient(90deg, rgba(0,0,0,.18), transparent 75%);
+  }
+  .kien-home-hero .kien-hero-copy {
+    position: absolute;
+    inset: 0;
+    align-items: flex-end;
+    min-height: 0;
+    padding: 0 0 5.6rem;
+  }
+  .kien-home-hero .kien-hero-copy-inner {
+    width: 100%;
+    padding: 0 1.25rem;
+  }
+  .kien-home-hero .kien-hero-eyebrow {
+    margin-bottom: .55rem;
+    font-size: .62rem;
+    letter-spacing: .2em;
+  }
+  .kien-home-hero .kien-hero-title {
+    max-width: 15ch;
+    font-size: clamp(2.05rem, 8vw, 3rem);
+    line-height: .98;
+  }
+  .kien-home-hero .kien-hero-description {
+    max-width: 30rem;
+    margin-top: .7rem;
+    font-size: .88rem;
+    line-height: 1.45;
+  }
+  .kien-home-hero .kien-hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .55rem;
+    margin-top: 1rem;
+  }
+  .kien-home-hero .kien-hero-actions a {
+    min-height: 46px;
+    padding: .72rem .9rem;
+    font-size: .62rem;
+  }
+  .kien-home-hero .kien-hero-values {
+    gap: .45rem .8rem;
+    margin-top: .85rem;
+    font-size: .5rem;
+  }
+  /* Product slides use campaign-level messaging on mobile. Detailed
+     feature lists remain available in the product pages. */
+  .kien-home-hero .kien-hero-features {
+    display: none;
+  }
+  .kien-home-hero .kien-hero-cta {
+    min-height: 46px;
+    margin-top: 1rem;
+    padding: .75rem 1.15rem;
+    font-size: .65rem;
+  }
+  .kien-home-hero .kien-hero-controls {
+    right: 1rem;
+    bottom: 1rem;
+    gap: .35rem;
+  }
+  .kien-home-hero .kien-hero-control {
+    width: 34px;
+    height: 34px;
+    flex-basis: 34px;
+  }
+  .kien-home-hero .kien-hero-count {
+    font-size: .58rem;
+  }
+  .kien-home-hero .kien-hero-progress {
+    right: .65rem;
+    left: .65rem;
+  }
+
+  /* Collection worlds: two compact cards side by side. */
+  .kien-worlds-section > .kien-container,
+  section.bg-\[\#080808\] > .kien-container.grid:has(.kien-world-panel) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: .6rem;
+  }
+  .kien-world-panel {
+    min-height: 0;
+    aspect-ratio: 3 / 4;
+  }
+  .kien-world-panel > div:last-child {
+    inset: auto 0 0;
+    max-width: 100%;
+    padding: .8rem .65rem;
+  }
+  .kien-world-panel > div:last-child > p:first-child {
+    font-size: .48rem;
+    letter-spacing: .13em;
+  }
+  .kien-world-panel h2 {
+    margin-top: .35rem;
+    font-size: clamp(.95rem, 4.1vw, 1.3rem);
+    line-height: 1.02;
+  }
+  .kien-world-panel p:not(:first-child) {
+    margin-top: .35rem;
+    font-size: .62rem;
+    line-height: 1.35;
+  }
+  .kien-world-panel span {
+    gap: .25rem;
+    margin-top: .6rem;
+    font-size: .48rem;
+    letter-spacing: .07em;
+  }
+
+  /* Momentum campaign: retain all three cards in one mobile row. */
+  .kien-momentum-section {
+    padding: 2.7rem 0 3rem;
+  }
+  .kien-momentum-container {
+    padding-inline: .65rem;
+  }
+  .kien-momentum-heading {
+    margin-bottom: 1.35rem;
+  }
+  .kien-momentum-eyebrow {
+    padding: .42rem .75rem;
+    margin-bottom: .8rem;
+    font-size: .48rem;
+    letter-spacing: .15em;
+  }
+  .kien-momentum-heading h2 {
+    font-size: clamp(1.2rem, 5.3vw, 1.8rem);
+    line-height: 1.08;
+  }
+  .kien-momentum-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: .4rem;
+  }
+  .kien-momentum-card {
+    aspect-ratio: 3 / 5;
+    border-radius: 7px;
+  }
+  .kien-momentum-content {
+    padding: .55rem .45rem .65rem;
+  }
+  .kien-momentum-category {
+    margin-bottom: .35rem;
+    font-size: clamp(.38rem, 1.65vw, .5rem);
+    letter-spacing: .06em;
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+  }
+  .kien-momentum-card-footer {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: .35rem;
+  }
+  .kien-momentum-card-footer h3 {
+    white-space: normal;
+    font-size: clamp(.68rem, 3vw, .95rem);
+    line-height: 1.05;
+    overflow-wrap: anywhere;
+  }
+  .kien-momentum-divider {
+    width: 22px;
+    height: 2px;
+  }
+  .kien-momentum-card-footer p {
+    font-size: clamp(.4rem, 1.7vw, .52rem);
+    letter-spacing: .025em;
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+  }
+
+  /* Brand story: three compact numbered pillars side by side. */
+  .kien-brand-story {
+    padding: 2.8rem .7rem 2.5rem;
+  }
+  .kien-brand-story-header h2 {
+    font-size: clamp(1.65rem, 7.1vw, 2.25rem);
+    line-height: 1.02;
+    letter-spacing: -.055em;
+  }
+  .kien-brand-story-header p {
+    margin-top: .85rem;
+    font-size: .78rem;
+    line-height: 1.5;
+  }
+  .kien-brand-story-pillars {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: .45rem;
+    margin-top: 1.8rem;
+  }
+  .kien-brand-story-pillar,
+  .kien-brand-story-pillar:first-child,
+  .kien-brand-story-pillar:last-child {
+    min-width: 0;
+    padding: .7rem .45rem;
+    border: 1px solid rgba(50,43,32,.22);
+    border-radius: 5px;
+  }
+  .kien-brand-story-pillar + .kien-brand-story-pillar {
+    border-left: 1px solid rgba(50,43,32,.22);
+    border-top: 1px solid rgba(50,43,32,.22);
+  }
+  .kien-brand-story-number {
+    margin-bottom: .45rem;
+    font-size: clamp(1.5rem, 7vw, 2rem);
+  }
+  .kien-brand-story-pillar h3 {
+    font-size: clamp(.58rem, 2.5vw, .78rem);
+    line-height: 1.15;
+    overflow-wrap: anywhere;
+  }
+  .kien-brand-story-pillar p {
+    margin-top: .45rem;
+    font-size: clamp(.52rem, 2.1vw, .66rem);
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+  }
+  .kien-brand-story-footer {
+    flex-direction: column;
+    gap: .9rem;
+    margin-top: 1.8rem;
+  }
+  .kien-brand-story-line {
+    display: none;
+  }
+  .kien-brand-story-footer > p {
+    font-size: .58rem;
+    letter-spacing: .12em;
+    text-align: center;
+    white-space: normal;
+  }
+  .kien-brand-story-link {
+    min-height: 44px;
+    margin: 0;
+    padding: .7rem 1.15rem;
+    border: 1px solid rgba(17,17,17,.22);
+    font-size: .65rem;
+  }
+}
+
+/* Very narrow devices: preserve the three-column composition without
+   allowing text or controls to overflow. */
+@media (max-width: 360px) {
+  .kien-home-hero .kien-hero-stage,
+  .kien-home-hero .kien-hero-slide {
+    min-height: 620px;
+    height: 620px;
+  }
+  .kien-momentum-container {
+    padding-inline: .45rem;
+  }
+  .kien-momentum-grid,
+  .kien-brand-story-pillars {
+    gap: .3rem;
+  }
+  .kien-momentum-content {
+    padding-inline: .35rem;
+  }
+  .kien-brand-story {
+    padding-inline: .5rem;
+  }
+  .kien-brand-story-pillar,
+  .kien-brand-story-pillar:first-child,
+  .kien-brand-story-pillar:last-child {
+    padding-inline: .35rem;
+  }
+}
