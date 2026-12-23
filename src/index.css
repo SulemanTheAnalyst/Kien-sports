@@ -2945,3 +2945,49 @@ input, select, textarea {
     }
   }
 }
+
+
+/* Athlete Momentum cards: protect faces from top-edge cropping on mobile.
+   Keep the existing three-card layout and use a top-biased image crop. */
+@media (max-width: 767px) {
+  .kien-momentum-card {
+    overflow: hidden;
+  }
+
+  .kien-momentum-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 18%;
+  }
+
+  .kien-momentum-card:nth-child(1) img {
+    object-position: 56% 16%;
+  }
+
+  .kien-momentum-card:nth-child(2) img {
+    object-position: 54% 16%;
+  }
+
+  .kien-momentum-card:nth-child(3) img {
+    object-position: 58% 16%;
+  }
+}
+
+@media (max-width: 380px) {
+  .kien-momentum-card img {
+    object-position: center 14%;
+  }
+
+  .kien-momentum-card:nth-child(1) img {
+    object-position: 56% 12%;
+  }
+
+  .kien-momentum-card:nth-child(2) img {
+    object-position: 54% 12%;
+  }
+
+  .kien-momentum-card:nth-child(3) img {
+    object-position: 58% 12%;
+  }
+}
