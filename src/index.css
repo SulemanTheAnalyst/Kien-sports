@@ -3353,3 +3353,70 @@ input, select, textarea {
     font-size: 9px;
   }
 }
+
+
+/* Hero carousel navigation: centered pagination dots, matching the editorial
+   reference. The dots remain clickable on desktop and mobile. */
+.kien-home-hero .kien-hero-progress {
+  position: absolute;
+  right: auto;
+  bottom: 1.05rem;
+  left: 50%;
+  display: flex;
+  width: auto;
+  align-items: center;
+  justify-content: center;
+  gap: .55rem;
+  transform: translateX(-50%);
+}
+
+.kien-home-hero .kien-hero-progress button {
+  display: inline-flex;
+  width: 7px;
+  height: 7px;
+  flex: 0 0 7px;
+  align-items: center;
+  justify-content: center;
+  overflow: visible;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255,255,255,.35);
+  cursor: pointer;
+}
+
+.kien-home-hero .kien-hero-progress button span,
+.kien-home-hero .kien-hero-progress button span.is-current {
+  display: block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: rgba(255,255,255,.35);
+  transition: background .2s ease, transform .2s ease;
+}
+
+.kien-home-hero .kien-hero-progress button[aria-current="true"] span {
+  background: #c6ae7a;
+  transform: scale(1.15);
+}
+
+.kien-home-hero .kien-hero-progress button:focus-visible {
+  outline: 2px solid #c6ae7a;
+  outline-offset: 4px;
+}
+
+@media (max-width: 767px) {
+  .kien-home-hero .kien-hero-progress {
+    right: auto;
+    bottom: .85rem;
+    left: 50%;
+    width: auto;
+    gap: .5rem;
+  }
+
+  .kien-home-hero .kien-hero-progress button {
+    width: 7px;
+    height: 7px;
+    flex: 0 0 7px;
+  }
+}
