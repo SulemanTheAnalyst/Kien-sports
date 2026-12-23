@@ -18,14 +18,14 @@ const SHOPPING_BENEFITS = [
 function ShoppingBenefits() {
   return (
     <section className="border-y border-white/10 bg-[#0d0d0d]">
-      <div className="kien-container grid grid-cols-2 divide-x divide-white/10 py-5 md:grid-cols-4">
+      <div className="kien-container kien-shopping-benefits-grid grid grid-cols-4 divide-x divide-white/10 py-5">
         {SHOPPING_BENEFITS.map(({ icon: Icon, title, detail }) => (
           <div
             key={title}
-            className="flex items-center gap-3 px-3 py-2 first:pl-0 md:justify-center md:px-5"
+            className="kien-shopping-benefit flex items-center gap-3 px-3 py-2 first:pl-0 md:justify-center md:px-5"
           >
             <Icon
-              className="h-6 w-6 shrink-0 text-[#c6ae7a]"
+              className="kien-shopping-benefit-icon h-6 w-6 shrink-0 text-[#c6ae7a]"
               strokeWidth={1.4}
               aria-hidden
             />
@@ -34,7 +34,7 @@ function ShoppingBenefits() {
               <p className="text-[11px] font-semibold text-white sm:text-xs">
                 {title}
               </p>
-              <p className="mt-1 hidden text-[10px] text-white/45 sm:block">
+              <p className="kien-shopping-benefit-detail mt-1 text-[10px] text-white/45">
                 {detail}
               </p>
             </div>
