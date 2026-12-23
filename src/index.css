@@ -3420,3 +3420,12 @@ input, select, textarea {
     flex: 0 0 7px;
   }
 }
+
+
+/* Hide the full site footer on the unauthenticated sign-in/sign-up screen
+   on phones only. Keep the footer visible on desktop and signed-in accounts. */
+@media (max-width: 767px) {
+  .mobile-auth-footer-hidden {
+    display: none !important;
+  }
+}
