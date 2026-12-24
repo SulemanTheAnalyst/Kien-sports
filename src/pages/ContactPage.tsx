@@ -199,7 +199,7 @@ export function ContactPage() {
               <p>Visit us at our headquarters in Patna.</p>
               <a
                 className="kien-contact-directions"
-                href="https://www.google.com/maps/search/?api=1&query=Kien+Sports+Private+Limited%2C+Sharif+Colony%2C+Patna%2C+Bihar+800006"
+                href="https://www.google.com/maps/dir/?api=1&destination=Ground+Floor%2C+Baitul+Amaan%2C+House+No.+4%2C+Iqra+Global+School+Campus+Gali%2C+Sharif+Colony%2C+Patna%2C+Bihar+800006%2C+India"
                 target="_blank"
                 rel="noreferrer"
               >
