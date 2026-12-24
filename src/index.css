@@ -3572,3 +3572,34 @@ input, select, textarea {
 .customer-site .kien-account-page .kien-account-tab svg {
   color: inherit !important;
 }
+
+
+/* Account forms use white fields on the dark customer account surface.
+   Force a dark value/caret colour for every editable text field, including
+   address creation and personal settings, not only sign-in. */
+.customer-site .kien-account-page input.kien-account-input,
+.customer-site .kien-account-page textarea.kien-account-input,
+.customer-site .kien-account-page select.kien-account-input {
+  background-color: #ffffff !important;
+  color: #171717 !important;
+  -webkit-text-fill-color: #171717 !important;
+  caret-color: #171717 !important;
+  color-scheme: light;
+}
+.customer-site .kien-account-page input.kien-account-input::placeholder,
+.customer-site .kien-account-page textarea.kien-account-input::placeholder {
+  color: #737373 !important;
+  opacity: 1;
+}
+.customer-site .kien-account-page input.kien-account-input:disabled {
+  background-color: #151515 !important;
+  color: #f5f5f5 !important;
+  -webkit-text-fill-color: #f5f5f5 !important;
+}
+.customer-site .kien-account-page input.kien-account-input:-webkit-autofill,
+.customer-site .kien-account-page input.kien-account-input:-webkit-autofill:hover,
+.customer-site .kien-account-page input.kien-account-input:-webkit-autofill:focus {
+  -webkit-text-fill-color: #171717 !important;
+  box-shadow: 0 0 0 1000px #ffffff inset;
+  caret-color: #171717 !important;
+}
