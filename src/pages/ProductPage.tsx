@@ -9,6 +9,7 @@ import { useAuth } from '../context/AuthContext';
 import { kienApi, ApiError } from '../services/api';
 import { Button } from '../components/ui/Button';
 import { ProductCard } from '../components/ui/ProductCard';
+import { WishlistButton } from '../components/ui/WishlistButton';
 import { LoadingState, ErrorState } from '../components/ui/StateViews';
 
 function ProductReviews({ productId }: { productId: string }) {
@@ -402,6 +403,10 @@ export function ProductPage() {
               {discount > 0 && <span className="kien-pdp-discount">{discount}% OFF</span>}
             </div>
             <p className="kien-pdp-tax-note">Inclusive of all applicable taxes</p>
+            <div className="kien-pdp-wishlist-row">
+              <WishlistButton productId={product.id} productName={product.name} />
+              <span>Save to wishlist</span>
+            </div>
             {!available && <p className="kien-pdp-stock is-out">Currently out of stock</p>}
             {available && maxQty <= 5 && <p className="kien-pdp-stock">Only {maxQty} left in stock</p>}
 
