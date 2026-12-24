@@ -71,7 +71,7 @@ function AuthForms() {
                       type="text"
                       value={form.firstName}
                       onChange={e => setForm({ ...form, firstName: e.target.value })}
-                      className="w-full px-4 py-3 border border-kien-light-grey text-sm focus:border-kien-black focus:outline-none"
+                      className="kien-auth-input w-full px-4 py-3 border border-kien-light-grey text-sm focus:border-kien-black focus:outline-none"
                       required
                       minLength={1}
                       maxLength={80}
@@ -83,7 +83,7 @@ function AuthForms() {
                       type="text"
                       value={form.lastName}
                       onChange={e => setForm({ ...form, lastName: e.target.value })}
-                      className="w-full px-4 py-3 border border-kien-light-grey text-sm focus:border-kien-black focus:outline-none"
+                      className="kien-auth-input w-full px-4 py-3 border border-kien-light-grey text-sm focus:border-kien-black focus:outline-none"
                       required
                       minLength={1}
                       maxLength={80}
@@ -97,7 +97,7 @@ function AuthForms() {
                   type="email"
                   value={form.email}
                   onChange={e => setForm({ ...form, email: e.target.value })}
-                  className="w-full px-4 py-3 border border-kien-light-grey text-sm focus:border-kien-black focus:outline-none"
+                  className="kien-auth-input w-full px-4 py-3 border border-kien-light-grey text-sm focus:border-kien-black focus:outline-none"
                   required
                 />
               </div>
@@ -107,7 +107,7 @@ function AuthForms() {
                   type="password"
                   value={form.password}
                   onChange={e => setForm({ ...form, password: e.target.value })}
-                  className="w-full px-4 py-3 border border-kien-light-grey text-sm focus:border-kien-black focus:outline-none"
+                  className="kien-auth-input w-full px-4 py-3 border border-kien-light-grey text-sm focus:border-kien-black focus:outline-none"
                   required
                   minLength={mode === 'register' ? 8 : 1}
                 />

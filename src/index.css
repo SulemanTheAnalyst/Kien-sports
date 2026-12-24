@@ -3528,3 +3528,25 @@ input, select, textarea {
     height: 17px;
   }
 }
+
+
+/* Customer sign-in and registration: keep typed text readable on white fields,
+   including browser autofill which can otherwise retain a light text color. */
+.customer-site .kien-account-page .kien-auth-input {
+  background-color: #ffffff !important;
+  color: #171717 !important;
+  -webkit-text-fill-color: #171717 !important;
+  caret-color: #171717 !important;
+  color-scheme: light;
+}
+.customer-site .kien-account-page .kien-auth-input::placeholder {
+  color: #737373 !important;
+  opacity: 1;
+}
+.customer-site .kien-account-page .kien-auth-input:-webkit-autofill,
+.customer-site .kien-account-page .kien-auth-input:-webkit-autofill:hover,
+.customer-site .kien-account-page .kien-auth-input:-webkit-autofill:focus {
+  -webkit-text-fill-color: #171717 !important;
+  box-shadow: 0 0 0 1000px #ffffff inset;
+  caret-color: #171717 !important;
+}
