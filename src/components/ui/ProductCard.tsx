@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ShoppingBag } from 'lucide-react';
+import { WishlistButton } from './WishlistButton';
 import { Product, ProductVariant } from '../../types';
 import { useCart } from '../../context/CartContext';
 
@@ -93,6 +94,12 @@ export function ProductCard({
             New
           </span>
         )}
+        <WishlistButton
+          productId={product.id}
+          productName={product.name}
+          className="kien-product-wishlist-position"
+          compact
+        />
 
         {purchasable ? (
           <button
