@@ -238,20 +238,20 @@ function AddressesTab() {
         ) : (
           <form onSubmit={saveAddress} className="border border-kien-light-grey p-6 space-y-3">
             <h3 className="text-sm font-bold uppercase tracking-wider">New Address</h3>
-            <input type="text" placeholder="Label (e.g. Home)" value={form.label} onChange={e => setForm({ ...form, label: e.target.value })} className="w-full px-4 py-2.5 border border-kien-light-grey text-sm focus:border-kien-black focus:outline-none" required maxLength={40} />
+            <input type="text" placeholder="Label (e.g. Home)" value={form.label} onChange={e => setForm({ ...form, label: e.target.value })} className="kien-account-input w-full px-4 py-2.5 border border-kien-light-grey text-sm focus:border-kien-black focus:outline-none" required maxLength={40} />
             <div className="grid grid-cols-2 gap-3">
-              <input type="text" placeholder="First name" value={form.firstName} onChange={e => setForm({ ...form, firstName: e.target.value })} className="w-full px-4 py-2.5 border border-kien-light-grey text-sm focus:border-kien-black focus:outline-none" required maxLength={80} />
-              <input type="text" placeholder="Last name" value={form.lastName} onChange={e => setForm({ ...form, lastName: e.target.value })} className="w-full px-4 py-2.5 border border-kien-light-grey text-sm focus:border-kien-black focus:outline-none" required maxLength={80} />
+              <input type="text" placeholder="First name" value={form.firstName} onChange={e => setForm({ ...form, firstName: e.target.value })} className="kien-account-input w-full px-4 py-2.5 border border-kien-light-grey text-sm focus:border-kien-black focus:outline-none" required maxLength={80} />
+              <input type="text" placeholder="Last name" value={form.lastName} onChange={e => setForm({ ...form, lastName: e.target.value })} className="kien-account-input w-full px-4 py-2.5 border border-kien-light-grey text-sm focus:border-kien-black focus:outline-none" required maxLength={80} />
             </div>
-            <input type="text" placeholder="Street address" value={form.line1} onChange={e => setForm({ ...form, line1: e.target.value })} className="w-full px-4 py-2.5 border border-kien-light-grey text-sm focus:border-kien-black focus:outline-none" required maxLength={200} />
-            <input type="text" placeholder="Apartment, suite, etc. (optional)" value={form.line2} onChange={e => setForm({ ...form, line2: e.target.value })} className="w-full px-4 py-2.5 border border-kien-light-grey text-sm focus:border-kien-black focus:outline-none" maxLength={200} />
+            <input type="text" placeholder="Street address" value={form.line1} onChange={e => setForm({ ...form, line1: e.target.value })} className="kien-account-input w-full px-4 py-2.5 border border-kien-light-grey text-sm focus:border-kien-black focus:outline-none" required maxLength={200} />
+            <input type="text" placeholder="Apartment, suite, etc. (optional)" value={form.line2} onChange={e => setForm({ ...form, line2: e.target.value })} className="kien-account-input w-full px-4 py-2.5 border border-kien-light-grey text-sm focus:border-kien-black focus:outline-none" maxLength={200} />
             <div className="grid grid-cols-2 gap-3">
-              <input type="text" placeholder="City" value={form.city} onChange={e => setForm({ ...form, city: e.target.value })} className="w-full px-4 py-2.5 border border-kien-light-grey text-sm focus:border-kien-black focus:outline-none" required maxLength={80} />
-              <input type="text" placeholder="State" value={form.state} onChange={e => setForm({ ...form, state: e.target.value })} className="w-full px-4 py-2.5 border border-kien-light-grey text-sm focus:border-kien-black focus:outline-none" required maxLength={80} />
+              <input type="text" placeholder="City" value={form.city} onChange={e => setForm({ ...form, city: e.target.value })} className="kien-account-input w-full px-4 py-2.5 border border-kien-light-grey text-sm focus:border-kien-black focus:outline-none" required maxLength={80} />
+              <input type="text" placeholder="State" value={form.state} onChange={e => setForm({ ...form, state: e.target.value })} className="kien-account-input w-full px-4 py-2.5 border border-kien-light-grey text-sm focus:border-kien-black focus:outline-none" required maxLength={80} />
             </div>
             <div className="grid grid-cols-2 gap-3">
-              <input type="text" placeholder="PIN code" value={form.pincode} onChange={e => setForm({ ...form, pincode: e.target.value })} className="w-full px-4 py-2.5 border border-kien-light-grey text-sm focus:border-kien-black focus:outline-none" required pattern="[1-9][0-9]{5}" inputMode="numeric" maxLength={6} />
-              <input type="tel" placeholder="Phone (+919876543210)" value={form.phone} onChange={e => setForm({ ...form, phone: e.target.value })} className="w-full px-4 py-2.5 border border-kien-light-grey text-sm focus:border-kien-black focus:outline-none" required />
+              <input type="text" placeholder="PIN code" value={form.pincode} onChange={e => setForm({ ...form, pincode: e.target.value })} className="kien-account-input w-full px-4 py-2.5 border border-kien-light-grey text-sm focus:border-kien-black focus:outline-none" required pattern="[1-9][0-9]{5}" inputMode="numeric" maxLength={6} />
+              <input type="tel" placeholder="Phone (+919876543210)" value={form.phone} onChange={e => setForm({ ...form, phone: e.target.value })} className="kien-account-input w-full px-4 py-2.5 border border-kien-light-grey text-sm focus:border-kien-black focus:outline-none" required />
             </div>
             <label className="flex items-center gap-3 cursor-pointer">
               <input type="checkbox" checked={form.isDefault} onChange={e => setForm({ ...form, isDefault: e.target.checked })} className="w-4 h-4 accent-kien-black" />
@@ -419,7 +419,7 @@ function SettingsTab() {
                   type="text"
                   value={form.firstName}
                   onChange={e => setForm({ ...form, firstName: e.target.value })}
-                  className="w-full px-4 py-2.5 border border-kien-light-grey text-sm focus:border-kien-black focus:outline-none"
+                  className="kien-account-input w-full px-4 py-2.5 border border-kien-light-grey text-sm focus:border-kien-black focus:outline-none"
                   required
                   maxLength={80}
                 />
@@ -430,7 +430,7 @@ function SettingsTab() {
                   type="text"
                   value={form.lastName}
                   onChange={e => setForm({ ...form, lastName: e.target.value })}
-                  className="w-full px-4 py-2.5 border border-kien-light-grey text-sm focus:border-kien-black focus:outline-none"
+                  className="kien-account-input w-full px-4 py-2.5 border border-kien-light-grey text-sm focus:border-kien-black focus:outline-none"
                   required
                   maxLength={80}
                 />
@@ -441,7 +441,7 @@ function SettingsTab() {
                   type="email"
                   defaultValue={user?.email ?? ''}
                   disabled
-                  className="w-full px-4 py-2.5 border border-kien-light-grey text-sm bg-kien-stone"
+                  className="kien-account-input w-full px-4 py-2.5 border border-kien-light-grey text-sm bg-kien-stone"
                 />
               </div>
               <div className="md:col-span-2">
@@ -450,7 +450,7 @@ function SettingsTab() {
                   type="tel"
                   value={form.phone}
                   onChange={e => setForm({ ...form, phone: e.target.value })}
-                  className="w-full px-4 py-2.5 border border-kien-light-grey text-sm focus:border-kien-black focus:outline-none"
+                  className="kien-account-input w-full px-4 py-2.5 border border-kien-light-grey text-sm focus:border-kien-black focus:outline-none"
                   placeholder="+919876543210"
                 />
               </div>
