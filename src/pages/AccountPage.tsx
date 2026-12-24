@@ -520,10 +520,10 @@ export function AccountPage() {
                 <button
                   key={tab.id}
                   onClick={() => setActiveTab(tab.id)}
-                  className={`flex items-center gap-3 w-full px-4 py-3 text-left transition-colors ${
+                  className={`kien-account-tab flex items-center gap-3 w-full px-4 py-3 text-left transition-colors ${
                     activeTab === tab.id
-                      ? 'bg-kien-black text-white'
-                      : 'hover:bg-kien-stone'
+                      ? 'is-active'
+                      : 'is-inactive'
                   }`}
                 >
                   <tab.icon className="w-4 h-4" />
