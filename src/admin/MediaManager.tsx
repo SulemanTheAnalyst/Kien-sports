@@ -14,7 +14,7 @@ export interface MediaEntry {
   alt: string;
   colorName: string;
   mediaType: MediaKind;
-  /** Cloudinary metadata for hosted assets (null for pasted URLs). */
+  /** Storage metadata for hosted assets (null for pasted URLs). */
   publicId: string | null;
   resourceType: string | null;
   format: string | null;
@@ -49,18 +49,13 @@ const ACCEPT = [...IMAGE_TYPES, ...VIDEO_TYPES].join(',');
 
 const inputCls = 'mt-1.5 w-full rounded-md border border-neutral-300 px-3 py-2 text-sm outline-none focus:border-neutral-900';
 
-const storageNotConfiguredMessage =
-  'Media storage is not configured on the server yet. The 503 response now lists the missing Cloudinary ' +
-  'environment variable names — set them on the backend Render service (CLOUDINARY_CLOUD_NAME, ' +
-  'CLOUDINARY_API_KEY, CLOUDINARY_API_SECRET) and redeploy.';
-
 /**
  * Admin product media manager: upload images AND videos from the computer
  * (multi-select + drag-and-drop), live progress, thumbnails and video
  * previews, IMAGE/VIDEO labels, primary designation (first IMAGE), reorder,
  * remove, and an optional add-by-URL fallback. Validation happens
  * client-side here and again server-side (magic bytes, 5 MB image /
- * 100 MB video limits, ADMIN role, Cloudinary resource-type routing).
+ * 100 MB video limits, ADMIN role, provider-specific routing).
  */
 export function MediaManager({
   entries,
@@ -122,9 +117,7 @@ export function MediaManager({
       .catch((err) => {
         const message =
           err instanceof ApiError
-            ? err.code === 'STORAGE_NOT_CONFIGURED'
-              ? storageNotConfiguredMessage
-              : err.message
+            ? err.message
             : 'Upload failed. Please try again.';
         setEntries((prev) => prev.map((e) => (e.key === key ? { ...e, uploading: false, error: message } : e)));
       });

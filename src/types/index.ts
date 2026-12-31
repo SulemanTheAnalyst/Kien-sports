@@ -10,7 +10,7 @@ export interface Product {
   colors: ProductColor[];
   sizes?: string[];
   images: string[];
-  /** Product videos (MP4/WebM) served from Cloudinary; playable inline. */
+  /** Product videos (MP4/WebM) served from external media storage; playable inline. */
   videos?: { url: string; alt?: string }[];
   description: string;
   shortDescription: string;
