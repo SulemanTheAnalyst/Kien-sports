@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
+import { ShiprocketPanel } from './ShiprocketPanel';
 import { adminApi } from '../../services/adminApi';
 import type { AdminOrderDetail } from '../types';
 import { Card, CardHeader, ErrorBlock, LoadingBlock, StatusBadge, Table, Td, Th, cn, errorMessage, formatINR, formatDateTime, useConfirm } from '../ui';
@@ -127,6 +128,7 @@ export function AdminOrderDetailPage() {
 
       {actionError && <div className="rounded-md bg-red-50 px-4 py-3 text-sm text-red-700 print:hidden">{actionError}</div>}
 
+      <div className="print:hidden"><ShiprocketPanel key={order.id} order={order} reload={() => load()} /></div>
       <div className="grid grid-cols-1 gap-6 xl:grid-cols-3 print:hidden">
         <Card className="xl:col-span-2">
           <CardHeader title="Items" />

@@ -4,6 +4,7 @@ import type {
   Category,
   Collection,
   CouponValidation,
+  CustomerReturn,
   Order,
   Paginated,
   Product,
@@ -403,6 +404,16 @@ export const kienApi = {
     },
   },
 
+  shipping: {
+    availability: (pincode: string, cod: boolean, signal?: AbortSignal) =>
+      apiRequest<{ checked: boolean; serviceable: boolean | null }>('/shipping/availability', { method: 'POST', auth: true, body: { pincode, cod }, signal }),
+  },
+  returns: {
+    list: (signal?: AbortSignal) => apiRequest<CustomerReturn[]>('/returns', { auth: true, signal }),
+    request: (body: { orderNumber: string; orderItemId: string; quantity: number; reason: string }) =>
+      apiRequest<{ id: string; status: string; refundAmount: number }>('/returns', { method: 'POST', auth: true, body }),
+  },
+
   // ---- Coupons (public) ----
   coupons: {
     /** Public, active, valid offers for the storefront promo sections.
@@ -411,8 +422,8 @@ export const kienApi = {
       apiRequest<PublicCoupon[]>('/coupons', { params, signal }),
     /** Validate a code against the caller's real cart. Returns the
      *  backend-computed discount and authoritative totals. */
-    validate: (code: string) =>
-      apiRequest<CouponValidation>('/coupons/validate', { method: 'POST', body: { code } }),
+    validate: (code: string, email?: string) =>
+      apiRequest<CouponValidation>('/coupons/validate', { method: 'POST', auth: true, body: { code, ...(email ? { email } : {}) } }),
   },
 
   // ---- Contact ----

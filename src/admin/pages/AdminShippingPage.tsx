@@ -148,9 +148,7 @@ export function AdminShippingPage() {
                     <Td className="text-xs text-neutral-500">{s.shippedAt ?? '—'}</Td>
                     <Td className="text-xs text-neutral-500">{s.deliveredAt ?? '—'}</Td>
                     <Td>
-                      <button type="button" onClick={() => openEdit(s)} className="rounded-md border border-neutral-300 px-3 py-1.5 text-xs font-medium hover:bg-neutral-50">
-                        Update
-                      </button>
+                      {s.provider ? <Link to={`/studio/orders/${encodeURIComponent(s.order.orderNumber)}`} className="underline text-xs">Manage shipment</Link> : <button type="button" onClick={() => openEdit(s)} className="rounded-md border border-neutral-300 px-3 py-1.5 text-xs font-medium hover:bg-neutral-50">Update</button>}
                     </Td>
                   </tr>
                 ))}

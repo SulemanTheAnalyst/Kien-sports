@@ -28,6 +28,7 @@ import type {
   AdminReturnRecord,
   AdminReviewRecord,
   AdminShipmentRecord,
+  AdminShipmentBaseRecord,
   AdminPaged,
 } from '../admin/types';
 
@@ -162,6 +163,16 @@ export const adminApi = {
   },
 
   shipments: {
+    prepare: (orderNumber: string) =>
+      apiRequest<{ shipment: AdminShipmentBaseRecord }>(`/admin/shipping/orders/${encodeURIComponent(orderNumber)}/shiprocket/prepare`, { method: 'POST', auth: true }),
+    pack: (id: string, body: { packagingWeightGrams: number; lengthCm: number; widthCm: number; heightCm: number }) =>
+      apiRequest<AdminShipmentBaseRecord>(`/admin/shipments/${encodeURIComponent(id)}/package`, { method: 'PATCH', auth: true, body }),
+    quotes: (id: string) =>
+      apiRequest<{ id: number; name: string; rate: number | null; etd: string | null }[]>(`/admin/shipments/${encodeURIComponent(id)}/shiprocket/quotes`, { auth: true }),
+    create: (orderNumber: string) =>
+      apiRequest<{ shipment: AdminShipmentBaseRecord }>(`/admin/shipping/orders/${encodeURIComponent(orderNumber)}/shiprocket/create`, { method: 'POST', auth: true }),
+    action: (id: string, body: { action: 'AWB'; courierId: number } | { action: 'PICKUP' | 'LABEL' | 'MANIFEST' }) =>
+      apiRequest<AdminShipmentBaseRecord>(`/admin/shipments/${encodeURIComponent(id)}/shiprocket/action`, { method: 'POST', auth: true, body }),
     list: (params: { status?: string; page?: number; limit?: number } = {}, signal?: AbortSignal) =>
       apiRequestEnvelope<AdminPaged<AdminShipmentRecord>>('/admin/shipments', { params, auth: true, signal }),
     update: (id: string, body: { carrier?: string; trackingNumber?: string; status?: string }) =>
@@ -171,6 +182,8 @@ export const adminApi = {
   returns: {
     list: (params: { status?: string } = {}, signal?: AbortSignal) =>
       apiRequest<AdminReturnRecord[]>('/admin/returns', { params, auth: true, signal }),
+    refund: (id: string, action: 'prepare' | 'gateway/process' | 'gateway/reconcile' | 'gateway/attach-provider-id' | 'manual/confirm', body?: { providerRefundId?: string; method?: 'UPI' | 'BANK_TRANSFER'; transactionReference?: string }) =>
+      apiRequest<{ status: string }>(`/admin/returns/${encodeURIComponent(id)}/refund/${action}`, { method: 'POST', auth: true, body }),
     update: (id: string, body: { status: string }) =>
       apiRequest<AdminReturnRecord>(`/admin/returns/${encodeURIComponent(id)}`, { method: 'PATCH', auth: true, body }),
   },

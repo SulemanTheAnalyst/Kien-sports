@@ -166,6 +166,19 @@ export function CheckoutPage() {
     paymentMethod: 'card',
   });
 
+  const [deliveryCheck, setDeliveryCheck] = useState<{ pincode: string; cod: boolean; message: string; ok: boolean } | null>(null);
+  const [deliveryBusy, setDeliveryBusy] = useState(false);
+  const verifyDelivery = async () => {
+    const pincode = formData.pincode.trim();
+    if (!PIN_RE.test(pincode) || deliveryBusy) return;
+    const cod = formData.paymentMethod === 'cod';
+    setDeliveryBusy(true);
+    try {
+      const result = await kienApi.shipping.availability(pincode, cod);
+      setDeliveryCheck({ pincode, cod, ok: result.serviceable === true, message: !result.checked ? 'Live delivery check is not enabled yet.' : result.serviceable ? 'Delivery available for this payment method.' : 'Delivery unavailable for this PIN and payment method.' });
+    } catch (err) { setDeliveryCheck({ pincode, cod, ok: false, message: err instanceof Error ? err.message : 'Unable to verify delivery.' }); }
+    finally { setDeliveryBusy(false); }
+  };
   const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
   const [phase, setPhase] = useState<CheckoutPhase>('form');
 
@@ -240,7 +253,7 @@ export function CheckoutPage() {
     setCouponError(null);
 
     try {
-      const validation = await kienApi.coupons.validate(code);
+      const validation = await kienApi.coupons.validate(code, EMAIL_RE.test(formData.email) ? formData.email : undefined);
 
       setCoupon(validation);
       setCouponInput('');
@@ -268,7 +281,7 @@ export function CheckoutPage() {
     let cancelled = false;
 
     kienApi.coupons
-      .validate(coupon.coupon.code)
+      .validate(coupon.coupon.code, EMAIL_RE.test(formData.email) ? formData.email : undefined)
       .then(v => {
         if (!cancelled) {
           setCoupon(v);
@@ -288,13 +301,13 @@ export function CheckoutPage() {
     };
 
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [cartSignature, loading]);
+  }, [cartSignature, loading, formData.email, user?.id]);
 
   const formatPrice = (price: number) => {
     return new Intl.NumberFormat('en-IN', {
       style: 'currency',
       currency: 'INR',
-      maximumFractionDigits: 0,
+      minimumFractionDigits: 0, maximumFractionDigits: 2,
     }).format(price);
   };
 
@@ -1252,6 +1265,8 @@ export function CheckoutPage() {
                             id="checkout-pincode-error"
                             message={fieldErrors.pincode}
                           />
+                          <button type="button" disabled={deliveryBusy || !PIN_RE.test(formData.pincode.trim())} onClick={() => void verifyDelivery()} className="text-xs underline mt-2 disabled:opacity-50">{deliveryBusy ? 'Checking…' : 'Check delivery availability'}</button>
+                          {deliveryCheck?.pincode === formData.pincode.trim() && deliveryCheck.cod === (formData.paymentMethod === 'cod') && <p role="status" className={deliveryCheck.ok ? 'text-xs text-green-700' : 'text-xs text-kien-grey'}>{deliveryCheck.message}</p>}
                         </div>
 
                         <div>
@@ -1442,7 +1457,7 @@ export function CheckoutPage() {
                           : phase === 'confirming'
                             ? 'Confirming Payment...'
                             : formData.paymentMethod === 'cod'
-                              ? 'Place COD Order'
+                              ? 'Pay ₹200 COD advance'
                               : `Pay ${formatPrice(
                                   coupon ? coupon.total : total
                                 )}`}
@@ -1660,17 +1675,24 @@ export function CheckoutPage() {
                     </strong>
                   </div>
 
+                  {formData.paymentMethod === "cod" && (
+                    <div><span>COD charge</span><strong>{formatPrice(100)}</strong></div>
+                  )}
                   <div className="kien-checkout-total">
 
                     <span>Total</span>
 
                     <strong>
                       {formatPrice(
-                        coupon ? coupon.total : total
+                        (coupon ? coupon.total : total) + (formData.paymentMethod === "cod" ? 100 : 0)
                       )}
                     </strong>
 
                   </div>
+                  {formData.paymentMethod === "cod" && <>
+                    <div><span>Pay now</span><strong>{formatPrice(200)}</strong></div>
+                    <div><span>Pay on delivery</span><strong>{formatPrice(Math.max(0, (coupon ? coupon.total : total) + 100 - 200))}</strong></div>
+                  </>}
 
                 </div>
 
