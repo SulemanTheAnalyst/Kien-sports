@@ -19,15 +19,15 @@ interface ProductImageProps {
 }
 
 export function ProductImage({ src, alt, className = '', loading = 'lazy' }: ProductImageProps) {
-  const [failed, setFailed] = useState(false);
+  const [failedSrc, setFailedSrc] = useState<string | null>(null);
   return (
     <img
-      src={failed ? FALLBACK_IMAGE : src}
+      src={failedSrc === src ? FALLBACK_IMAGE : src}
       alt={alt}
       className={className}
       loading={loading}
       decoding="async"
-      onError={() => setFailed(true)}
+      onError={() => setFailedSrc(src)}
     />
   );
 }
