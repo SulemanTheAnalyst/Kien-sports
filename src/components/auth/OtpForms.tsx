@@ -4,7 +4,8 @@ import { useAuth } from '../../context/AuthContext';
 import { kienApi, type OtpChallenge, type AuthSession } from '../../services/api';
 import { Button } from '../ui/Button';
 
-const field = 'kien-auth-input w-full px-4 py-3 border border-kien-light-grey text-sm focus:border-kien-black focus:outline-none';
+export const otpFieldClass = 'kien-otp-input w-full px-4 py-3 border border-kien-light-grey text-sm';
+const field = otpFieldClass;
 const label = 'text-xs font-semibold uppercase tracking-wider text-kien-grey block mb-2';
 export const errorText = (err: unknown) => err instanceof Error ? err.message : 'Something went wrong. Please try again.';
 
@@ -20,7 +21,7 @@ export function useResendCountdown() {
 
 export function OtpCode({ code, setCode }: { code: string; setCode: (value: string) => void }) {
   return <label className={label}>Verification code
-    <input className={field + ' mt-2 tracking-[0.35em] text-lg'} type="text" inputMode="numeric" autoComplete="one-time-code"
+    <input className={field + ' mt-2 kien-otp-code'} type="text" inputMode="numeric" autoComplete="one-time-code"
       pattern="[0-9]{6}" maxLength={6} required value={code} onChange={e => setCode(e.target.value.replace(/\D/g, '').slice(0, 6))} />
   </label>;
 }
@@ -79,14 +80,14 @@ export function OtpAuthForms() {
     <div className="kien-container max-w-md"><div className="border border-kien-light-grey p-6 sm:p-8">
       <h1 className="text-xl font-bold mb-2">{title}</h1>
       <p className="text-sm text-kien-grey mb-6">{signupToken ? 'Your mobile number is verified. Tell us your name to get started.' : challenge ? 'Enter the 6-digit code sent to your ' + (mode === 'mobile' ? 'mobile number.' : 'email address.') : 'Access your orders, addresses and wishlist.'}</p>
-      {!challenge && !signupToken && <div className="grid grid-cols-2 mb-5 border border-kien-light-grey">
-        <button type="button" disabled={busy} onClick={() => reset('mobile')} className={'py-3 text-sm font-semibold ' + (mode === 'mobile' ? 'bg-kien-black text-white' : '')}>Mobile OTP</button>
-        <button type="button" disabled={busy} onClick={() => reset('emailLogin')} className={'py-3 text-sm font-semibold ' + (mode !== 'mobile' ? 'bg-kien-black text-white' : '')}>Email</button>
+      {!challenge && !signupToken && <div className="kien-otp-methods grid grid-cols-2 mb-5 border border-kien-light-grey" role="group" aria-label="Sign-in method">
+        <button type="button" disabled={busy} aria-pressed={mode === 'mobile'} onClick={() => reset('mobile')} className={'kien-account-tab py-3 px-2 text-sm font-semibold ' + (mode === 'mobile' ? 'is-active' : 'is-inactive')}>Mobile OTP</button>
+        <button type="button" disabled={busy} aria-pressed={mode !== 'mobile'} onClick={() => reset('emailLogin')} className={'kien-account-tab py-3 px-2 text-sm font-semibold ' + (mode !== 'mobile' ? 'is-active' : 'is-inactive')}>Email</button>
       </div>}
       <form onSubmit={submit} className="space-y-4">
         {signupToken ? <label className={label}>Your name<input autoComplete="name" className={field + ' mt-2'} required maxLength={80} value={form.name} onChange={e => setForm({ ...form, name: e.target.value })} /></label>
         : challenge ? <OtpCode code={code} setCode={setCode} />
-        : mode === 'mobile' ? <label className={label}>Mobile number<div className="flex items-center mt-2 border border-kien-light-grey"><span className="px-3 normal-case tracking-normal text-sm">+91</span><input className={field + ' border-0'} type="tel" inputMode="numeric" autoComplete="tel-national" required pattern="[6-9][0-9]{9}" maxLength={10} placeholder="10-digit mobile number" value={form.phone} onChange={e => setForm({ ...form, phone: e.target.value.replace(/\D/g, '').slice(0, 10) })} /></div></label>
+        : mode === 'mobile' ? <label className={label}>Mobile number<div className="kien-otp-phone flex items-stretch mt-2"><span className="kien-otp-prefix flex items-center px-3 normal-case tracking-normal text-sm">+91</span><input className={field + ' min-w-0 flex-1'} type="tel" inputMode="numeric" autoComplete="tel-national" required pattern="[6-9][0-9]{9}" maxLength={10} placeholder="10-digit number" value={form.phone} onChange={e => setForm({ ...form, phone: e.target.value.replace(/\D/g, '').slice(0, 10) })} /></div></label>
         : <>
           {mode === 'emailRegister' && <div className="grid grid-cols-2 gap-3">
             <label className={label}>First name<input className={field + ' mt-2'} autoComplete="given-name" value={form.firstName} required maxLength={80} onChange={e => setForm({ ...form, firstName: e.target.value })} /></label>

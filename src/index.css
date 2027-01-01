@@ -3574,6 +3574,88 @@ input, select, textarea {
 }
 
 
+
+/* OTP sign-in, mobile linking and verified-purchase feedback.
+   Keep the new customer fields on the dark storefront surface without
+   changing the legacy white account fields or the separate admin studio. */
+.customer-site .kien-otp-methods .kien-account-tab {
+  min-height: 44px;
+  font-size: .875rem;
+  font-weight: 600;
+}
+.customer-site .kien-otp-methods .kien-account-tab:disabled {
+  opacity: .65;
+  cursor: not-allowed;
+}
+.customer-site .kien-otp-input {
+  background-color: #151515 !important;
+  color: #f5f5f5 !important;
+  -webkit-text-fill-color: #f5f5f5 !important;
+  caret-color: #f5f5f5 !important;
+  border-color: #666666 !important;
+  color-scheme: dark;
+  font-size: .875rem;
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: normal;
+}
+.customer-site .kien-otp-input::placeholder {
+  color: #a3a3a3 !important;
+  -webkit-text-fill-color: #a3a3a3 !important;
+  opacity: 1;
+}
+.customer-site .kien-otp-input:focus {
+  border-color: var(--kien-accent) !important;
+  outline: 2px solid var(--kien-accent);
+  outline-offset: 1px;
+}
+.customer-site .kien-otp-input:-webkit-autofill,
+.customer-site .kien-otp-input:-webkit-autofill:hover,
+.customer-site .kien-otp-input:-webkit-autofill:focus {
+  -webkit-text-fill-color: #f5f5f5 !important;
+  box-shadow: 0 0 0 1000px #151515 inset;
+  caret-color: #f5f5f5 !important;
+}
+.customer-site .kien-otp-input.kien-otp-code {
+  font-size: 1.125rem;
+  letter-spacing: .35em;
+}
+.customer-site .kien-otp-phone {
+  background: #151515;
+  border: 1px solid #666666;
+}
+.customer-site .kien-otp-phone:focus-within {
+  border-color: var(--kien-accent);
+  outline: 2px solid var(--kien-accent);
+  outline-offset: 1px;
+}
+.customer-site .kien-otp-phone .kien-otp-prefix {
+  flex: 0 0 auto;
+  color: #f5f5f5;
+  border-right: 1px solid #666666;
+}
+.customer-site .kien-otp-phone .kien-otp-input {
+  border: 0 !important;
+}
+.customer-site .kien-otp-phone .kien-otp-input:focus {
+  outline: none;
+}
+.customer-site .kien-review-star {
+  color: #a3a3a3;
+}
+.customer-site .kien-review-star.is-filled {
+  color: var(--kien-accent);
+  fill: currentColor;
+}
+@media (max-width: 639px) {
+  .customer-site .kien-otp-input {
+    font-size: 1rem;
+  }
+  .customer-site .kien-otp-phone .kien-otp-input {
+    padding-inline: .75rem;
+  }
+}
+
 /* Account forms use white fields on the dark customer account surface.
    Force a dark value/caret colour for every editable text field, including
    address creation and personal settings, not only sign-in. */

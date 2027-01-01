@@ -2,9 +2,9 @@ import { useState, type FormEvent } from 'react';
 import { CheckCircle, Star } from 'lucide-react';
 import { kienApi, type ConnectProduct, type OtpChallenge } from '../services/api';
 import { Button } from '../components/ui/Button';
-import { OtpCode, errorText, useResendCountdown } from '../components/auth/OtpForms';
+import { OtpCode, errorText, otpFieldClass, useResendCountdown } from '../components/auth/OtpForms';
 
-const inputClass = 'w-full border border-kien-light-grey px-4 py-3 text-sm focus:border-kien-black focus:outline-none';
+const inputClass = otpFieldClass;
 const labelClass = 'block text-xs font-semibold uppercase tracking-wider text-kien-grey mb-2';
 
 function ReviewCard({ product, reviewToken }: { product: ConnectProduct; reviewToken: string }) {
@@ -28,7 +28,7 @@ function ReviewCard({ product, reviewToken }: { product: ConnectProduct; reviewT
     {done ? <p className="flex items-center gap-2 text-sm text-kien-grey"><CheckCircle size={18} /> {product.reviewed ? 'You have already reviewed this product.' : 'Thank you! Your review was submitted for moderation.'}</p>
       : <form className="space-y-4" onSubmit={submit}>
         <fieldset><legend className={labelClass}>Your rating</legend><div className="flex gap-2">
-          {[1, 2, 3, 4, 5].map(value => <button type="button" key={value} onClick={() => setRating(value)} aria-label={value + ' stars'} aria-pressed={rating === value} disabled={busy} className="p-1"><Star size={28} className={value <= rating ? 'fill-kien-black text-kien-black' : 'text-kien-grey'} /></button>)}
+          {[1, 2, 3, 4, 5].map(value => <button type="button" key={value} onClick={() => setRating(value)} aria-label={value + ' stars'} aria-pressed={rating === value} disabled={busy} className="p-1"><Star size={28} className={value <= rating ? 'kien-review-star is-filled' : 'kien-review-star'} /></button>)}
         </div></fieldset>
         <label className={labelClass}>Title (optional)<input value={title} maxLength={120} onChange={e => setTitle(e.target.value)} className={inputClass + ' mt-2'} /></label>
         <label className={labelClass}>Your feedback<textarea value={body} onChange={e => setBody(e.target.value)} minLength={10} maxLength={2000} required rows={4} className={inputClass + ' mt-2 normal-case tracking-normal'} placeholder="Tell us about your experience with this product." /></label>
@@ -75,7 +75,7 @@ export function ConnectPage() {
         <form className="space-y-4" onSubmit={submit}>
           {challenge ? <><p className="text-sm text-kien-grey">Enter the 6-digit verification code sent to your order's mobile number.</p><OtpCode code={code} setCode={setCode} /></>
             : <><label className={labelClass}>Order number<input className={inputClass + ' mt-2'} autoComplete="off" maxLength={40} minLength={6} required value={orderNumber} onChange={e => setOrderNumber(e.target.value)} placeholder="As shown on your order" /></label>
-              <label className={labelClass}>Mobile number<div className="flex border border-kien-light-grey items-center mt-2"><span className="px-3 text-sm normal-case">+91</span><input className={inputClass + ' border-0'} type="tel" inputMode="numeric" autoComplete="tel-national" pattern="[6-9][0-9]{9}" maxLength={10} required value={phone} onChange={e => setPhone(e.target.value.replace(/\D/g, '').slice(0, 10))} placeholder="10-digit mobile number" /></div></label></>}
+              <label className={labelClass}>Mobile number<div className="kien-otp-phone flex items-stretch mt-2"><span className="kien-otp-prefix flex items-center px-3 normal-case tracking-normal text-sm">+91</span><input className={inputClass + ' min-w-0 flex-1'} type="tel" inputMode="numeric" autoComplete="tel-national" pattern="[6-9][0-9]{9}" maxLength={10} required value={phone} onChange={e => setPhone(e.target.value.replace(/\D/g, '').slice(0, 10))} placeholder="10-digit number" /></div></label></>}
           {error && <p role="alert" className="text-sm bg-kien-stone px-4 py-3">{error}</p>}
           <Button type="submit" variant="primary" className="w-full" disabled={busy}>{busy ? 'Please wait…' : challenge ? 'Verify and continue' : 'Send verification code'}</Button>
           {challenge && <div className="flex justify-between text-xs"><button type="button" className="underline disabled:opacity-50" disabled={busy || countdown.seconds > 0} onClick={() => void send()}>{countdown.seconds ? 'Resend in ' + countdown.seconds + 's' : 'Resend code'}</button><button type="button" className="underline" disabled={busy} onClick={restart}>Change details</button></div>}
