@@ -126,6 +126,7 @@ export interface Address {
 }
 
 export interface OrderItem {
+  id: string;
   name: string;
   slug: string;
   sku: string;
@@ -143,7 +144,7 @@ export interface Order {
   status: string;
   paymentStatus: string;
   subtotal: number;
-  /** Coupon discount in whole rupees (0 when no coupon was applied). */
+  /** Coupon discount in rupees (0 when no coupon was applied). */
   discount?: number;
   couponCode?: string | null;
   shipping: number;
@@ -161,6 +162,20 @@ export interface Order {
     shippedAt: string | null;
     deliveredAt: string | null;
   } | null;
+}
+
+export interface CustomerReturn {
+  id: string;
+  orderNumber: string;
+  orderItemId: string;
+  productName: string;
+  quantity: number;
+  status: string;
+  refundAmount: number;
+  refundAmountPaise: number;
+  gatewayRefund: { amountPaise: number; status: string } | null;
+  manualRefund: { amountPaise: number; status: string; method: string } | null;
+  createdAt: string;
 }
 
 export interface WishlistItem {
@@ -220,7 +235,7 @@ export interface CouponValidation {
     maximumDiscountRupees: number | null;
     expiresAt: string | null;
   };
-  /** Authoritative totals (whole rupees) computed by the backend. */
+  /** Authoritative totals (rupees, including paise) computed by the backend. */
   subtotal: number;
   discount: number;
   shipping: number;

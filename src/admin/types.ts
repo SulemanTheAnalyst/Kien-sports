@@ -254,6 +254,27 @@ export interface AdminPaymentBaseRecord {
 
 export interface AdminShipmentBaseRecord {
   id: string;
+  provider?: string | null;
+  shiprocketOrderId?: string | null;
+  shiprocketShipmentId?: string | null;
+  shiprocketReference?: string | null;
+  shiprocketCreateStatus?: string;
+  shiprocketAction?: string | null;
+  shiprocketActionStatus?: string | null;
+  shiprocketActionError?: string | null;
+  shiprocketAwbCode?: string | null;
+  shiprocketCourierName?: string | null;
+  shiprocketPickupScheduledAt?: string | null;
+  shiprocketPickupRequestedAt?: string | null;
+  shiprocketLabelUrl?: string | null;
+  shiprocketManifestUrl?: string | null;
+  productWeightGrams?: number | null;
+  packagingWeightGrams?: number | null;
+  weightGrams?: number | null;
+  lengthCm?: string | number | null;
+  widthCm?: string | number | null;
+  heightCm?: string | number | null;
+  packageVerifiedAt?: string | null;
   orderId: string;
   carrier: string | null;
   trackingNumber: string | null;
@@ -265,6 +286,9 @@ export interface AdminShipmentBaseRecord {
 
 export interface AdminOrderRecord {
   id: string;
+  paymentMode?: "PREPAID" | "COD";
+  codDepositPaise?: number;
+  codBalancePaise?: number;
   orderNumber: string;
   userId: string | null;
   email: string;
@@ -406,7 +430,10 @@ export interface AdminReturnRecord {
     orderNumber: string;
     items: AdminOrderItemRecord[];
   };
+  quantity: number;
   refunds: AdminRefundRecord[];
+  paymentRefund: { id: string; amountPaise: number; provider: string; providerRefundId: string | null; status: string; errorMessage: string | null } | null;
+  manualRefund: { id: string; amountPaise: number; status: string; method: string; transactionReference: string | null } | null;
 }
 
 // ---- Reviews / contact / newsletter / audit ----

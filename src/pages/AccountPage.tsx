@@ -12,7 +12,7 @@ import type { Address, Order, WishlistItem } from '../types';
 type TabType = 'orders' | 'addresses' | 'wishlist' | 'settings';
 
 const formatPrice = (price: number) =>
-  new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 }).format(price);
+  new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', minimumFractionDigits: 0, maximumFractionDigits: 2 }).format(price);
 
 // ---- Sign-in / registration (real backend auth) ----
 
@@ -274,6 +274,29 @@ function AddressesTab() {
 function OrdersTab() {
   const { data, loading, error, reload } = useAsync(signal => kienApi.account.orders(signal), []);
 
+  const returns = useAsync(signal => kienApi.returns.list(signal), []);
+  const [request, setRequest] = useState<{ orderNumber: string; itemId: string; max: number; name: string } | null>(null);
+  const [quantity, setQuantity] = useState(1);
+  const [reason, setReason] = useState('');
+  const [requestBusy, setRequestBusy] = useState(false);
+  const [requestError, setRequestError] = useState('');
+  const [notice, setNotice] = useState('');
+
+  const submitReturn = async (event: React.FormEvent) => {
+    event.preventDefault();
+    if (!request || requestBusy) return;
+    setRequestBusy(true);
+    setRequestError('');
+    try {
+      const result = await kienApi.returns.request({ orderNumber: request.orderNumber, orderItemId: request.itemId, quantity, reason: reason.trim() });
+      setNotice('Return requested. Refund amount after approval: ' + formatPrice(result.refundAmount));
+      setRequest(null);
+      returns.reload();
+    } catch (err) {
+      setRequestError(err instanceof Error ? err.message : 'Unable to request return.');
+    } finally { setRequestBusy(false); }
+  };
+
   if (loading) return <p className="text-sm text-kien-grey">Loading your orders…</p>;
   if (error) return <ErrorState message={error} onRetry={reload} />;
 
@@ -282,6 +305,25 @@ function OrdersTab() {
   return (
     <div>
       <h2 className="text-xl font-bold mb-6">Order History</h2>
+      {notice && <p role="status" className="mb-4 bg-green-50 p-3 text-sm text-green-800">{notice}</p>}
+      {returns.error && <ErrorState message={returns.error} onRetry={returns.reload} />}
+      {request && (
+        <form onSubmit={submitReturn} className="mb-6 border border-kien-light-grey p-4 space-y-3">
+          <h3 className="font-semibold">Request return — {request.name}</h3>
+          <label className="block text-sm">Quantity
+            <input type="number" min={1} max={request.max} required value={quantity} onChange={e => setQuantity(Number(e.target.value))} className="block mt-1 border p-2 w-full" />
+          </label>
+          <label className="block text-sm">Reason for return
+            <textarea required minLength={5} maxLength={1000} value={reason} onChange={e => setReason(e.target.value)} className="block mt-1 w-full border p-2" rows={3} />
+          </label>
+          {requestError && <p role="alert" className="text-sm text-red-700">{requestError}</p>}
+          <div className="flex gap-3">
+            <button type="submit" disabled={requestBusy} className="bg-black text-white px-4 py-2 text-sm disabled:opacity-50">{requestBusy ? 'Submitting…' : 'Request return'}</button>
+            <button type="button" disabled={requestBusy} onClick={() => setRequest(null)} className="border px-4 py-2 text-sm">Cancel</button>
+          </div>
+          <p className="text-xs text-kien-grey">Eligibility and refundable amount are confirmed by the server. <Link className="underline" to="/returns">Return policy</Link></p>
+        </form>
+      )}
       {orders.length === 0 ? (
         <div className="text-center py-12 border border-kien-light-grey">
           <Package className="w-8 h-8 mx-auto mb-4 text-kien-grey" />
@@ -305,14 +347,22 @@ function OrdersTab() {
                 </span>
               </div>
               <div className="space-y-2">
-                {order.items.map((item, index) => (
-                  <div key={index} className="flex justify-between text-sm">
-                    <span>
-                      {item.name} ({item.color}{item.size ? `, ${item.size}` : ''}) x{item.quantity}
-                    </span>
-                    <span>{formatPrice(item.lineTotal)}</span>
-                  </div>
-                ))}
+                {order.items.map((item) => {
+                  const itemReturns = (returns.data ?? []).filter(r => r.orderItemId === item.id);
+                  const remaining = Math.max(0, item.quantity - itemReturns.filter(r => r.status !== 'REJECTED').reduce((sum, r) => sum + r.quantity, 0));
+                  return (
+                    <div key={item.id} className="space-y-1 text-sm">
+                      <div className="flex justify-between gap-3">
+                        <span>{item.name} ({item.color}{item.size ? `, ${item.size}` : ''}) x{item.quantity}</span>
+                        <span>{formatPrice(item.lineTotal)}</span>
+                      </div>
+                      {itemReturns.map(r => <div key={r.id} className="text-xs text-kien-grey">Return ×{r.quantity} · {r.status.replaceAll('_', ' ')} · {formatPrice(r.refundAmount)}{r.gatewayRefund ? ' · Online: ' + r.gatewayRefund.status : ''}{r.manualRefund ? ' · Manual: ' + r.manualRefund.status : ''}</div>)}
+                      {order.status === 'DELIVERED' && remaining > 0 && returns.data && !returns.loading && (
+                        <button type="button" className="underline text-xs" onClick={() => { setRequest({ orderNumber: order.orderNumber, itemId: item.id, name: item.name, max: remaining }); setQuantity(1); setReason(''); setRequestError(''); setNotice(''); }}>Request return</button>
+                      )}
+                    </div>
+                  );
+                })}
               </div>
               <div className="flex items-center justify-between mt-4 pt-4 border-t border-kien-light-grey">
                 <span className="text-sm font-bold">{formatPrice(order.total)}</span>
