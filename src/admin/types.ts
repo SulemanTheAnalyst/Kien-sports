@@ -333,14 +333,14 @@ export interface AdminReturnRequestRecord {
 export interface AdminOrderDetail extends AdminOrderRecord {
   statusEvents: AdminOrderStatusEvent[];
   returnRequests: AdminReturnRequestRecord[];
-  user: { id: string; email: string; firstName: string; lastName: string } | null;
+  user: { id: string; email: string | null; firstName: string; lastName: string } | null;
 }
 
 // ---- Customers ----
 
 export interface AdminCustomerSummary {
   id: string;
-  email: string;
+  email: string | null;
   firstName: string;
   lastName: string;
   phone: string | null;
@@ -355,7 +355,7 @@ export interface AdminCustomerSummary {
 
 export interface AdminCustomerDetail {
   id: string;
-  email: string;
+  email: string | null;
   firstName: string;
   lastName: string;
   phone: string | null;
@@ -450,7 +450,7 @@ export interface AdminReviewRecord {
   publishedAt: string | null;
   createdAt: string;
   product: { name: string; slug: string };
-  user: { email: string };
+  user: { email: string | null; phone: string | null; firstName: string };
 }
 
 export interface AdminContactMessage {

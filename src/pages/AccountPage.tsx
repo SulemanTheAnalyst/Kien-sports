@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { Package, MapPin, Heart, Settings, LogOut, Plus } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
+import { OtpAuthForms, LinkMobileForm } from '../components/auth/OtpForms';
 import { kienApi, ApiError } from '../services/api';
 import { Button } from '../components/ui/Button';
 import { LoadingState, ErrorState } from '../components/ui/StateViews';
@@ -16,7 +17,7 @@ const formatPrice = (price: number) =>
 
 // ---- Sign-in / registration (real backend auth) ----
 
-function AuthForms() {
+function LegacyAuthForms() {
   const { login, register } = useAuth();
   const location = useLocation();
   const navigate = useNavigate();
@@ -143,6 +144,13 @@ function AuthForms() {
       </div>
     </main>
   );
+}
+
+function AuthForms() {
+  const methods = useAsync(signal => kienApi.auth.methods(signal), []);
+  if (methods.loading) return <LoadingState label="Loading sign-in" />;
+  if (methods.error || !methods.data) return <ErrorState message={methods.error ?? 'Unable to load sign-in.'} onRetry={methods.reload} />;
+  return methods.data.otpEnabled ? <OtpAuthForms /> : <LegacyAuthForms />;
 }
 
 // ---- Addresses tab ----
@@ -428,7 +436,8 @@ function WishlistTab() {
 // ---- Settings tab ----
 
 function SettingsTab() {
-  const { user } = useAuth();
+  const { user, refreshUser } = useAuth();
+  const methods = useAsync(signal => kienApi.auth.methods(signal), []);
   const [form, setForm] = useState({
     firstName: user?.firstName ?? '',
     lastName: user?.lastName ?? '',
@@ -444,9 +453,10 @@ function SettingsTab() {
     try {
       await kienApi.account.update({
         firstName: form.firstName.trim(),
-        lastName: form.lastName.trim(),
+        ...(form.lastName.trim() ? { lastName: form.lastName.trim() } : {}),
         ...(form.phone.trim() ? { phone: form.phone.trim() } : {}),
       });
+      await refreshUser();
       setMessage('Your details have been updated.');
     } catch (err) {
       setMessage(err instanceof ApiError ? err.message : 'Could not save your details.');
@@ -481,7 +491,6 @@ function SettingsTab() {
                   value={form.lastName}
                   onChange={e => setForm({ ...form, lastName: e.target.value })}
                   className="kien-account-input w-full px-4 py-2.5 border border-kien-light-grey text-sm focus:border-kien-black focus:outline-none"
-                  required
                   maxLength={80}
                 />
               </div>
@@ -495,7 +504,7 @@ function SettingsTab() {
                 />
               </div>
               <div className="md:col-span-2">
-                <label className="text-xs text-kien-grey block mb-1">Phone</label>
+                <label className="text-xs text-kien-grey block mb-1">Contact phone</label>
                 <input
                   type="tel"
                   value={form.phone}
@@ -512,7 +521,8 @@ function SettingsTab() {
           </form>
         </div>
 
-        <div className="border border-kien-light-grey p-6">
+        {methods.data?.otpEnabled && !user?.roles.includes("ADMIN") && <LinkMobileForm />}
+        {user?.email && <div className="border border-kien-light-grey p-6">
           <h3 className="text-sm font-bold mb-4">Password</h3>
           <p className="text-xs text-kien-grey mb-3">
             We'll email you a secure, single-use link to choose a new password.
@@ -520,7 +530,7 @@ function SettingsTab() {
           <Link to="/account/forgot" className="text-xs font-semibold uppercase tracking-wider border border-kien-black px-6 py-2.5 inline-block hover:bg-kien-black hover:text-white transition-colors">
             Change Password
           </Link>
-        </div>
+        </div>}
       </div>
     </div>
   );
@@ -561,7 +571,7 @@ export function AccountPage() {
               </div>
               <div>
                 <h1 className="text-lg font-bold">{user.firstName} {user.lastName}</h1>
-                <p className="text-sm text-kien-grey">{user.email}</p>
+                <p className="text-sm text-kien-grey">{user.email ?? user.verifiedPhone ?? user.phone}</p>
               </div>
             </div>
 

@@ -112,7 +112,7 @@ export function AdminOrderDetailPage() {
             <StatusBadge status={order.paymentStatus} />
           </div>
           <p className="mt-1 text-sm text-neutral-500">
-            Placed {formatDateTime(order.placedAt ?? order.createdAt)} · {order.user ? order.user.email : order.email}
+            Placed {formatDateTime(order.placedAt ?? order.createdAt)} · {order.email}
           </p>
         </div>
         {canPrint && (
@@ -181,7 +181,7 @@ export function AdminOrderDetailPage() {
               {addr.line2 && <div>{addr.line2}</div>}
               <div>{addr.city}, {addr.state} {addr.pincode}</div>
               <div className="pt-1 text-neutral-600">Phone: {addr.phone ?? '—'}</div>
-              <div className="pt-1 text-neutral-600">Email: {order.user ? order.user.email : order.email}</div>
+              <div className="pt-1 text-neutral-600">Email: {order.email}</div>
             </div>
           </Card>
 

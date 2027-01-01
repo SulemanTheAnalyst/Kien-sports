@@ -103,7 +103,8 @@ export interface Cart {
 
 export interface User {
   id: string;
-  email: string;
+  email: string | null;
+  verifiedPhone?: string | null;
   firstName: string;
   lastName: string;
   phone?: string | null;
