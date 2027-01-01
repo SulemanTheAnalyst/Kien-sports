@@ -104,7 +104,7 @@ export function AdminReviewsPage() {
                   </div>
                   <p className="mt-2 text-sm text-neutral-700">{r.body}</p>
                   <div className="mt-2 text-xs text-neutral-500">
-                    {r.product.name} · {r.user.email} · submitted {formatDate(r.createdAt)}
+                    {r.product.name} · {r.user.email ?? r.user.phone ?? r.user.firstName} · submitted {formatDate(r.createdAt)}
                   </div>
                 </div>
                 <div className="flex gap-2">

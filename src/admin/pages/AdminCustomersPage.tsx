@@ -55,7 +55,7 @@ export function AdminCustomersPage() {
       <div className="grid grid-cols-1 gap-6 xl:grid-cols-3">
         <Card className="xl:col-span-2">
           <div className="border-b border-neutral-200 p-4">
-            <SearchInput placeholder="Search by email or name…" onSearch={(v) => { setSearch(v); setPage(1); }} className="max-w-xs" />
+            <SearchInput placeholder="Search by email, phone or name…" onSearch={(v) => { setSearch(v); setPage(1); }} className="max-w-xs" />
           </div>
           {loading && !result ? (
             <LoadingBlock />
@@ -81,7 +81,7 @@ export function AdminCustomersPage() {
                     <tr key={c.id} className="cursor-pointer hover:bg-neutral-50" onClick={() => openDetail(c.id)}>
                       <Td>
                         <span className="font-medium text-neutral-900">{c.firstName} {c.lastName}</span>
-                        <div className="text-xs text-neutral-500">{c.email}</div>
+                        <div className="text-xs text-neutral-500">{c.email ?? c.phone ?? 'No email'}</div>
                       </Td>
                       <Td>
                         <div className="flex gap-1">
@@ -104,7 +104,7 @@ export function AdminCustomersPage() {
         </Card>
 
         <Card>
-          <CardHeader title={selected ? selected.email : 'Customer Details'} />
+          <CardHeader title={selected ? selected.email ?? selected.phone ?? selected.firstName : 'Customer Details'} />
           {detailError ? (
             <ErrorBlock err={detailError} />
           ) : !selected ? (
@@ -115,7 +115,7 @@ export function AdminCustomersPage() {
                 <div className="font-medium text-neutral-900">{selected.firstName} {selected.lastName}</div>
                 <div className="text-neutral-600">{selected.phone ?? 'No phone on file'}</div>
                 <div className="mt-1 text-xs text-neutral-500">
-                  Joined {formatDate(selected.createdAt)} · {selected.emailVerified ? 'Email verified' : 'Email not verified'} ·{' '}
+                  Joined {formatDate(selected.createdAt)} · {selected.email ? (selected.emailVerified ? 'Email verified' : 'Email not verified') : 'Mobile account'} ·{' '}
                   {selected.isActive ? 'Active' : 'Deactivated'}
                 </div>
                 <div className="mt-1 flex gap-1">

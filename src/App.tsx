@@ -22,6 +22,7 @@ const NewFeaturedPage = lazy(() => import('./pages/NewFeaturedPage').then(m => (
 const FAQPage = lazy(() => import('./pages/FAQPage').then(m => ({ default: m.FAQPage })));
 const TermsPage = lazy(() => import('./pages/TermsPage').then(m => ({ default: m.TermsPage })));
 const PrivacyPage = lazy(() => import('./pages/PrivacyPage').then(m => ({ default: m.PrivacyPage })));
+const ConnectPage = lazy(() => import('./pages/ConnectPage').then(m => ({ default: m.ConnectPage })));
 const AccountPage = lazy(() => import('./pages/AccountPage').then(m => ({ default: m.AccountPage })));
 const WishlistPage = lazy(() => import('./pages/WishlistPage').then(m => ({ default: m.WishlistPage })));
 const ShippingPage = lazy(() => import('./pages/ShippingPage').then(m => ({ default: m.ShippingPage })));
@@ -69,6 +70,7 @@ function CustomerSite() {
             <Route path="/terms" element={<TermsPage />} />
             <Route path="/privacy" element={<PrivacyPage />} />
             <Route path="/account" element={<AccountPage />} />
+            <Route path="/connect" element={<ConnectPage />} />
             <Route path="/account/forgot" element={<ForgotPasswordPage />} />
             <Route path="/account/reset" element={<ResetPasswordPage />} />
             <Route path="/wishlist" element={<WishlistPage />} />

@@ -201,15 +201,13 @@ export function CheckoutPage() {
 
   // Populate customer details
   useEffect(() => {
-    if (user?.email) {
-      setFormData(prev =>
-        prev.email ? prev : { ...prev, email: user.email }
-      );
-
+    if (user) {
       setFormData(prev => ({
         ...prev,
+        email: prev.email || user.email || '',
         firstName: prev.firstName || user.firstName || '',
         lastName: prev.lastName || user.lastName || '',
+        phone: prev.phone || (user.verifiedPhone ?? user.phone ?? '').replace(/^\+91/, ''),
       }));
     }
   }, [user]);

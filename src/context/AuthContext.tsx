@@ -1,5 +1,5 @@
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
-import { kienApi, setAccessToken, ApiError } from '../services/api';
+import { kienApi, setAccessToken, ApiError, type AuthSession } from '../services/api';
 import type { User } from '../types';
 
 /**
@@ -17,6 +17,8 @@ interface AuthContextType {
   initializing: boolean;
   login: (email: string, password: string) => Promise<void>;
   register: (input: { email: string; password: string; firstName: string; lastName: string; phone?: string }) => Promise<void>;
+  acceptSession: (session: AuthSession) => void;
+  refreshUser: () => Promise<void>;
   logout: () => Promise<void>;
   wishlistCount: number;
   refreshWishlistCount: () => Promise<void>;
@@ -88,6 +90,14 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     []
   );
 
+  const acceptSession = useCallback((session: AuthSession) => {
+    setAccessToken(session.accessToken);
+    setUser(session.user);
+  }, []);
+  const refreshUser = useCallback(async () => {
+    setUser(await kienApi.account.get());
+  }, []);
+
   const logout = useCallback(async () => {
     try {
       await kienApi.auth.logout();
@@ -101,8 +111,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   const value = useMemo<AuthContextType>(
-    () => ({ user, initializing, login, register, logout, wishlistCount, refreshWishlistCount }),
-    [user, initializing, login, register, logout, wishlistCount, refreshWishlistCount]
+    () => ({ user, initializing, login, register, acceptSession, refreshUser, logout, wishlistCount, refreshWishlistCount }),
+    [user, initializing, login, register, acceptSession, refreshUser, logout, wishlistCount, refreshWishlistCount]
   );
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;

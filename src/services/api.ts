@@ -49,6 +49,11 @@ if (!rawBaseUrl && import.meta.env.PROD) {
 }
 export const API_BASE_URL = (rawBaseUrl || (import.meta.env.PROD ? FALLBACK_PROD_API_BASE_URL : '')).replace(/\/+$/, '');
 
+export type OtpChallenge = { challengeId: string; expiresIn: number; resendAfter: number };
+export type OtpProof = { challengeId: string; code: string };
+export type AuthSession = { accessToken: string; user: User };
+export type ConnectProduct = { id: string; name: string; slug: string; reviewed: boolean };
+
 export class ApiError extends Error {
   status: number;
   code: string;
@@ -369,6 +374,16 @@ export const kienApi = {
 
   // ---- Auth ----
   auth: {
+    methods: (signal?: AbortSignal) => apiRequest<{ otpEnabled: boolean; otpReady: boolean }>('/auth/methods', { signal }),
+    mobileStart: (phone: string) => apiRequest<OtpChallenge>('/auth/otp/mobile/start', { method: 'POST', body: { phone } }),
+    mobileVerify: (body: OtpProof) => apiRequest<AuthSession | { registrationRequired: true; signupToken: string }>('/auth/otp/mobile/verify', { method: 'POST', body }),
+    mobileRegister: (signupToken: string, name: string) => apiRequest<AuthSession>('/auth/otp/mobile/register', { method: 'POST', body: { signupToken, name } }),
+    emailLoginStart: (email: string, password: string) => apiRequest<OtpChallenge>('/auth/otp/email/login/start', { method: 'POST', body: { email, password } }),
+    emailLoginVerify: (body: OtpProof) => apiRequest<AuthSession>('/auth/otp/email/login/verify', { method: 'POST', body }),
+    emailRegisterStart: (email: string) => apiRequest<OtpChallenge>('/auth/otp/email/register/start', { method: 'POST', body: { email } }),
+    emailRegisterVerify: (body: OtpProof & { password: string; firstName: string; lastName: string }) => apiRequest<AuthSession>('/auth/otp/email/register/verify', { method: 'POST', body }),
+    linkMobileStart: (phone: string) => apiRequest<OtpChallenge>('/auth/otp/mobile/link/start', { method: 'POST', auth: true, body: { phone } }),
+    linkMobileVerify: (body: OtpProof) => apiRequest<{ verifiedPhone: string }>('/auth/otp/mobile/link/verify', { method: 'POST', auth: true, body }),
     register: (body: { email: string; password: string; firstName: string; lastName: string; phone?: string }) =>
       apiRequest<{ accessToken: string; user: User }>('/auth/register', { method: 'POST', body }),
     login: (body: { email: string; password: string }) =>
@@ -378,6 +393,13 @@ export const kienApi = {
       apiRequest<{ ok?: boolean }>('/auth/password/forgot', { method: 'POST', body: { email } }),
     resetPassword: (token: string, password: string) =>
       apiRequest<{ ok?: boolean }>('/auth/password/reset', { method: 'POST', body: { token, password } }),
+  },
+
+  connect: {
+    start: (phone: string, orderNumber: string) => apiRequest<OtpChallenge>('/connect/start', { method: 'POST', body: { phone, orderNumber } }),
+    verify: (body: OtpProof) => apiRequest<{ reviewToken: string; orderNumber: string; products: ConnectProduct[] }>('/connect/verify', { method: 'POST', body }),
+    review: (body: { reviewToken: string; productId: string; rating: number; title?: string; body: string }) =>
+      apiRequest<{ id: string; moderationStatus: string }>('/connect/reviews', { method: 'POST', body }),
   },
 
   // ---- Account ----
