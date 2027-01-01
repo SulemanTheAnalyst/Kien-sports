@@ -1,4 +1,5 @@
 import { apiRequest, apiRequestEnvelope, apiUpload } from './api';
+import type { Category, Collection } from '../types';
 import type {
   AdminAuditLog,
   AdminContactMessage,
@@ -44,6 +45,13 @@ export const adminApi = {
   dashboard: {
     summary: (signal?: AbortSignal) =>
       apiRequest<AdminDashboardSummary>('/admin/dashboard/summary', { auth: true, signal }),
+  },
+
+  taxonomy: {
+    createCategory: (body: { name: string; slug: string; description: string; world: Category['world'] }) =>
+      apiRequest<Category>('/admin/catalog/categories', { method: 'POST', auth: true, body }),
+    createCollection: (body: { name: string; slug: string; description: string }) =>
+      apiRequest<Collection>('/admin/catalog/collections', { method: 'POST', auth: true, body }),
   },
 
   products: {
