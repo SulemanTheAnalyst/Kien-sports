@@ -7,6 +7,7 @@ import type { Category, Collection } from '../../types';
 
 import { Card, CardHeader, ErrorBlock, LoadingBlock, StatusBadge, cn, errorMessage } from '../ui';
 import { MediaManager, mediaEntry, type MediaEntry } from '../MediaManager';
+import { TaxonomyCreator, type CreatedTaxonomy, type TaxonomyKind } from '../TaxonomyCreator';
 
 /**
  * Product create/edit.
@@ -62,6 +63,8 @@ export function AdminProductEditPage() {
   const [taxonomyLoading, setTaxonomyLoading] = useState(true);
   const [categoriesLoaded, setCategoriesLoaded] = useState(false);
   const [collectionsError, setCollectionsError] = useState(false);
+  const [collectionsLoading, setCollectionsLoading] = useState(true);
+  const [taxonomyCreator, setTaxonomyCreator] = useState<TaxonomyKind | null>(null);
   const [taxonomyRetry, setTaxonomyRetry] = useState(0);
   const [loading, setLoading] = useState(isEdit);
   const [error, setError] = useState<unknown>(null);
@@ -97,6 +100,7 @@ export function AdminProductEditPage() {
     setTaxonomyError(null);
     setTaxonomyLoading(true);
     setCollectionsError(false);
+    setCollectionsLoading(true);
     kienApi
       .categories(undefined, controller.signal)
       .then((list) => {
@@ -116,7 +120,15 @@ export function AdminProductEditPage() {
       .catch((err) => {
         if (err instanceof DOMException && err.name === 'AbortError') return;
         setCollectionsError(true);
+      })
+      .finally(() => {
+        if (!controller.signal.aborted) setCollectionsLoading(false);
       });
+    return () => controller.abort();
+  }, [taxonomyRetry]);
+
+  useEffect(() => {
+    const controller = new AbortController();
     if (isEdit && productId) {
       setLoading(true);
       // Load the full product by id or slug (the product list links by slug).
@@ -167,10 +179,24 @@ export function AdminProductEditPage() {
           if (err instanceof DOMException && err.name === 'AbortError') return;
           setError(err);
         })
-        .finally(() => setLoading(false));
+        .finally(() => {
+          if (!controller.signal.aborted) setLoading(false);
+        });
     }
     return () => controller.abort();
-  }, [productId, isEdit, taxonomyRetry]);
+  }, [productId, isEdit]);
+
+  const onTaxonomyCreated = (created: CreatedTaxonomy) => {
+    if (created.kind === 'category') {
+      setCategories((list) => [...list.filter((item) => item.slug !== created.value.slug), created.value]);
+      setCategorySlug(created.value.slug);
+    } else {
+      setCollections((list) => [...list.filter((item) => item.slug !== created.value.slug), created.value]
+        .sort((a, b) => a.name.localeCompare(b.name)));
+      setCollectionSlug(created.value.slug);
+    }
+    setTaxonomyCreator(null);
+  };
 
   const splitList = (v: string) => v.split(',').map((s) => s.trim()).filter(Boolean);
 
@@ -228,6 +254,7 @@ export function AdminProductEditPage() {
 
   const onSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (taxonomyCreator || saving) return;
     setFormError(null);
     setNotice(null);
     const validation = validate();
@@ -377,32 +404,65 @@ export function AdminProductEditPage() {
               Slug
               <input value={slug} onChange={(e) => setSlug(e.target.value)} placeholder="athlete-40l-backpack" className={inputCls} />
             </label>
-            <label className={labelCls}>
-              Category
-              <select
-                value={categorySlug}
-                onChange={(e) => setCategorySlug(e.target.value)}
-                required
-                disabled={taxonomyLoading || taxonomyError !== null}
-                className={cn(inputCls, (taxonomyLoading || taxonomyError !== null) && 'bg-neutral-100')}
+            <div>
+              <label className={labelCls}>
+                Category
+                <select
+                  value={categorySlug}
+                  onChange={(e) => setCategorySlug(e.target.value)}
+                  required
+                  disabled={taxonomyLoading || taxonomyError !== null}
+                  className={cn(inputCls, (taxonomyLoading || taxonomyError !== null) && 'bg-neutral-100')}
+                >
+                  <option value="">
+                    {taxonomyLoading ? 'Loading categories…' : taxonomyError ? 'Categories unavailable' : 'Select a category…'}
+                  </option>
+                  {categories.map((c) => (
+                    <option key={c.slug} value={c.slug}>{c.name} ({c.world})</option>
+                  ))}
+                </select>
+              </label>
+              <button
+                type="button"
+                onClick={() => setTaxonomyCreator('category')}
+                aria-expanded={taxonomyCreator === 'category'}
+                disabled={saving || taxonomyCreator !== null || taxonomyLoading || taxonomyError !== null}
+                className="mt-2 text-xs font-medium text-neutral-700 hover:text-neutral-900 hover:underline disabled:opacity-50"
               >
-                <option value="">
-                  {taxonomyLoading ? 'Loading categories…' : taxonomyError ? 'Categories unavailable' : 'Select a category…'}
-                </option>
-                {categories.map((c) => (
-                  <option key={c.slug} value={c.slug}>{c.name} ({c.world})</option>
-                ))}
-              </select>
-            </label>
-            <label className={labelCls}>
-              Collection
-              <select value={collectionSlug} onChange={(e) => setCollectionSlug(e.target.value)} className={inputCls}>
-                <option value="">None</option>
-                {collections.map((c) => (
-                  <option key={c.slug} value={c.slug}>{c.name}</option>
-                ))}
-              </select>
-            </label>
+                + Add category
+              </button>
+              {taxonomyCreator === 'category' && (
+                <TaxonomyCreator kind="category" onCreated={onTaxonomyCreated} onCancel={() => setTaxonomyCreator(null)} />
+              )}
+            </div>
+            <div>
+              <label className={labelCls}>
+                Collection
+                <select
+                  value={collectionSlug}
+                  onChange={(e) => setCollectionSlug(e.target.value)}
+                  disabled={collectionsLoading || collectionsError}
+                  className={cn(inputCls, (collectionsLoading || collectionsError) && 'bg-neutral-100')}
+                >
+                  <option value="">{collectionsLoading ? 'Loading collections…' : collectionsError ? 'Collections unavailable' : 'None'}</option>
+                  {collections.map((c) => (
+                    <option key={c.slug} value={c.slug}>{c.name}</option>
+                  ))}
+                </select>
+              </label>
+              <button
+                type="button"
+                onClick={() => setTaxonomyCreator('collection')}
+                aria-expanded={taxonomyCreator === 'collection'}
+                disabled={saving || taxonomyCreator !== null || collectionsLoading || collectionsError}
+                className="mt-2 text-xs font-medium text-neutral-700 hover:text-neutral-900 hover:underline disabled:opacity-50"
+              >
+                + Add collection
+              </button>
+              {taxonomyCreator === 'collection' && (
+                <TaxonomyCreator kind="collection" onCreated={onTaxonomyCreated} onCancel={() => setTaxonomyCreator(null)} />
+              )}
+            </div>
             <label className={labelCls}>
               Short description
               <input value={shortDescription} onChange={(e) => setShortDescription(e.target.value)} maxLength={500} className={inputCls} />
@@ -543,6 +603,7 @@ export function AdminProductEditPage() {
             <button
               type="button"
               onClick={() => setTaxonomyRetry((r) => r + 1)}
+              disabled={taxonomyCreator !== null || collectionsLoading}
               className="rounded-md border border-amber-300 px-3 py-1.5 text-xs font-medium hover:bg-amber-100"
             >
               Retry loading categories
@@ -550,15 +611,16 @@ export function AdminProductEditPage() {
           </div>
         )}
         {collectionsError && (
-          <div className="rounded-md bg-amber-50 px-4 py-3 text-sm text-amber-800">
-            Could not load collections from the server. You can still save the product without one - retry by reloading the page.
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-md bg-amber-50 px-4 py-3 text-sm text-amber-800">
+            <span>Could not load collections from the server. Retry without losing your product details.</span>
+            <button type="button" onClick={() => setTaxonomyRetry((r) => r + 1)} disabled={taxonomyCreator !== null || taxonomyLoading} className="rounded-md border border-amber-300 px-3 py-1.5 text-xs font-medium hover:bg-amber-100 disabled:opacity-50">
+              Retry loading collections
+            </button>
           </div>
         )}
         {!taxonomyLoading && !taxonomyError && categoriesLoaded && categories.length === 0 && (
           <div className="rounded-md bg-amber-50 px-4 py-3 text-sm text-amber-800">
-            No categories exist yet, and every product requires one. Categories are reference data managed on the
-            server (see prisma/seed.ts in the backend) - ask the site administrator to initialize them, then retry
-            loading here.
+            No categories exist yet. Every product requires one - choose Add category above to create one.
           </div>
         )}
         {formError && <div className="rounded-md bg-red-50 px-4 py-3 text-sm text-red-700">{formError}</div>}
@@ -570,8 +632,8 @@ export function AdminProductEditPage() {
           </Link>
           <button
             type="submit"
-            disabled={saving || taxonomyLoading || taxonomyError !== null}
-            title={taxonomyLoading || taxonomyError !== null ? 'Categories must load before saving' : undefined}
+            disabled={saving || taxonomyCreator !== null || taxonomyLoading || taxonomyError !== null}
+            title={taxonomyCreator ? 'Finish or cancel the new category or collection first' : taxonomyLoading || taxonomyError !== null ? 'Categories must load before saving' : undefined}
             className="rounded-md bg-neutral-900 px-5 py-2.5 text-sm font-medium text-white hover:bg-neutral-800 disabled:opacity-50"
           >
             {saving ? 'Saving…' : isNew ? 'Create Product' : 'Save Changes'}
