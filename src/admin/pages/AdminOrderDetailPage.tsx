@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { ShiprocketPanel } from './ShiprocketPanel';
+import { OrderDocuments } from './OrderDocuments';
 import { adminApi } from '../../services/adminApi';
 import type { AdminOrderDetail } from '../types';
 import { Card, CardHeader, ErrorBlock, LoadingBlock, StatusBadge, Table, Td, Th, cn, errorMessage, formatINR, formatDateTime, useConfirm } from '../ui';
@@ -128,6 +129,7 @@ export function AdminOrderDetailPage() {
 
       {actionError && <div className="rounded-md bg-red-50 px-4 py-3 text-sm text-red-700 print:hidden">{actionError}</div>}
 
+      <OrderDocuments key={order.id} order={order} reload={() => load()} />
       <div className="print:hidden"><ShiprocketPanel key={order.id} order={order} reload={() => load()} /></div>
       <div className="grid grid-cols-1 gap-6 xl:grid-cols-3 print:hidden">
         <Card className="xl:col-span-2">
@@ -165,6 +167,7 @@ export function AdminOrderDetailPage() {
               <div className="flex justify-between text-neutral-600"><span>Discount</span><span>−{formatINR(order.discountPaise / 100)}</span></div>
             )}
             <div className="flex justify-between text-neutral-600"><span>Shipping</span><span>{formatINR(order.shippingPaise / 100)}</span></div>
+            {(order.codChargePaise ?? 0) > 0 && <div className="flex justify-between text-neutral-600"><span>COD charge</span><span>{formatINR((order.codChargePaise ?? 0) / 100)}</span></div>}
             {order.taxPaise > 0 && (
               <div className="flex justify-between text-neutral-600"><span>Tax</span><span>{formatINR(order.taxPaise / 100)}</span></div>
             )}

@@ -71,11 +71,11 @@ export function ShiprocketPanel({ order, reload }: { order: AdminOrderDetail; re
           </>}
           {eligible && !locked && created && shipment.shiprocketAwbCode && <div className="flex flex-wrap gap-2">
             {!pickupBooked && <button disabled={busy} className={actionStyle} onClick={() => void act(() => adminApi.shipments.action(shipment.id, { action: 'PICKUP' }), 'Book a real courier pickup at the configured Shiprocket pickup address.')}>Request pickup</button>}
-            {pickupBooked && !shipment.shiprocketLabelUrl && <button disabled={busy} className={actionStyle} onClick={() => void act(() => adminApi.shipments.action(shipment.id, { action: 'LABEL' }))}>Generate label</button>}
+            {!shipment.shiprocketLabelUrl && <button disabled={busy} className={actionStyle} onClick={() => void act(() => adminApi.shipments.action(shipment.id, { action: 'LABEL' }))}>Generate original shipping label</button>}
             {pickupBooked && !shipment.shiprocketManifestUrl && <button disabled={busy} className={actionStyle} onClick={() => void act(() => adminApi.shipments.action(shipment.id, { action: 'MANIFEST' }))}>Generate manifest</button>}
           </div>}
           <div className="flex gap-4 text-sm">
-            {shipment.shiprocketLabelUrl?.startsWith('https://') && <a className="underline" href={shipment.shiprocketLabelUrl} target="_blank" rel="noreferrer">Shipping label</a>}
+            {shipment.shiprocketLabelUrl?.startsWith('https://') && <a className="underline" href={shipment.shiprocketLabelUrl} target="_blank" rel="noreferrer">Open original shipping label</a>}
             {shipment.shiprocketManifestUrl?.startsWith('https://') && <a className="underline" href={shipment.shiprocketManifestUrl} target="_blank" rel="noreferrer">Manifest</a>}
           </div>
           {order.paymentMode === 'COD' && <p className="text-xs text-neutral-600">COD deposit: {formatINR((order.codDepositPaise ?? 0) / 100)} · Remaining collectible: {formatINR((order.codBalancePaise ?? 0) / 100)}. Verify the same collectible amount in Shiprocket before dispatch; partial COD is disabled by default.</p>}
