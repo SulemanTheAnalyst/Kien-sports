@@ -10,6 +10,9 @@ import type {
   AdminInventoryMovement,
   AdminInventoryVariant,
   AdminOrderDetail,
+  InvoiceInput,
+  InvoicePreview,
+  TaxInvoiceRecord,
   AdminOrderRecord,
   AdminPaymentRecord,
   AdminProduct,
@@ -150,6 +153,10 @@ export const adminApi = {
       apiRequestEnvelope<AdminPaged<AdminOrderRecord>>('/admin/orders', { params, auth: true, signal }),
     detail: (orderNumber: string, signal?: AbortSignal) =>
       apiRequest<AdminOrderDetail>(`/admin/orders/${encodeURIComponent(orderNumber)}`, { auth: true, signal }),
+    previewInvoice: (orderNumber: string, body: InvoiceInput) =>
+      apiRequest<InvoicePreview>(`/admin/orders/${encodeURIComponent(orderNumber)}/invoice/preview`, { method: 'POST', auth: true, body }),
+    issueInvoice: (orderNumber: string, body: InvoiceInput) =>
+      apiRequest<TaxInvoiceRecord>(`/admin/orders/${encodeURIComponent(orderNumber)}/invoice`, { method: 'POST', auth: true, body }),
     transition: (orderNumber: string, body: { toStatus: string; note?: string }) =>
       apiRequest<{ orderNumber: string; status: string }>(`/admin/orders/${encodeURIComponent(orderNumber)}/transition`, {
         method: 'POST',

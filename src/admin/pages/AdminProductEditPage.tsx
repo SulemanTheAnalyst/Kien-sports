@@ -86,6 +86,8 @@ export function AdminProductEditPage() {
   const [isBestSeller, setIsBestSeller] = useState(false);
   const [dimensions, setDimensions] = useState('');
   const [weightGrams, setWeightGrams] = useState('');
+  const [hsnCode, setHsnCode] = useState('');
+  const [gstRate, setGstRate] = useState('');
   const [capacity, setCapacity] = useState('');
   const [materials, setMaterials] = useState('');
   const [tags, setTags] = useState('');
@@ -151,6 +153,8 @@ export function AdminProductEditPage() {
           setDimensions(found.dimensions ?? '');
           setWeightGrams(found.weightGrams !== null ? String(found.weightGrams) : '');
           setCapacity(found.capacity ?? '');
+          setHsnCode(found.hsnCode ?? '');
+          setGstRate(found.gstRateBps == null ? '' : String(found.gstRateBps / 100));
           setMaterials(found.materials.join(', '));
           setTags(found.tags.join(', '));
           setSeoTitle(found.seoTitle ?? '');
@@ -212,6 +216,9 @@ export function AdminProductEditPage() {
       if (c === undefined || c <= 0) return 'Compare-at price must be a positive whole number of rupees.';
       if (c <= p) return 'Compare-at price must be greater than the selling price.';
     }
+    if (Boolean(hsnCode.trim()) !== Boolean(gstRate.trim())) return 'Enter both HSN and GST rate, or leave both blank until verified.';
+    if (hsnCode && !/^(?:\d{4}|\d{6}|\d{8})$/.test(hsnCode.trim())) return 'HSN must have 4, 6 or 8 digits.';
+    if (gstRate && (!/^\d{1,3}(?:\.\d{1,2})?$/.test(gstRate) || Number(gstRate) <= 0 || Number(gstRate) > 100)) return 'Enter a positive GST percentage with up to two decimal places.';
     if (weightGrams !== '' && intFromInput(weightGrams) === undefined) return 'Weight must be a whole number of grams.';
     if (media.some((m) => m.uploading)) return 'Media uploads are still in progress - please wait for them to finish.';
     if (media.some((m) => !m.uploading && m.url.trim() && !/^https:\/\//.test(m.url.trim()))) return 'Media URLs must be valid https URLs.';
@@ -280,6 +287,8 @@ export function AdminProductEditPage() {
           isBestSeller,
           dimensions: dimensions.trim() || null,
           weightGrams: weightGrams === '' ? null : intFromInput(weightGrams)!,
+          hsnCode: hsnCode.trim() || null,
+          gstRateBps: gstRate ? Math.round(Number(gstRate) * 100) : null,
           capacity: capacity.trim() || null,
           materials: splitList(materials),
           tags: splitList(tags),
@@ -325,6 +334,8 @@ export function AdminProductEditPage() {
           isBestSeller,
           dimensions: dimensions.trim() || null,
           weightGrams: weightGrams === '' ? null : intFromInput(weightGrams)!,
+          hsnCode: hsnCode.trim() || null,
+          gstRateBps: gstRate ? Math.round(Number(gstRate) * 100) : null,
           capacity: capacity.trim() || null,
           materials: splitList(materials),
           tags: splitList(tags),
@@ -524,6 +535,15 @@ export function AdminProductEditPage() {
                 <button type="button" onClick={() => deleteRow(features, setFeatures, idx)} className="mt-1.5 rounded-md border border-neutral-300 px-3 text-sm text-red-600 hover:bg-red-50">Remove</button>
               </div>
             ))}
+          </div>
+        </Card>
+
+        <Card className="p-5">
+          <CardHeader title="GST classification" />
+          <p className="mt-2 text-sm text-neutral-600">Use only accountant-approved HSN and GST rates. Storefront prices remain GST-inclusive; these fields are used for invoices, not an extra checkout charge. Leave blank until verified.</p>
+          <div className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2">
+            <label className={labelCls}>HSN code<input value={hsnCode} onChange={e => setHsnCode(e.target.value)} inputMode="numeric" maxLength={8} className={inputCls} /></label>
+            <label className={labelCls}>GST rate (%)<input value={gstRate} onChange={e => setGstRate(e.target.value)} type="number" min={0.01} max={100} step={0.01} className={inputCls} /></label>
           </div>
         </Card>
 

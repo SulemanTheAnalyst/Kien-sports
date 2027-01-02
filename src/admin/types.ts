@@ -92,6 +92,8 @@ export interface AdminProduct {
   isBestSeller: boolean;
   dimensions: string | null;
   weightGrams: number | null;
+  hsnCode?: string | null;
+  gstRateBps?: number | null;
   capacity: string | null;
   materials: string[];
   tags: string[];
@@ -128,6 +130,8 @@ export interface AdminProductCreateInput {
   isBestSeller: boolean;
   dimensions?: string | null;
   weightGrams?: number | null;
+  hsnCode?: string | null;
+  gstRateBps?: number | null;
   capacity?: string | null;
   materials: string[];
   tags: string[];
@@ -237,6 +241,9 @@ export interface AdminOrderItemRecord {
   quantity: number;
   unitPricePaise: number;
   lineTotalPaise: number;
+  discountPaise?: number | null;
+  hsnCode?: string | null;
+  gstRateBps?: number | null;
 }
 
 export interface AdminPaymentBaseRecord {
@@ -246,6 +253,7 @@ export interface AdminPaymentBaseRecord {
   providerOrderId: string | null;
   providerPaymentId: string | null;
   method: string;
+  purpose?: 'ORDER_PAYMENT' | 'COD_DEPOSIT' | 'COD_BALANCE';
   amountPaise: number;
   status: string;
   webhookVerifiedAt: string | null;
@@ -287,6 +295,8 @@ export interface AdminShipmentBaseRecord {
 export interface AdminOrderRecord {
   id: string;
   paymentMode?: "PREPAID" | "COD";
+  codChargePaise?: number;
+  couponCode?: string | null;
   codDepositPaise?: number;
   codBalancePaise?: number;
   orderNumber: string;
@@ -331,6 +341,7 @@ export interface AdminReturnRequestRecord {
 }
 
 export interface AdminOrderDetail extends AdminOrderRecord {
+  taxInvoice?: TaxInvoiceRecord | null;
   statusEvents: AdminOrderStatusEvent[];
   returnRequests: AdminReturnRequestRecord[];
   user: { id: string; email: string | null; firstName: string; lastName: string } | null;
@@ -669,3 +680,37 @@ export interface AdminNotificationHistory {
     lastError: { error: string; at: string; type: string } | null;
   };
 }
+
+export interface InvoiceClassification { hsnCode: string; gstRateBps: number }
+export interface InvoiceInput {
+  items: Array<InvoiceClassification & { itemId: string }>;
+  shipping?: InvoiceClassification;
+  codCharge?: InvoiceClassification;
+  confirmed: true;
+  previewHash?: string;
+  firstSequence?: number;
+}
+export interface InvoiceTaxAmounts {
+  taxablePaise: number; taxPaise: number; cgstPaise: number; sgstPaise: number;
+  utgstPaise: number; igstPaise: number;
+}
+export interface InvoiceLine extends InvoiceClassification, InvoiceTaxAmounts {
+  name: string; sku: string; variant: string; quantity: number; uqc: string;
+  unitPricePaise: number; discountPaise: number; grossPaise: number;
+}
+export interface TaxInvoiceSnapshot extends InvoiceTaxAmounts {
+  version: number;
+  seller: { name: string; address: string; gstin: string; stateCode: string; state: string; website: string; supportEmail: string; supportPhone: string };
+  buyer: { firstName: string; lastName: string; line1: string; line2: string; city: string; state: string; stateCode: string; pincode: string; phone: string };
+  placeOfSupply: { state: string; stateCode: string };
+  reverseCharge: boolean;
+  orderNumber: string; orderDate: string; lines: InvoiceLine[];
+  subtotalPaise: number; discountPaise: number; shippingPaise: number; codChargePaise: number; totalPaise: number;
+  payment: { mode: 'PREPAID' | 'COD'; status: string; onlinePaise: number; collectedPaise: number; duePaise: number };
+  returns: { windowDays: number; eligibility: string; cancellation: string };
+}
+export interface TaxInvoiceRecord {
+  id: string; orderId: string; invoiceNumber: string; financialYear: string; sequence: number;
+  issuedAt: string; snapshot: TaxInvoiceSnapshot;
+}
+export interface InvoicePreview { snapshot: TaxInvoiceSnapshot; previewHash: string }

@@ -1,0 +1,71 @@
+/* Isolated monochrome print documents; no storefront styles or admin chrome. */
+.kien-document-print { display: none; }
+.kien-invoice, .kien-companion {
+  color: #111; background: #fff; font-family: Arial, "Noto Sans", sans-serif;
+  font-size: 10pt; line-height: 1.35; font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+.kien-invoice *,.kien-companion * { box-sizing: border-box; }
+.kien-invoice { min-width: 690px; }
+.kien-invoice h1,.kien-invoice h2,.kien-invoice p,.kien-companion p { margin: 0; }
+.kien-invoice-header { display: flex; align-items: end; justify-content: space-between; gap: 12px; padding-bottom: 8px; border-bottom: 2px solid #111; }
+.kien-doc-wordmark { font-weight: 800; font-size: 30pt; letter-spacing: .22em; line-height: 1.1; margin-bottom: 3px; }
+.kien-doc-right { text-align: right; }
+.kien-doc-right h1 { font-size: 17pt; font-weight: 800; line-height: 1.15; }
+.kien-doc-seller { display: grid; grid-template-columns: 1.15fr 1fr; gap: 12px; padding: 8px 0 13px; font-size: 9pt; }
+.kien-doc-preline { white-space: pre-line; }
+.kien-doc-addresses { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid #bbb; margin-bottom: 10px; }
+.kien-doc-addresses section + section { border-left: 1px solid #bbb; }
+.kien-doc-addresses h2,.kien-doc-policy h2 { font-size: 9pt; font-weight: 700; background: #eee; border-bottom: 1px solid #bbb; padding: 5px 8px; }
+.kien-doc-addresses section > div { padding: 6px 8px 8px; }
+.kien-doc-summary { display: grid; grid-template-columns: repeat(3, 1fr); border: 1px solid #bbb; margin-bottom: 10px; }
+.kien-doc-summary > div { padding: 6px 8px; }
+.kien-doc-summary > div + div { border-left: 1px solid #bbb; }
+.kien-doc-summary span,.kien-doc-summary strong { display: block; }
+.kien-doc-summary span { font-size: 8pt; }
+.kien-doc-section-title { font-size: 9pt; font-weight: 700; margin-bottom: 3px !important; }
+.kien-invoice-items { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: 8pt; }
+.kien-invoice-items th,.kien-invoice-items td { padding: 5px 4px; border: 1px solid #bbb; vertical-align: top; text-align: right; }
+.kien-invoice-items th { background: #eee; font-weight: 700; }
+.kien-invoice-items th:first-child,.kien-invoice-items td:first-child { width: 24%; text-align: left; }
+.kien-invoice-items th:nth-child(2),.kien-invoice-items th:nth-child(3),.kien-invoice-items td:nth-child(2),.kien-invoice-items td:nth-child(3) { text-align: center; width: 10%; }
+.kien-invoice-items th:nth-child(7) { width: 13%; }
+.kien-invoice-items small { font-size: 7pt; }
+.kien-doc-money-block { margin: 9px 0 12px auto; max-width: 100%; width: 61%; font-size: 9pt; }
+.kien-doc-money-block > div { display: flex; justify-content: space-between; gap: 8px; padding: 3px 5px; }
+.kien-doc-money-block > div > :last-child { text-align: right; white-space: nowrap; }
+.kien-doc-tax-rule { border-top: 1px solid #bbb; }
+.kien-doc-grand { background: #eee; border-top: 2px solid #111; align-items: center; font-weight: 700; margin: 4px 0; }
+.kien-doc-grand strong { font-size: 15pt; }
+.kien-doc-due { font-weight: 700; border-bottom: 1px solid #111; }
+.kien-doc-policy { border: 1px solid #bbb; font-size: 8.5pt; }
+.kien-doc-policy p { padding: 5px 8px 0; white-space: pre-line; }
+.kien-doc-policy p:last-child { padding-bottom: 7px; }
+.kien-doc-sign { display: flex; align-items: end; justify-content: space-between; margin-top: 10px; gap: 12px; font-size: 8pt; }
+.kien-doc-sign > div { text-align: right; }
+.kien-doc-signline { display: inline-block; padding-top: 17px; }
+.kien-invoice footer { margin-top: 8px; text-align: center; font-size: 8pt; font-weight: 700; letter-spacing: .07em; border-top: 1px solid #ccc; padding-top: 5px; }
+.kien-companion { border: 2px solid #111; padding: 3mm; width: 100%; font-size: 9pt; }
+.kien-companion header { display: flex; justify-content: space-between; align-items: center; gap: 4mm; }
+.kien-companion header strong { font-size: 9pt; text-align: right; }
+.kien-companion .kien-doc-wordmark { font-size: 23pt; }
+.kien-companion-notice { font-size: 7pt; font-weight: 700; text-align: center; margin-top: 2mm; border-top: 1px solid #111; padding-top: 1.5mm; }
+.kien-companion-payment { text-align: center; padding: 2mm 0 !important; }
+.kien-companion-payment > * { display: block; font-weight: 700; }
+.kien-companion-payment > div { font-size: 12pt; letter-spacing: .08em; }
+.kien-companion-payment > strong { font-size: 24pt; line-height: 1.15; }
+.kien-companion-payment > span { font-size: 9pt; }
+.kien-companion section { border-bottom: 1px solid #111; padding: 1.5mm 0; }
+.kien-companion section > strong { font-size: 11pt; }
+.kien-companion-label { font-size: 7pt; font-weight: 700; }
+.kien-companion-breakdown > div { display: flex; justify-content: space-between; gap: 3mm; }
+.kien-companion footer { margin-top: 2mm; text-align: center; font-size: 7pt; font-weight: 700; }
+@media print {
+  body:has(> .kien-document-print) > :not(.kien-document-print) { display: none !important; }
+  .kien-document-print,.kien-document-print * { visibility: visible !important; }
+  .kien-document-print { display: block !important; width: 100%; margin: 0; background: #fff; color: #111; }
+  .kien-invoice { min-width: 0; }
+  .kien-invoice-header,.kien-doc-seller,.kien-doc-addresses,.kien-doc-summary,.kien-doc-money-block,.kien-doc-policy,.kien-doc-sign,.kien-companion { break-inside: avoid; }
+  .kien-invoice-items thead { display: table-header-group; }
+  .kien-invoice-items tr { break-inside: avoid; }
+}
